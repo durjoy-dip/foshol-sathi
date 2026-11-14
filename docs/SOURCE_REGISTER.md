@@ -1,6 +1,6 @@
 # Source register
 
-Metadata inspected during planning on 2026-11-14; field files not inspected.
+Metadata rechecked for Phase 2 on 2026-11-14; field files not inspected.
 Record actual download date, checksums, author attribution and modifications on
 acquisition. Licence tags do not establish image rights or annotation quality.
 
@@ -11,6 +11,54 @@ acquisition. Licence tags do not establish image rights or annotation quality.
 | Optional binary check | 10.17632/rnbsw72zb5.1 | https://data.mendeley.com/datasets/rnbsw72zb5/1 | CC BY 4.0 | Binary only; preserve supplied split |
 | Deferred | PlantDoc | https://github.com/pratikkayal/PlantDoc-Dataset | CC BY 4.0 | ResNet training overlap; scraped-photo provenance needs review |
 | Deferred | PlantVillage | https://huggingface.co/datasets/mohanty/PlantVillage | CC BY-SA 3.0 | Laboratory images; grouped leaf splits required |
+
+## Phase 2 acquisition record
+
+All three landing pages remained readable through web retrieval. Each specifies
+version 1 and CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+These are publisher-declared counts, not locally audited file counts:
+
+| ID | Title and publication date | Attribution: contributors as listed | Declared classes/counts |
+|---|---|---|---|
+| jttrv2w27r | Tomato Leaf Disease Classification Dataset; 2025-04-07 | Nure Alam Siddiki Rachin; Nasim Mahmud Likhon; Md Abdullah Hel Baki | Bacterial Spot 117; Yellow Leaf Curl Virus 234; Early Blight 524; Healthy 380; Late Blight 112; Leaf Miner Flies 884; Magnesium Deficiency 744; total 2,995 |
+| 74zvtzx9pr | A High-Resolution Image Dataset of Tomato (Solanum lycopersicum) Leaves for Multi-Class Disease Detection and Classification from Bangladesh; 2025-07-07 | Puja Bapari; Md Zinnahtur Rahman Zitu; Mst Ummehani | Disease-Free 287; Fusarium Wilt 28; Blight Leaf 53; Septoria Leaf Spot 91; Mosaic Virus 51; Bacterial Spot 74; Yellow Leaf 18; Shot Hole Disease 141; Leaf Curl 264; total 1,007 |
+| rnbsw72zb5 | Tomato Leaf Image Dataset for Disease Analysis in Real-World Environment; 2024-08-28 | Mangsura Kabir Oni; Tabia Tanzin Prama | Healthy/H 486; Diseased/D 546; total 1,028; corresponding region-annotation text files; published train 868 and validation 160 (80 healthy, 80 diseased) |
+
+A reports Bangladesh captures on March 10–20, 2025. B reports natural fields in
+Nazirpur, Pirojpur, with leaf-focused cropping; cropping is preprocessing even
+though its description also calls the images raw. C reports complex backgrounds
+and region annotations. Actual annotation schema, folder names, formats, capture
+groups, expertise, duplicates and image-level label validity remain unverified.
+
+### Access outcome
+
+The official API documentation is https://data.mendeley.com/api/docs/. Its indexed
+documentation identifies `https://api.data.mendeley.com` as the current host,
+and documents these read endpoints (not requests executed during this phase):
+
+- `GET /datasets/{id}?version=1`: public dataset metadata.
+- `GET /datasets/{id}/files?version=1`: file metadata, with documented pagination.
+- `GET /datasets/{id}/zip?version=1`: archive metadata including size/hash/status.
+
+The docs describe OAuth2/OIDC; anonymous access must not be assumed. No token was
+obtained or used. Direct GET of the documentation page outside the network
+sandbox returned **403 Forbidden**. Automated Mendeley access stopped at that
+response, as requested. The current API's dataset/file endpoints were **not
+tested**; the docs-page failure does not prove the current API is inaccessible.
+Earlier Phase 1 403 responses came from a different, previously attempted
+website file-list endpoint; do not present them as current-host API results.
+
+**Verified filenames, file IDs, per-file/archive sizes, checksums and download
+URLs: unavailable for A, B and C.** No archive/image was downloaded; no acquisition
+date can be recorded. Do not invent filenames or approve an unknown-size transfer.
+The structured request log is `reports/phase2_access.json`; browser instructions
+are in `docs/PHASE2_FIELD_VALIDATION.md`.
+
+Each eventual acquisition record must retain dataset DOI/version, file ID/name,
+official source URL, declared and actual byte size/hash, actual download date,
+licence/attribution and local acquisition-group ID. Keep original archives and
+labels unchanged in ignored data/raw/. Preserve C's provided split. No candidate
+has demonstrated independence from either model's training photographs.
 
 Model IDs, revisions, class ordering, declared licences and preprocessing are
 in ml/models.lock.json. The downloader verifies the pinned Hub tree's weight

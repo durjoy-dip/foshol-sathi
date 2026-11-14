@@ -1,5 +1,8 @@
 # Feasibility evidence — 2026-11-14
 
+Phase 2 follow-up: [acquisition and field-validation status](PHASE2_FIELD_VALIDATION.md).
+The Phase 1 synthetic checks below remain historical runtime evidence only.
+
 ## Decision
 
 **GO for the feasibility tooling; NO-GO for diagnostic release pending field data.**

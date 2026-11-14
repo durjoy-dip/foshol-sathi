@@ -64,3 +64,9 @@ server, deployment, database or runtime LLM.
 
 See [observed evidence](docs/FEASIBILITY_REPORT.md) and the existing planning docs.
 Exact portal cutoff and applicability of guide page 39 still need confirmation.
+
+Phase 2 acquisition stopped after an official documentation request returned 403,
+following the requested access policy. No field comparison was run. See the
+[browser download handoff and exact next commands](docs/PHASE2_FIELD_VALIDATION.md),
+[source-label review](docs/PHASE2_LABEL_AUDIT.md), and
+[structured access log](reports/phase2_access.json). Diagnostic scope stays restricted.
