@@ -1,0 +1,14 @@
+{
+  "version": "2026-11-15-v1",
+  "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+  "sources": [
+    {"id": "umd-tomato", "title": "Bacterial Diseases of Tomato — University of Maryland Extension", "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato", "checked_on": "2026-11-15", "locator": "Management: avoid overhead watering and working with wet foliage; do not crowd plants", "usage": "Original short Bangla paraphrases of cultural precautions; no copied photographs, chemicals or doses"},
+    {"id": "bamis-tomato", "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস", "url": "https://www.bamis.gov.bd/crops/view/13", "checked_on": "2026-11-15", "locator": "সেচ: tomato cannot tolerate waterlogging; irrigate through channels, prevent water reaching bed surface", "usage": "Original short Bangla paraphrases of waterlogging precautions only; other page sections excluded"}
+  ],
+  "cards": [
+    {"id": "drainage", "title_bn": "জমে থাকা পানি সরানোর ব্যবস্থা দেখুন", "text_bn": "টমেটো গাছ জলাবদ্ধতা সহ্য করতে পারে না। জমিতে পানি জমে থাকলে নালা দিয়ে অতিরিক্ত পানি বের হওয়ার পথ পরিষ্কার রাখুন।", "symptoms": ["waterlogged", "wilting", "yellowing"], "source_ids": ["bamis-tomato"]},
+    {"id": "wet-foliage", "title_bn": "ভেজা পাতায় কাজ করা এড়িয়ে চলুন", "text_bn": "পাতা ভেজা থাকলে শুকানো পর্যন্ত গাছ ধরা বা পরিচর্যার কাজ এড়িয়ে চলুন। পানির ছিটা ও ভেজা গাছে কাজ করা কিছু সংক্রমণ ছড়াতে সাহায্য করতে পারে।", "symptoms": ["spots", "yellowing", "curling", "wilting", "unsure"], "source_ids": ["umd-tomato"]},
+    {"id": "soil-watering", "title_bn": "সেচে পাতায় পানির ছিটা কমান", "text_bn": "সেচের সময় উপর থেকে পাতায় পানি ছিটানো এড়িয়ে মাটির দিকে পানি দিন। এটি সাধারণ সতর্কতা; আপনার গাছের রোগ শনাক্ত করা হয়নি।", "symptoms": ["spots", "yellowing", "curling", "unsure"], "source_ids": ["umd-tomato"]},
+    {"id": "spacing", "title_bn": "গাছের মধ্যে জায়গা রাখার বিষয়টি দেখুন", "text_bn": "গাছ খুব ঘন করে লাগানো এড়িয়ে চলুন। এখন গাছ কাটার বা তুলে ফেলার সিদ্ধান্ত নেওয়ার আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।", "symptoms": ["spots", "curling", "yellowing"], "source_ids": ["umd-tomato"]}
+  ]
+}

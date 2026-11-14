@@ -1,5 +1,31 @@
 # ফসলসাথী — Foshol Sathi
 
+## Run the working advisory app
+
+Phase 4 now provides a Bangla-first React/TypeScript frontend and FastAPI service,
+with a verified local text-AI path and an explicitly labelled non-AI fallback.
+Photos are optional and validated only; **no disease classifier is approved**.
+The AI orders retrieved source-backed precautions from farmer-reported symptoms.
+
+```bash
+rtk proxy uv sync --frozen --extra dev
+rtk proxy npm --prefix apps/web ci
+# Optional on fresh checkouts; already verified in this workspace:
+rtk proxy .venv/bin/python -m services.api.local_model
+rtk proxy npm --prefix apps/web run build
+rtk proxy .venv/bin/python -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Open **http://127.0.0.1:8000**. Without local text-model artifacts it still runs in
+source-lookup mode. Weather is implemented but disabled pending terms confirmation.
+No API key, account, crop-model execution or database is required.
+
+[Full A–K delivery, testing, AI status, limitations and one-minute demo](docs/PHASE4_DELIVERY.md).
+[Actual local-AI verification](reports/phase4/local-ai-verification.json).
+The following sections preserve the research/evaluation workflow and its failures.
+
+## Research harness and preserved evidence
+
 Team Odyssey's Bangladesh-focused tomato crop-health prototype. Current milestone:
 **Actual-image feasibility screen completed**. Two manually acquired datasets
 were audited and both models evaluated on the same 60 real images. Neither

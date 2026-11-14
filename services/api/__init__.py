@@ -1,0 +1,1 @@
+"""Foshol Sathi advisory API."""

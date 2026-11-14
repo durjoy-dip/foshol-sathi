@@ -1,0 +1,458 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Foshol Sathi advisory",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "summary": "Ready",
+        "operationId": "ready_readyz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/options": {
+      "get": {
+        "summary": "Options",
+        "operationId": "options_api_v1_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "summary": "Analyze",
+        "operationId": "analyze_api_v1_analyze_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "crop": {
+                    "type": "string",
+                    "enum": [
+                      "tomato"
+                    ]
+                  },
+                  "symptoms": {
+                    "type": "string",
+                    "description": "JSON array of symptom IDs from /api/v1/options"
+                  },
+                  "district_id": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "crop",
+                  "symptoms"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AIStatus": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "source_lookup",
+              "ai_selection"
+            ],
+            "title": "Mode"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "none",
+              "local_reranking",
+              "ollama_selection"
+            ],
+            "title": "Method",
+            "default": "none"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "not_configured",
+              "provider_failed",
+              "completed"
+            ],
+            "title": "Reason"
+          },
+          "message_bn": {
+            "type": "string",
+            "title": "Message Bn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "reason",
+          "message_bn"
+        ],
+        "title": "AIStatus"
+      },
+      "Advice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title_bn": {
+            "type": "string",
+            "title": "Title Bn"
+          },
+          "text_bn": {
+            "type": "string",
+            "title": "Text Bn"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title_bn",
+          "text_bn",
+          "source_ids"
+        ],
+        "title": "Advice"
+      },
+      "ImageStatus": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_provided",
+              "validated_not_analyzed"
+            ],
+            "title": "Status"
+          },
+          "analyzed_by_model": {
+            "type": "boolean",
+            "const": false,
+            "title": "Analyzed By Model",
+            "default": false
+          },
+          "message_bn": {
+            "type": "string",
+            "title": "Message Bn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "message_bn"
+        ],
+        "title": "ImageStatus"
+      },
+      "Result": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "analysis_mode": {
+            "type": "string",
+            "const": "advisory_only",
+            "title": "Analysis Mode",
+            "default": "advisory_only"
+          },
+          "status": {
+            "type": "string",
+            "const": "unknown",
+            "title": "Status",
+            "default": "unknown"
+          },
+          "finding": {
+            "type": "null",
+            "title": "Finding"
+          },
+          "message_bn": {
+            "type": "string",
+            "title": "Message Bn"
+          },
+          "observations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Observations"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Id"
+          },
+          "image": {
+            "$ref": "#/components/schemas/ImageStatus"
+          },
+          "ai": {
+            "$ref": "#/components/schemas/AIStatus"
+          },
+          "advice": {
+            "items": {
+              "$ref": "#/components/schemas/Advice"
+            },
+            "type": "array",
+            "title": "Advice"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "weather": {
+            "$ref": "#/components/schemas/Weather"
+          },
+          "next_steps_bn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Next Steps Bn"
+          },
+          "limitations_bn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations Bn"
+          },
+          "knowledge_version": {
+            "type": "string",
+            "title": "Knowledge Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "message_bn",
+          "observations",
+          "district_id",
+          "image",
+          "ai",
+          "advice",
+          "sources",
+          "weather",
+          "next_steps_bn",
+          "limitations_bn",
+          "knowledge_version"
+        ],
+        "title": "Result"
+      },
+      "Source": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "checked_on": {
+            "type": "string",
+            "title": "Checked On"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator"
+          },
+          "usage": {
+            "type": "string",
+            "title": "Usage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "checked_on",
+          "locator",
+          "usage"
+        ],
+        "title": "Source"
+      },
+      "Weather": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "no_location",
+              "unavailable",
+              "available"
+            ],
+            "title": "Status"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "forecast_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Start"
+          },
+          "forecast_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast End"
+          },
+          "precipitation_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precipitation Mm"
+          },
+          "note_bn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Bn"
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Url"
+          },
+          "advice_source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advice Source Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "Weather"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "repo": "google/flan-t5-small",
+  "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "license": "apache-2.0",
+  "files": [
+    {
+      "type": "file",
+      "oid": "245f4a935cf3b2c65ed3d0c1a11b15fd6ab43b80",
+      "size": 10820,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "360a0073f29a105ced4a366cda27e668b11bb73b",
+      "size": 1401,
+      "path": "config.json"
+    },
+    {
+      "type": "file",
+      "oid": "dc000c67b8384d01ad1fac698440e698205bdead",
+      "size": 307867048,
+      "lfs": {
+        "oid": "495fa51e204676f1a857a9fc13c4c89f3f5ba9f480b898cebca02add25e6d749",
+        "size": 307867048,
+        "pointerSize": 134
+      },
+      "xetHash": "a4b111b77195028aec51e6cf1212f562b7a36941d546d8145b2e501c97d90880",
+      "path": "model.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "2c19eb6e3b583f52d34b903b5978d3d30b6b7682",
+      "size": 2201,
+      "path": "special_tokens_map.json"
+    },
+    {
+      "type": "file",
+      "oid": "fc669fbad1a6a82119ca3e1fa75db33ee22ca47d",
+      "size": 2424064,
+      "path": "tokenizer.json"
+    },
+    {
+      "type": "file",
+      "oid": "db13bf98b7714acc4dea7621ff7f4ab93f64258e",
+      "size": 2539,
+      "path": "tokenizer_config.json"
+    }
+  ],
+  "purpose": "Optional CPU text reranking of retrieved source-backed precaution cards; no image analysis or free-form treatment generation",
+  "download_limit_bytes": 315000000
+}

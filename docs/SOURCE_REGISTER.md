@@ -1,5 +1,31 @@
 # Source register
 
+## Phase 4 advisory sources — 2026-11-15
+
+Dataset/model-diagnosis evidence below is preserved. New app-only sources:
+
+- https://extension.umd.edu/resource/bacterial-diseases-tomato — University of
+  Maryland Extension, “Management”; page updated February 20, 2023. Re-read on
+  November 15. Only short original Bangla paraphrases of wet-foliage, overhead
+  watering and crowding precautions; no photographs, chemicals or rates copied.
+- https://www.bamis.gov.bd/crops/view/13 — DAE/BAMIS tomato page, সেচ. Re-read on
+  November 15. Waterlogging/channel-irrigation precautions only; unrelated/copy
+  editing issues and chemical instructions excluded.
+- https://huggingface.co/google/flan-t5-small — Google FLAN-T5 small model card,
+  declared Apache-2.0, revision 0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab. Pinned
+  sizes and Git/LFS hashes: content/advisory-model.lock.json. Downloaded locally
+  November 15 with verified hashes. Standard CPU text reranking only; no photos,
+  diagnostic interpretation or model training. Runtime model card retained with
+  ignored artifacts. Attribute Google/FLAN-T5 and Chung et al., “Scaling
+  Instruction-Finetuned Language Models” (https://arxiv.org/abs/2210.11416).
+- https://open-meteo.com/en/terms — reviewed for optional forecast integration;
+  actual weather access disabled until usage terms are confirmed. No live weather
+  observation is claimed. Application references display source/timestamp when used.
+
+Advice-card provenance and checking dates are in content/knowledge.json.
+Human Bangla/agronomic review is pending; coding-assistant source checks do not
+replace it. Frontend/font licences are retained in apps/web/public/licenses/.
+
 ## Current state — 2026-11-15
 
 Datasets A and B are now manually acquired and extracted locally. The Phase 2

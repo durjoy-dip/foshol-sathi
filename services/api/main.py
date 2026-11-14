@@ -1,0 +1,371 @@
+import asyncio
+import io
+import json
+import os
+import tempfile
+import time
+import uuid
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import urlparse
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from PIL import Image, UnidentifiedImageError
+from pydantic import ValidationError
+from starlette.datastructures import UploadFile
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.formparsers import MultiPartException
+
+from ml.common import decode
+from services.api.advisory import advise, load_knowledge
+from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
+
+ROOT = Path(__file__).resolve().parents[2]
+BODY_LIMIT = 6 * 1024**2
+
+
+@dataclass
+class Settings:
+    ollama_model: str = ""
+    ollama_url: str = "http://127.0.0.1:11434"
+    origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
+    weather_enabled: bool = False
+    local_ai: bool = False
+
+    @classmethod
+    def from_env(cls):
+        url = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+        parsed = urlparse(url)
+        if (
+            parsed.scheme != "http"
+            or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
+            or parsed.username
+            or parsed.password
+            or parsed.path
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError("OLLAMA_URL must be a local HTTP origin")
+        model = os.getenv("OLLAMA_MODEL", "").strip()
+        if len(model) > 128:
+            raise ValueError("Invalid model setting")
+        origins = tuple(
+            x.strip()
+            for x in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(
+                ","
+            )
+            if x.strip()
+        )
+        if "*" in origins:
+            raise ValueError("Use explicit CORS origins")
+        mode = os.getenv("ADVISORY_AI_MODE", "auto")
+        if mode not in {"auto", "lookup"}:
+            raise ValueError("ADVISORY_AI_MODE must be auto or lookup")
+        if mode == "lookup":
+            model = ""
+        return cls(
+            model,
+            url,
+            origins,
+            os.getenv("WEATHER_ENABLED") == "true"
+            and os.getenv("WEATHER_TERMS_CONFIRMED") == "true",
+            mode == "auto" and not model,
+        )
+
+
+class BodyTooLarge(MultiPartException):
+    pass
+
+
+class UploadLimit:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        headers = dict(scope["headers"])
+        try:
+            length = int(headers.get(b"content-length", b"0"))
+            if length < 0:
+                raise ValueError()
+        except ValueError:
+            return await JSONResponse(
+                {
+                    "request_id": str(uuid.uuid4()),
+                    "error": {"code": "invalid_length", "message_bn": "অনুরোধটি সঠিক নয়।"},
+                },
+                400,
+            )(scope, receive, send)
+        if length > BODY_LIMIT:
+            return await JSONResponse(
+                {
+                    "request_id": str(uuid.uuid4()),
+                    "error": {
+                        "code": "too_large",
+                        "message_bn": "ছবিটি বড়। ৫ MB-এর মধ্যে একটি ছবি দিন।",
+                    },
+                },
+                413,
+            )(scope, receive, send)
+        count = 0
+
+        async def bounded_receive():
+            nonlocal count
+            message = await receive()
+            count += len(message.get("body", b""))
+            if count > BODY_LIMIT:
+                # MultiPartParser closes its temporary files on this exception.
+                raise BodyTooLarge("too_large")
+            return message
+
+        return await self.app(scope, bounded_receive, send)
+
+
+def validate_photo(payload):
+    if not payload:
+        raise HTTPException(422, "empty_photo")
+    if len(payload) > 5 * 1024**2:
+        raise HTTPException(413, "too_large")
+    try:
+        # Detect the actual type, never trust the filename or browser MIME.
+        with Image.open(io.BytesIO(payload)) as header:
+            if header.format not in {"JPEG", "PNG", "WEBP"} or getattr(header, "n_frames", 1) != 1:
+                raise HTTPException(415, "unsupported_image")
+        with tempfile.NamedTemporaryFile(prefix="foshol-", suffix=".image") as tmp:
+            tmp.write(payload)
+            tmp.flush()
+            with decode(Path(tmp.name)):
+                pass
+    except HTTPException:
+        raise
+    except (
+        UnidentifiedImageError,
+        OSError,
+        ValueError,
+        Image.DecompressionBombError,
+        Image.DecompressionBombWarning,
+    ):
+        raise HTTPException(422, "invalid_image") from None
+
+
+def create_app(settings=None):
+    settings = settings or Settings.from_env()
+    kb = load_knowledge()
+
+    def ai_configured():
+        from services.api.local_model import available
+
+        return bool(settings.ollama_model) or (settings.local_ai and available())
+
+    @asynccontextmanager
+    async def lifespan(app):
+        yield
+
+    app = FastAPI(title="Foshol Sathi advisory", version="0.4.0", lifespan=lifespan)
+    app.add_middleware(UploadLimit)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.origins),
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+        allow_credentials=False,
+    )
+    app.state.slots = asyncio.Semaphore(2)
+    rates = defaultdict(deque)
+
+    @app.exception_handler(BodyTooLarge)
+    async def oversized(request, exc):
+        return error(413, "too_large")
+
+    def error(status, code):
+        messages = {
+            "too_large": "ছবিটি বড়। ৫ MB-এর মধ্যে একটি ছবি দিন।",
+            "unsupported_image": "JPG, PNG বা এক ফ্রেমের WebP ছবি দিন।",
+            "invalid_image": "ছবিটি পড়া যায়নি বা মাপ গ্রহণযোগ্য নয়। অন্য একটি ছবি দিন।",
+            "busy": "এখন সেবা ব্যস্ত। একটু পরে আবার চেষ্টা করুন।",
+            "unavailable": "পরামর্শ সেবা পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।",
+        }
+        return JSONResponse(
+            {
+                "request_id": str(uuid.uuid4()),
+                "error": {
+                    "code": code,
+                    "message_bn": messages.get(
+                        code, "তথ্যগুলো যাচাই করুন। টমেটো এবং অন্তত একটি লক্ষণ বেছে নিন।"
+                    ),
+                },
+            },
+            status,
+        )
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request, exc):
+        if exc.detail == "too_large":
+            return error(413, "too_large")
+        return error(
+            exc.status_code, exc.detail if isinstance(exc.detail, str) else "invalid_input"
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request, exc):
+        return error(422, "invalid_input")
+
+    @app.get("/healthz")
+    async def health():
+        return {"status": "ok"}
+
+    @app.get("/readyz")
+    async def ready():
+        try:
+            load_knowledge()
+        except (OSError, ValueError, KeyError):
+            return error(503, "unavailable")
+        return {
+            "status": "ready",
+            "fallback": "source_lookup",
+            "ai_configured": ai_configured(),
+        }
+
+    @app.get("/api/v1/options")
+    async def options():
+        return {
+            "crop": {"id": "tomato", "label_bn": "টমেটো"},
+            "symptoms": [{"id": k, "label_bn": v} for k, v in SYMPTOMS.items()],
+            "districts": [{"id": k, "label_bn": v[0]} for k, v in DISTRICTS.items()],
+            "photo_analysis": "validation_only",
+            "ai_configured": ai_configured(),
+            "weather_enabled": settings.weather_enabled,
+            "knowledge_review": kb["review_status"],
+        }
+
+    @app.post(
+        "/api/v1/analyze",
+        response_model=Result,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    "multipart/form-data": {
+                        "schema": {
+                            "type": "object",
+                            "required": ["crop", "symptoms"],
+                            "properties": {
+                                "crop": {"type": "string", "enum": ["tomato"]},
+                                "symptoms": {
+                                    "type": "string",
+                                    "description": "JSON array of symptom IDs from /api/v1/options",
+                                },
+                                "district_id": {"type": "string"},
+                                "image": {"type": "string", "format": "binary"},
+                            },
+                            "additionalProperties": False,
+                        }
+                    }
+                },
+            }
+        },
+    )
+    async def analyze(request: Request):
+        ip = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        for key in list(rates):
+            while rates[key] and rates[key][0] < now - 60:
+                rates[key].popleft()
+            if not rates[key]:
+                del rates[key]
+        if len(rates) >= 1000 and ip not in rates:
+            raise HTTPException(429, "busy")
+        if len(rates[ip]) >= 10 or app.state.slots.locked():
+            raise HTTPException(429, "busy")
+        rates[ip].append(now)
+        async with app.state.slots:
+            try:
+                async with request.form(
+                    max_files=1, max_fields=8, max_part_size=BODY_LIMIT
+                ) as form:
+                    if set(form) - {"crop", "symptoms", "district_id", "image"}:
+                        raise HTTPException(422, "invalid_input")
+                    if any(len(form.getlist(k)) > 1 for k in form):
+                        raise HTTPException(422, "invalid_input")
+                    raw_symptoms = form.get("symptoms", "[]")
+                    if not isinstance(raw_symptoms, str) or len(raw_symptoms) > 512:
+                        raise HTTPException(422, "invalid_input")
+                    data = Input(
+                        crop=form.get("crop"),
+                        symptoms=json.loads(raw_symptoms),
+                        district_id=form.get("district_id") or None,
+                    )
+                    photo = form.get("image")
+                    if photo is not None:
+                        if not isinstance(photo, UploadFile):
+                            raise HTTPException(422, "invalid_image")
+                        payload = await photo.read(5 * 1024**2 + 1)
+                        await asyncio.to_thread(validate_photo, payload)
+                        del payload
+            except (ValidationError, ValueError, TypeError):
+                raise HTTPException(422, "invalid_input") from None
+            try:
+                knowledge, cards, sources, ai = await advise(data, settings)
+            except (OSError, ValueError, KeyError):
+                raise HTTPException(503, "unavailable") from None
+            weather = Weather(status="disabled")
+            if settings.weather_enabled:
+                from services.api.weather import forecast
+
+                weather = await forecast(data.district_id)
+                existing = {s["id"] for s in sources}
+                sources.extend(
+                    s
+                    for s in knowledge["sources"]
+                    if s["id"] in weather.advice_source_ids and s["id"] not in existing
+                )
+            return Result(
+                request_id=str(uuid.uuid4()),
+                message_bn="আপনার বলা লক্ষণ অনুযায়ী সাধারণ সতর্কতা। এটি রোগ নির্ণয় নয়।",
+                observations=data.symptoms,
+                district_id=data.district_id,
+                image=ImageStatus(
+                    status="validated_not_analyzed" if photo else "not_provided",
+                    message_bn="ছবিটি গ্রহণ ও যাচাই করা হয়েছে। কোনো মডেল দিয়ে ছবি বিশ্লেষণ বা রোগ শনাক্ত করা হয়নি।"
+                    if photo
+                    else "ছবি দেওয়া হয়নি; আপনার বলা লক্ষণ থেকে নির্দেশনা সাজানো হয়েছে।",
+                ),
+                ai=ai,
+                advice=cards,
+                sources=sources,
+                weather=weather,
+                next_steps_bn=[
+                    "লক্ষণ বাড়লে বা একাধিক গাছে ছড়ালে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে জানান।",
+                    "দিনের আলোতে পাতার দুই পাশ ও পুরো গাছের ছবি রাখুন, যাতে বিশেষজ্ঞকে দেখাতে পারেন।",
+                ],
+                limitations_bn=[
+                    "পাতায় দাগ, হলুদ হওয়া বা কুঁকড়ে যাওয়ার একাধিক কারণ থাকতে পারে।",
+                    "এই সেবা রোগ, পোকা বা পুষ্টির ঘাটতি নিশ্চিত করে না।",
+                    "প্রাথমিক সংস্করণ: বাংলা নির্দেশনার কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+                ],
+                knowledge_version=knowledge["version"],
+            )
+
+    dist = ROOT / "apps" / "web" / "dist"
+    if (dist / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+    if (dist / "licenses").is_dir():
+        app.mount("/licenses", StaticFiles(directory=dist / "licenses"), name="licenses")
+
+    @app.get("/", include_in_schema=False)
+    async def index():
+        if (dist / "index.html").is_file():
+            return FileResponse(dist / "index.html")
+        return JSONResponse({"message": "Build apps/web first, or use Vite on port 5173."})
+
+    return app
+
+
+app = create_app()

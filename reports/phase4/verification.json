@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-15",
+  "timezone": "Asia/Dhaka",
+  "baseline_python_tests_passed": 29,
+  "final_python_tests_passed": 67,
+  "real_local_model_tests_included": 2,
+  "browser_checks_lookup_mode": 6,
+  "browser_checks_actual_local_ai_mode": 6,
+  "browser": "Installed Google Chrome via Playwright; desktop 1360x1000 and mobile viewport 390x844",
+  "frontend_typecheck_and_build": "passed",
+  "python_lint_and_format": "passed",
+  "provider_status": {
+    "local_flan_t5": "actual CPU inference verified; pinned revision in content/advisory-model.lock.json",
+    "ollama": "not running; protocol tested with mocks only",
+    "weather": "disabled; integration tested with mocked forecasts only"
+  },
+  "evidence_checks": {
+    "protected_phase3_artifacts_unchanged": 13,
+    "original_archives_hash_verified": 3,
+    "reserved_image_inference": false,
+    "dependency_version_changes_to_existing_packages": {}
+  },
+  "limitations": [
+    "No diagnostic classifier release",
+    "No image understanding",
+    "No farmer/agronomic effectiveness validation",
+    "Bangla and agronomic human review pending",
+    "No live-weather verification",
+    "Real AI executes constrained reranking, not free-form diagnoses"
+  ],
+  "deployment": "Local verification only; no public deployment, purchase, commit or push"
+}

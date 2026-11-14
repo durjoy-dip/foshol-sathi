@@ -1,0 +1,69 @@
+{
+  "kind": "Actual pretrained CPU text-model inference; no image inference or agricultural outcome validation",
+  "results": [
+    {
+      "observations": [
+        "spots"
+      ],
+      "ai": {
+        "mode": "ai_selection",
+        "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "method": "local_reranking",
+        "reason": "completed",
+        "message_bn": "স্থানীয় AI আপনার বলা লক্ষণ অনুযায়ী উৎসভিত্তিক সতর্কতা সাজিয়েছে; রোগ নির্ণয় করেনি।"
+      },
+      "card_ids": [
+        "soil-watering",
+        "wet-foliage",
+        "spacing"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "seconds": 3.2450295690014173
+    },
+    {
+      "observations": [
+        "waterlogged"
+      ],
+      "ai": {
+        "mode": "ai_selection",
+        "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "method": "local_reranking",
+        "reason": "completed",
+        "message_bn": "স্থানীয় AI আপনার বলা লক্ষণ অনুযায়ী উৎসভিত্তিক সতর্কতা সাজিয়েছে; রোগ নির্ণয় করেনি।"
+      },
+      "card_ids": [
+        "drainage"
+      ],
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "seconds": 0.04187893300149881
+    },
+    {
+      "observations": [
+        "yellowing",
+        "wilting"
+      ],
+      "ai": {
+        "mode": "ai_selection",
+        "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "method": "local_reranking",
+        "reason": "completed",
+        "message_bn": "স্থানীয় AI আপনার বলা লক্ষণ অনুযায়ী উৎসভিত্তিক সতর্কতা সাজিয়েছে; রোগ নির্ণয় করেনি।"
+      },
+      "card_ids": [
+        "soil-watering",
+        "wet-foliage",
+        "drainage",
+        "spacing"
+      ],
+      "source_ids": [
+        "umd-tomato",
+        "bamis-tomato"
+      ],
+      "seconds": 0.23676354200142669
+    }
+  ]
+}

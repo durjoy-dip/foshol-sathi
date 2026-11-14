@@ -1,5 +1,12 @@
 # Phase 4 implementation contract — advisory-first photo workflow
 
+Historical Phase 3 specification. The latest user scope makes photos optional
+supporting context and prohibits meaningless classifier inference. The implemented
+Phase 4 interface therefore validates photos without analyzing them, and uses a
+separate verified local text model for grounded advice ordering. Current run/API
+instructions: [Phase 4 delivery](PHASE4_DELIVERY.md) and docs/openapi.json. The
+negative field evidence and empty diagnostic release allowlist remain unchanged.
+
 Evidence basis: PHASE3_FIELD_RESULTS.md. **Diagnostic release allowlist is empty.**
 This contract is a specification, not an implemented web/API service.
 
