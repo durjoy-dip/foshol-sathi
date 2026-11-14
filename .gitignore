@@ -147,3 +147,27 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Datasets and uploads
+data/raw/
+data/processed/
+data/private/
+uploads/
+
+# Model artifacts
+models/checkpoints/
+*.pt
+*.pth
+*.onnx
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
