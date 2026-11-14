@@ -1,0 +1,43 @@
+# Image manifests
+
+No field images or labelled field manifests have been acquired. All manifests are
+UTF-8 JSONL; pass a separate `--data-root`. Each row requires exactly these strings:
+
+```json
+{"sample_id":"primary-bacterial-001","relative_path":"primary/001.jpg","source_id":"jttrv2w27r","source_version":"1","source_label":"Bacterial Spot","evaluation_label":"bacterial_spot","group_id":"reviewed-capture-group-001","split":"calibration","sha256":"REPLACE_WITH_ACTUAL_64_CHARACTER_SHA256","licence_url":"https://creativecommons.org/licenses/by/4.0/"}
+```
+
+This is a schema illustration, not an existing image or valid benchmark row.
+Splits: `calibration`, `smoke`, `final`. Evaluation labels: `bacterial_spot`,
+`healthy_appearance`, `early_blight`, `late_blight`, `unknown`, `unhealthy`.
+Use unknown for other crops, unrelated photos, unsupported or ambiguous symptoms;
+unhealthy preserves binary diseased annotations without inventing a diagnosis.
+Use a separate source_id per challenge stratum for stratified abstention reporting.
+Specific labels require exact approved source aliases. Never map Blight Leaf,
+Yellow Leaf, Leaf Curl, Diseased or D to a specific condition.
+
+Keep group_id stable for the same leaf/capture sequence within a source; review
+sequences across sources too. Never assign per-image groups to hide related
+captures. Store sensitive manifests in ignored data/private/, not Git.
+
+Partition before inference with seed **20261114**, at group level. Freeze all
+three manifests. The tools check hashes and cross-split groups/perceptual matches.
+Cross-split near-matches block inference; review and regroup or remove affected
+samples. Within-split near-matches are reported for human inspection. Perceptual
+hashes cannot establish true field or pretraining independence.
+
+Smoke: 24 primary images (6 each bacterial, healthy, early and late blight),
+16 Pirojpur images (8 bacterial, 8 healthy), 20 challenge images (4 each other
+crop, unrelated, poor quality, unsupported tomato, ambiguous/mixed). This becomes
+model-selection data; it is not an untouched general accuracy benchmark.
+
+Calibration target: at least 20 per primary class above plus separate negative
+controls. Final target: all eligible remaining Pirojpur bacterial images, at least
+100 healthy, 100 other-condition images and 40 fresh challenge images, subject to
+nonduplicate availability. Preserve the optional binary dataset's provided split.
+
+Acquire only licensed files after checking sizes, provenance and annotations.
+Mendeley landing pages loaded during planning, but file-list requests returned
+403. Actual download success and archive layout remain unverified. No automated
+dataset acquisition or access-control bypass is provided. Synthetic test fixtures
+are never agricultural evidence.

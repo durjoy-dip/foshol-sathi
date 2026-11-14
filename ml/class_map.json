@@ -1,0 +1,17 @@
+{
+  "release_candidates": ["bacterial_spot", "healthy_appearance"],
+  "aliases": {
+    "Bacterial Spot": "bacterial_spot",
+    "Healthy": "healthy_appearance",
+    "Disease-Free": "healthy_appearance",
+    "Early Blight": "early_blight",
+    "Late Blight": "late_blight",
+    "Tomato___Bacterial_spot": "bacterial_spot",
+    "Tomato___healthy": "healthy_appearance",
+    "Tomato___Early_blight": "early_blight",
+    "Tomato___Late_blight": "late_blight"
+  },
+  "ambiguous_labels": ["Blight Leaf", "Yellow Leaf", "Leaf Curl", "Diseased", "D"],
+  "research_only": ["early_blight", "late_blight"],
+  "default": "unknown"
+}
