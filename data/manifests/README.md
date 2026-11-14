@@ -1,6 +1,12 @@
 # Image manifests
 
-No field images or labelled field manifests have been acquired. All manifests are
+Phase 3 actual-image manifests are frozen in `data/manifests/phase3/`: 150 A
+calibration images, 60 B smoke images and 563 B images reserved from inference.
+See docs/PHASE3_FIELD_RESULTS.md for exclusions, seed, label-review limits and
+why these are not expert-confirmed independent ground truth. Do not overwrite
+them or infer reserved images. Actual command lines: reports/phase3/commands.txt.
+
+All manifests are
 UTF-8 JSONL; pass a separate `--data-root`. Each row requires exactly these strings:
 
 ```json
@@ -26,7 +32,8 @@ Cross-split near-matches block inference; review and regroup or remove affected
 samples. Within-split near-matches are reported for human inspection. Perceptual
 hashes cannot establish true field or pretraining independence.
 
-Smoke: 24 primary images (6 each bacterial, healthy, early and late blight),
+Historical proposed smoke composition, superseded for Phase 3 by the actual-file
+constraints documented above: 24 primary images (6 each bacterial, healthy, early and late blight),
 16 Pirojpur images (8 bacterial, 8 healthy), 20 challenge images (4 each other
 crop, unrelated, poor quality, unsupported tomato, ambiguous/mixed). This becomes
 model-selection data; it is not an untouched general accuracy benchmark.

@@ -1,0 +1,31 @@
+{
+  "model": "convnext",
+  "revision": "a8fbdef1783c0016f67fe5e2c12ff835cfa9322a",
+  "labels": [
+    "Bacterial Spot",
+    "Early Blight",
+    "Fusarium Wilt",
+    "Healthy",
+    "Late Blight",
+    "Leaf Miner",
+    "Leaf Mold",
+    "Mosaic Virus",
+    "Septoria Leaf Spot",
+    "Spider Mites",
+    "Target Spot",
+    "Verticillium Wilt",
+    "Yellow Leaf Curl Virus"
+  ],
+  "calibration_fingerprint": "26dd0e3309f9e9ea254056745ecfd0f528d3213b8eb2fb344b64181d8c5e9ff7",
+  "rules": {
+    "healthy_appearance": {
+      "score": 0.45,
+      "margin": 0.2,
+      "accepted": 25,
+      "correct": 23
+    }
+  },
+  "release_approved": false,
+  "status": "research_only_requires_independent_evaluation",
+  "id": "0f6890c202e5a4664800e9acee83061d3af7abe775a8618cfb54eaa62d229218"
+}

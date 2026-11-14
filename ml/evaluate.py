@@ -39,8 +39,10 @@ def main():
     # All loading paths below are offline; no implicit model downloads.
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    rows = manifests([args.manifest], args.data_root)
-    all_rows = manifests(args.all_manifests, args.data_root)
+    # The joint audit below decodes all images, including reserved ones for leakage
+    # checks only. Hash/schema validation remains enabled here; avoid repeat decode.
+    rows = manifests([args.manifest], args.data_root, check_images=False)
+    all_rows = manifests(args.all_manifests, args.data_root, check_images=False)
     if {r["split"] for r in all_rows} != SPLITS:
         raise ValueError("Joint audit must include reserved calibration, smoke and final splits")
     if not {r["sample_id"] for r in rows} <= {r["sample_id"] for r in all_rows}:
@@ -99,6 +101,8 @@ def main():
                 {
                     "sample_id": row["sample_id"],
                     "source_id": row["source_id"],
+                    "source_label": row["source_label"],
+                    "sha256": row["sha256"],
                     "group_id": row["group_id"],
                     "truth": row["evaluation_label"],
                     "raw_label": model.labels[raw_index],

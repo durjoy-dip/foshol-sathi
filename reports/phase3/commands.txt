@@ -1,0 +1,18 @@
+Executed on 2026-11-15 from repository root; no final inference command was run.
+Archive extraction destinations must not already exist. Original archives remain unchanged.
+
+rtk proxy .venv/bin/python -m pytest -q
+rtk proxy .venv/bin/python -m ml.ingest --archive 'data/raw/Tomato Leaf Disease Classification Dataset.zip' --destination data/raw/jttrv2w27r-v1 --report data/private/phase3/archive-a.json
+rtk proxy .venv/bin/python -m ml.ingest --archive 'data/raw/A High-Resolution Image Dataset of Tomato.zip' --destination data/raw/74zvtzx9pr-v1-wrapper --report data/private/phase3/archive-b-wrapper.json
+rtk proxy .venv/bin/python -m ml.ingest --archive 'data/raw/74zvtzx9pr-v1-wrapper/A High-Resolution Image Dataset of Tomato (Solanum/TOMATO_LEAF_DATASET.rar' --report data/private/phase3/archive-b-rar-inspect.json
+rtk proxy .venv/bin/python -m ml.ingest --archive 'data/raw/74zvtzx9pr-v1-wrapper/A High-Resolution Image Dataset of Tomato (Solanum/TOMATO_LEAF_DATASET.rar' --destination data/raw/74zvtzx9pr-v1 --report data/private/phase3/archive-b-rar.json
+rtk proxy .venv/bin/python -m ml.field_data
+rtk proxy .venv/bin/python -m ml.field_splits
+rtk proxy .venv/bin/python -m ml.audit_data --data-root data/raw --manifest data/manifests/phase3/calibration.jsonl --manifest data/manifests/phase3/smoke.jsonl --manifest data/manifests/phase3/final.jsonl --output data/private/phase3/split-audit.json
+rtk proxy .venv/bin/python -m ml.evaluate --mode calibrate --models resnet --data-root data/raw --manifest data/manifests/phase3/calibration.jsonl --all-manifests data/manifests/phase3/calibration.jsonl data/manifests/phase3/smoke.jsonl data/manifests/phase3/final.jsonl --policy-dir data/private/phase3/policies --output-dir data/private/phase3/resnet
+rtk proxy .venv/bin/python -m ml.evaluate --mode calibrate --models convnext --data-root data/raw --manifest data/manifests/phase3/calibration.jsonl --all-manifests data/manifests/phase3/calibration.jsonl data/manifests/phase3/smoke.jsonl data/manifests/phase3/final.jsonl --policy-dir data/private/phase3/policies --output-dir data/private/phase3/convnext
+rtk proxy .venv/bin/python -m ml.evaluate --mode evaluate --models resnet --data-root data/raw --manifest data/manifests/phase3/smoke.jsonl --all-manifests data/manifests/phase3/calibration.jsonl data/manifests/phase3/smoke.jsonl data/manifests/phase3/final.jsonl --policy-dir data/private/phase3/policies --output-dir data/private/phase3/resnet
+rtk proxy .venv/bin/python -m ml.evaluate --mode evaluate --models convnext --data-root data/raw --manifest data/manifests/phase3/smoke.jsonl --all-manifests data/manifests/phase3/calibration.jsonl data/manifests/phase3/smoke.jsonl data/manifests/phase3/final.jsonl --policy-dir data/private/phase3/policies --output-dir data/private/phase3/convnext
+rtk proxy .venv/bin/python -m ml.field_report
+
+One initial standalone audit terminated with exit 143; the later identical-input audit succeeded after removing repeated decoding and using equivalent integer pHash distance checks. Calibration/smoke outputs are complete. Do not call the terminated attempt a passing result.

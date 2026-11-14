@@ -2,6 +2,9 @@
   "release_candidates": ["bacterial_spot", "healthy_appearance"],
   "aliases": {
     "Bacterial Spot": "bacterial_spot",
+    "Bacteiral Spot": "bacterial_spot",
+    "Bacterial_Spot": "bacterial_spot",
+    "Disease_Free": "healthy_appearance",
     "Healthy": "healthy_appearance",
     "Disease-Free": "healthy_appearance",
     "Early Blight": "early_blight",

@@ -1,0 +1,1031 @@
+{
+  "date": "2026-11-15",
+  "decision": "PIVOT_TO_ADVISORY_FIRST_CROP_GUARDIAN",
+  "release_approved": false,
+  "enabled_diagnostic_conditions": [],
+  "source_version_evidence": "User-attested Mendeley v1; local counts agree; no embedded DOI or publisher hash in archives",
+  "acquisitions": [
+    {
+      "filename": "Tomato Leaf Disease Classification Dataset.zip",
+      "format": "ZIP",
+      "bytes": 285706439,
+      "sha256": "7e24afdb81e0b6b0c189c5588fb57571ebe518b873dc5cb9cd8b52bba4a67069",
+      "expanded_bytes": 286185319,
+      "integrity": "All payloads streamed without ZIP CRC/libarchive errors; original unchanged",
+      "destination": "data/raw/jttrv2w27r-v1"
+    },
+    {
+      "filename": "A High-Resolution Image Dataset of Tomato.zip",
+      "format": "ZIP",
+      "bytes": 777255074,
+      "sha256": "f1ce0869ca64772e23e4ec9316f52f8b7ab397aaf17510305942533d7b322e97",
+      "expanded_bytes": 777648174,
+      "integrity": "All payloads streamed without ZIP CRC/libarchive errors; original unchanged",
+      "destination": "data/raw/74zvtzx9pr-v1-wrapper"
+    },
+    {
+      "filename": "TOMATO_LEAF_DATASET.rar",
+      "format": "RAR",
+      "bytes": 777648174,
+      "sha256": "a8bdcfa949fad6292f0a81dad44eaba660c76a749f56b73cf8b12c6b649d0286",
+      "expanded_bytes": 781336173,
+      "integrity": "All payloads streamed without ZIP CRC/libarchive errors; original unchanged",
+      "destination": "data/raw/74zvtzx9pr-v1"
+    }
+  ],
+  "datasets": {
+    "jttrv2w27r": {
+      "count": 2995,
+      "source_classes": {
+        "Bacteiral Spot": 117,
+        "Early Blight": 524,
+        "Healthy": 380,
+        "Late Blight": 112,
+        "Leaf Miner Flies": 884,
+        "Magnesium Deficiency": 744,
+        "Yellow Leaf Curl Virus": 234
+      },
+      "formats": {
+        "JPEG": 2995
+      },
+      "dimensions_min_max": {
+        "width": [
+          640,
+          640
+        ],
+        "height": [
+          640,
+          640
+        ]
+      },
+      "decode_eligible": 2995,
+      "decode_rejected": 0,
+      "rejections_by_class": {},
+      "rejection_reasons": {},
+      "non_singleton_group_members": 1002,
+      "split_eligible_singletons": 1993
+    },
+    "74zvtzx9pr": {
+      "count": 1007,
+      "source_classes": {
+        "Bacterial_Spot": 74,
+        "Blight_Leaf": 53,
+        "Fusarium_Wilt": 28,
+        "Leaf_Curl": 264,
+        "Mosaic_Virus": 51,
+        "Septoria_Leaf_Spot": 91,
+        "Shot_Hole_Disease": 141,
+        "Yellow_Leaf": 18,
+        "Disease_Free": 287
+      },
+      "formats": {
+        "JPEG": 816,
+        "PNG": 191
+      },
+      "dimensions_min_max": {
+        "width": [
+          91,
+          8160
+        ],
+        "height": [
+          131,
+          6991
+        ]
+      },
+      "decode_eligible": 737,
+      "decode_rejected": 270,
+      "rejections_by_class": {
+        "Bacterial_Spot": 18,
+        "Blight_Leaf": 4,
+        "Leaf_Curl": 29,
+        "Mosaic_Virus": 7,
+        "Septoria_Leaf_Spot": 13,
+        "Shot_Hole_Disease": 13,
+        "Disease_Free": 186
+      },
+      "rejection_reasons": {
+        "DecompressionBombError": 6,
+        "DecompressionBombWarning": 71,
+        "ValueError": 193
+      },
+      "non_singleton_group_members": 169,
+      "split_eligible_singletons": 623
+    }
+  },
+  "models": {
+    "resnet": {
+      "revision": "e5c713fe76c83137b315696ba4659e3fc6078385",
+      "manifest_fingerprint": "500eae3705f97a5f4f1c065aad9e07303de061114991594e5436ba60458c4ab4",
+      "policy": {
+        "model": "resnet",
+        "revision": "e5c713fe76c83137b315696ba4659e3fc6078385",
+        "labels": [
+          "Apple___Apple_scab",
+          "Apple___Black_rot",
+          "Apple___Cedar_apple_rust",
+          "Apple___healthy",
+          "Blueberry___healthy",
+          "Cherry_(including_sour)___Powdery_mildew",
+          "Cherry_(including_sour)___healthy",
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "Corn_(maize)___Common_rust_",
+          "Corn_(maize)___Northern_Leaf_Blight",
+          "Corn_(maize)___healthy",
+          "Grape___Black_rot",
+          "Grape___Esca_(Black_Measles)",
+          "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+          "Grape___healthy",
+          "Orange___Haunglongbing_(Citrus_greening)",
+          "Peach___Bacterial_spot",
+          "Peach___healthy",
+          "Pepper,_bell___Bacterial_spot",
+          "Pepper,_bell___healthy",
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy",
+          "Raspberry___healthy",
+          "Soybean___healthy",
+          "Squash___Powdery_mildew",
+          "Strawberry___Leaf_scorch",
+          "Strawberry___healthy",
+          "Tomato___Bacterial_spot",
+          "Tomato___Early_blight",
+          "Tomato___Late_blight",
+          "Tomato___Leaf_Mold",
+          "Tomato___Septoria_leaf_spot",
+          "Tomato___Spider_mites Two-spotted_spider_mite",
+          "Tomato___Target_Spot",
+          "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "Tomato___Tomato_mosaic_virus",
+          "Tomato___healthy"
+        ],
+        "calibration_fingerprint": "26dd0e3309f9e9ea254056745ecfd0f528d3213b8eb2fb344b64181d8c5e9ff7",
+        "rules": {},
+        "release_approved": false,
+        "status": "research_only_requires_independent_evaluation",
+        "id": "b5b24d7fe428baf62701d868d8b5bb345bc52ca9a66277364bcf16a1d60a28dc"
+      },
+      "metrics": {
+        "samples": 60,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 12,
+            "raw_precision": {
+              "numerator": 0,
+              "denominator": 3,
+              "rate": 0.0,
+              "wilson95": [
+                5.551115123125783e-17,
+                0.5614970317550454
+              ]
+            },
+            "raw_recall": {
+              "numerator": 0,
+              "denominator": 12,
+              "rate": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "raw_f1": 0,
+            "accepted_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "correct_accepted_recall": {
+              "numerator": 0,
+              "denominator": 12,
+              "rate": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "abstention": {
+              "numerator": 12,
+              "denominator": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1
+              ]
+            }
+          },
+          "healthy_appearance": {
+            "support": 12,
+            "raw_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "raw_recall": {
+              "numerator": 0,
+              "denominator": 12,
+              "rate": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "raw_f1": 0,
+            "accepted_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "correct_accepted_recall": {
+              "numerator": 0,
+              "denominator": 12,
+              "rate": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "abstention": {
+              "numerator": 12,
+              "denominator": 12,
+              "rate": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1
+              ]
+            }
+          },
+          "unhealthy": {
+            "support": 36,
+            "raw_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "raw_recall": {
+              "numerator": 0,
+              "denominator": 36,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.09641862859446367
+              ]
+            },
+            "raw_f1": 0,
+            "accepted_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "correct_accepted_recall": {
+              "numerator": 0,
+              "denominator": 36,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.09641862859446367
+              ]
+            },
+            "abstention": {
+              "numerator": 36,
+              "denominator": 36,
+              "rate": 1.0,
+              "wilson95": [
+                0.9035813714055363,
+                1
+              ]
+            }
+          }
+        },
+        "raw_confusion": [
+          {
+            "truth": "bacterial_spot",
+            "prediction": "late_blight",
+            "count": 1
+          },
+          {
+            "truth": "bacterial_spot",
+            "prediction": "unknown",
+            "count": 11
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "late_blight",
+            "count": 2
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "unknown",
+            "count": 10
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "bacterial_spot",
+            "count": 3
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "early_blight",
+            "count": 2
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "late_blight",
+            "count": 2
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "unknown",
+            "count": 29
+          }
+        ],
+        "confusion": [
+          {
+            "truth": "bacterial_spot",
+            "prediction": "unknown",
+            "count": 12
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "unknown",
+            "count": 12
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "unknown",
+            "count": 36
+          }
+        ],
+        "coverage": {
+          "numerator": 0,
+          "denominator": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.06017185214208986
+          ]
+        },
+        "accepted_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unhealthy_to_healthy": {
+          "numerator": 0,
+          "denominator": 48,
+          "rate": 0.0,
+          "wilson95": [
+            6.938893903907228e-18,
+            0.07410012966611748
+          ]
+        },
+        "unsupported_false_acceptance": {
+          "numerator": 0,
+          "denominator": 36,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.09641862859446367
+          ]
+        },
+        "by_source": {
+          "74zvtzx9pr": {
+            "samples": 60,
+            "abstention": {
+              "numerator": 60,
+              "denominator": 60,
+              "rate": 1.0,
+              "wilson95": [
+                0.93982814785791,
+                0.9999999999999998
+              ]
+            }
+          }
+        },
+        "interval_note": "Wilson intervals assume independent samples; capture-group correlation is not corrected."
+      },
+      "abstention": {
+        "numerator": 60,
+        "denominator": 60,
+        "rate": 1.0,
+        "wilson95": [
+          0.93982814785791,
+          0.9999999999999998
+        ]
+      },
+      "original_label_confusion": {
+        "Bacterial_Spot": {
+          "Tomato___Late_blight": 1,
+          "Squash___Powdery_mildew": 2,
+          "Tomato___Tomato_mosaic_virus": 1,
+          "Tomato___Leaf_Mold": 2,
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 1,
+          "Apple___Cedar_apple_rust": 1,
+          "Potato___Early_blight": 1,
+          "Soybean___healthy": 3
+        },
+        "Blight_Leaf": {
+          "Pepper,_bell___Bacterial_spot": 1,
+          "Tomato___Bacterial_spot": 1,
+          "Corn_(maize)___Common_rust_": 2,
+          "Potato___Early_blight": 2
+        },
+        "Disease_Free": {
+          "Tomato___Late_blight": 2,
+          "Soybean___healthy": 2,
+          "Tomato___Leaf_Mold": 4,
+          "Tomato___Septoria_leaf_spot": 2,
+          "Blueberry___healthy": 1,
+          "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1
+        },
+        "Fusarium_Wilt": {
+          "Corn_(maize)___Common_rust_": 1,
+          "Tomato___Leaf_Mold": 1,
+          "Tomato___Late_blight": 1,
+          "Corn_(maize)___Northern_Leaf_Blight": 1,
+          "Potato___Early_blight": 1
+        },
+        "Leaf_Curl": {
+          "Tomato___Early_blight": 1,
+          "Apple___Apple_scab": 1,
+          "Tomato___Late_blight": 1,
+          "Pepper,_bell___healthy": 1,
+          "Soybean___healthy": 1
+        },
+        "Mosaic_Virus": {
+          "Squash___Powdery_mildew": 1,
+          "Soybean___healthy": 4
+        },
+        "Septoria_Leaf_Spot": {
+          "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 2,
+          "Soybean___healthy": 2,
+          "Potato___Early_blight": 1
+        },
+        "Shot_Hole_Disease": {
+          "Soybean___healthy": 2,
+          "Tomato___Bacterial_spot": 1,
+          "Squash___Powdery_mildew": 1,
+          "Tomato___Early_blight": 1
+        },
+        "Yellow_Leaf": {
+          "Tomato___Bacterial_spot": 1,
+          "Potato___Early_blight": 2,
+          "Pepper,_bell___Bacterial_spot": 1,
+          "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1
+        }
+      },
+      "timing": {
+        "model_load_seconds": 1.9550623199993424,
+        "first_inference_seconds": 0.05361137100044289,
+        "warm_p50_seconds": 0.06219080199844029,
+        "warm_p95_seconds": 0.11240746150015182,
+        "peak_process_rss_bytes": 624799744
+      },
+      "image_to_result_p50_seconds": 0.08363793500029715,
+      "image_to_result_p95_seconds": 0.17360658910010895,
+      "false_healthy_cases": []
+    },
+    "convnext": {
+      "revision": "a8fbdef1783c0016f67fe5e2c12ff835cfa9322a",
+      "manifest_fingerprint": "500eae3705f97a5f4f1c065aad9e07303de061114991594e5436ba60458c4ab4",
+      "policy": {
+        "model": "convnext",
+        "revision": "a8fbdef1783c0016f67fe5e2c12ff835cfa9322a",
+        "labels": [
+          "Bacterial Spot",
+          "Early Blight",
+          "Fusarium Wilt",
+          "Healthy",
+          "Late Blight",
+          "Leaf Miner",
+          "Leaf Mold",
+          "Mosaic Virus",
+          "Septoria Leaf Spot",
+          "Spider Mites",
+          "Target Spot",
+          "Verticillium Wilt",
+          "Yellow Leaf Curl Virus"
+        ],
+        "calibration_fingerprint": "26dd0e3309f9e9ea254056745ecfd0f528d3213b8eb2fb344b64181d8c5e9ff7",
+        "rules": {
+          "healthy_appearance": {
+            "score": 0.45,
+            "margin": 0.2,
+            "accepted": 25,
+            "correct": 23
+          }
+        },
+        "release_approved": false,
+        "status": "research_only_requires_independent_evaluation",
+        "id": "0f6890c202e5a4664800e9acee83061d3af7abe775a8618cfb54eaa62d229218"
+      },
+      "metrics": {
+        "samples": 60,
+        "per_class": {
+          "bacterial_spot": {
+            "support": 12,
+            "raw_precision": {
+              "numerator": 3,
+              "denominator": 7,
+              "rate": 0.42857142857142855,
+              "wilson95": [
+                0.15821985525146975,
+                0.7495416354723428
+              ]
+            },
+            "raw_recall": {
+              "numerator": 3,
+              "denominator": 12,
+              "rate": 0.25,
+              "wilson95": [
+                0.08894166839405471,
+                0.5323053349335657
+              ]
+            },
+            "raw_f1": 0.3157894736842105,
+            "accepted_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "correct_accepted_recall": {
+              "numerator": 0,
+              "denominator": 12,
+              "rate": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "abstention": {
+              "numerator": 10,
+              "denominator": 12,
+              "rate": 0.8333333333333334,
+              "wilson95": [
+                0.5519691377470266,
+                0.9530348578161463
+              ]
+            }
+          },
+          "healthy_appearance": {
+            "support": 12,
+            "raw_precision": {
+              "numerator": 5,
+              "denominator": 17,
+              "rate": 0.29411764705882354,
+              "wilson95": [
+                0.1327998961029523,
+                0.5313311006653985
+              ]
+            },
+            "raw_recall": {
+              "numerator": 5,
+              "denominator": 12,
+              "rate": 0.4166666666666667,
+              "wilson95": [
+                0.19326031365875665,
+                0.6804886874504503
+              ]
+            },
+            "raw_f1": 0.3448275862068966,
+            "accepted_precision": {
+              "numerator": 5,
+              "denominator": 15,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.1517632443971473,
+                0.5828645226148023
+              ]
+            },
+            "correct_accepted_recall": {
+              "numerator": 5,
+              "denominator": 12,
+              "rate": 0.4166666666666667,
+              "wilson95": [
+                0.19326031365875665,
+                0.6804886874504503
+              ]
+            },
+            "abstention": {
+              "numerator": 7,
+              "denominator": 12,
+              "rate": 0.5833333333333334,
+              "wilson95": [
+                0.31951131254954973,
+                0.8067396863412435
+              ]
+            }
+          },
+          "unhealthy": {
+            "support": 36,
+            "raw_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "raw_recall": {
+              "numerator": 0,
+              "denominator": 36,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.09641862859446367
+              ]
+            },
+            "raw_f1": 0,
+            "accepted_precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "rate": null,
+              "wilson95": null
+            },
+            "correct_accepted_recall": {
+              "numerator": 0,
+              "denominator": 36,
+              "rate": 0.0,
+              "wilson95": [
+                0,
+                0.09641862859446367
+              ]
+            },
+            "abstention": {
+              "numerator": 28,
+              "denominator": 36,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.6191529705388181,
+                0.8828366802420353
+              ]
+            }
+          }
+        },
+        "raw_confusion": [
+          {
+            "truth": "bacterial_spot",
+            "prediction": "bacterial_spot",
+            "count": 3
+          },
+          {
+            "truth": "bacterial_spot",
+            "prediction": "early_blight",
+            "count": 2
+          },
+          {
+            "truth": "bacterial_spot",
+            "prediction": "healthy_appearance",
+            "count": 3
+          },
+          {
+            "truth": "bacterial_spot",
+            "prediction": "late_blight",
+            "count": 2
+          },
+          {
+            "truth": "bacterial_spot",
+            "prediction": "unknown",
+            "count": 2
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "healthy_appearance",
+            "count": 5
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "late_blight",
+            "count": 4
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "unknown",
+            "count": 3
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "bacterial_spot",
+            "count": 4
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "early_blight",
+            "count": 6
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "healthy_appearance",
+            "count": 9
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "late_blight",
+            "count": 7
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "unknown",
+            "count": 10
+          }
+        ],
+        "confusion": [
+          {
+            "truth": "bacterial_spot",
+            "prediction": "healthy_appearance",
+            "count": 2
+          },
+          {
+            "truth": "bacterial_spot",
+            "prediction": "unknown",
+            "count": 10
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "healthy_appearance",
+            "count": 5
+          },
+          {
+            "truth": "healthy_appearance",
+            "prediction": "unknown",
+            "count": 7
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "healthy_appearance",
+            "count": 8
+          },
+          {
+            "truth": "unhealthy",
+            "prediction": "unknown",
+            "count": 28
+          }
+        ],
+        "coverage": {
+          "numerator": 15,
+          "denominator": 60,
+          "rate": 0.25,
+          "wilson95": [
+            0.15776522530056675,
+            0.37232070077047824
+          ]
+        },
+        "accepted_precision": {
+          "numerator": 5,
+          "denominator": 15,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.1517632443971473,
+            0.5828645226148023
+          ]
+        },
+        "unhealthy_to_healthy": {
+          "numerator": 10,
+          "denominator": 48,
+          "rate": 0.20833333333333334,
+          "wilson95": [
+            0.11730272957905595,
+            0.34258901272617925
+          ]
+        },
+        "unsupported_false_acceptance": {
+          "numerator": 8,
+          "denominator": 36,
+          "rate": 0.2222222222222222,
+          "wilson95": [
+            0.11716331975796462,
+            0.3808470294611818
+          ]
+        },
+        "by_source": {
+          "74zvtzx9pr": {
+            "samples": 60,
+            "abstention": {
+              "numerator": 45,
+              "denominator": 60,
+              "rate": 0.75,
+              "wilson95": [
+                0.6276792992295218,
+                0.8422347746994333
+              ]
+            }
+          }
+        },
+        "interval_note": "Wilson intervals assume independent samples; capture-group correlation is not corrected."
+      },
+      "abstention": {
+        "numerator": 45,
+        "denominator": 60,
+        "rate": 0.75,
+        "wilson95": [
+          0.6276792992295218,
+          0.8422347746994333
+        ]
+      },
+      "original_label_confusion": {
+        "Bacterial_Spot": {
+          "Late Blight": 2,
+          "Bacterial Spot": 3,
+          "Healthy": 3,
+          "Yellow Leaf Curl Virus": 1,
+          "Early Blight": 2,
+          "Leaf Miner": 1
+        },
+        "Blight_Leaf": {
+          "Verticillium Wilt": 1,
+          "Bacterial Spot": 1,
+          "Septoria Leaf Spot": 1,
+          "Late Blight": 3
+        },
+        "Disease_Free": {
+          "Septoria Leaf Spot": 3,
+          "Late Blight": 4,
+          "Healthy": 5
+        },
+        "Fusarium_Wilt": {
+          "Late Blight": 1,
+          "Verticillium Wilt": 4
+        },
+        "Leaf_Curl": {
+          "Bacterial Spot": 1,
+          "Healthy": 2,
+          "Late Blight": 1,
+          "Early Blight": 1
+        },
+        "Mosaic_Virus": {
+          "Healthy": 5
+        },
+        "Septoria_Leaf_Spot": {
+          "Early Blight": 3,
+          "Healthy": 1,
+          "Late Blight": 1
+        },
+        "Shot_Hole_Disease": {
+          "Healthy": 1,
+          "Late Blight": 1,
+          "Bacterial Spot": 2,
+          "Early Blight": 1
+        },
+        "Yellow_Leaf": {
+          "Early Blight": 1,
+          "Septoria Leaf Spot": 4
+        }
+      },
+      "timing": {
+        "model_load_seconds": 1.556661245000214,
+        "first_inference_seconds": 0.1230621329996211,
+        "warm_p50_seconds": 0.13320942200152786,
+        "warm_p95_seconds": 0.21076345670044241,
+        "peak_process_rss_bytes": 780759040
+      },
+      "image_to_result_p50_seconds": 0.15180971799964027,
+      "image_to_result_p95_seconds": 0.2289387498511132,
+      "false_healthy_cases": [
+        {
+          "sample_id": "74zvtzx9pr-b71d753b1600b084ce0d",
+          "source_label": "Bacterial_Spot",
+          "raw_label": "Healthy",
+          "raw_score": 0.8854824900627136
+        },
+        {
+          "sample_id": "74zvtzx9pr-c85b6fb55a54d471051e",
+          "source_label": "Bacterial_Spot",
+          "raw_label": "Healthy",
+          "raw_score": 0.9667619466781616
+        },
+        {
+          "sample_id": "74zvtzx9pr-fea86dba38dc62d3bf00",
+          "source_label": "Leaf_Curl",
+          "raw_label": "Healthy",
+          "raw_score": 0.9113074541091919
+        },
+        {
+          "sample_id": "74zvtzx9pr-a5f7b87379f46e3ca394",
+          "source_label": "Mosaic_Virus",
+          "raw_label": "Healthy",
+          "raw_score": 0.5911728739738464
+        },
+        {
+          "sample_id": "74zvtzx9pr-a38139a8cdbf65c308df",
+          "source_label": "Mosaic_Virus",
+          "raw_label": "Healthy",
+          "raw_score": 0.9330348968505859
+        },
+        {
+          "sample_id": "74zvtzx9pr-38c5d215f76ebdc6fac1",
+          "source_label": "Mosaic_Virus",
+          "raw_label": "Healthy",
+          "raw_score": 0.9523770809173584
+        },
+        {
+          "sample_id": "74zvtzx9pr-3f4b443b20dbb14ae64e",
+          "source_label": "Mosaic_Virus",
+          "raw_label": "Healthy",
+          "raw_score": 0.9665994048118591
+        },
+        {
+          "sample_id": "74zvtzx9pr-be32c83c31d6ab1ccbb8",
+          "source_label": "Mosaic_Virus",
+          "raw_label": "Healthy",
+          "raw_score": 0.9445413947105408
+        },
+        {
+          "sample_id": "74zvtzx9pr-2a9d2a582c87e27fbf6e",
+          "source_label": "Septoria_Leaf_Spot",
+          "raw_label": "Healthy",
+          "raw_score": 0.8106746077537537
+        },
+        {
+          "sample_id": "74zvtzx9pr-6f11b2bc6a5dfefc6224",
+          "source_label": "Shot_Hole_Disease",
+          "raw_label": "Healthy",
+          "raw_score": 0.6004555821418762
+        }
+      ]
+    }
+  },
+  "split": {
+    "seed": 20261114,
+    "independence": "Team calibration source A; smoke/reserved B; pretraining and actual capture independence unknown",
+    "exclusions": "All decode/size failures and all non-singleton pHash/SHA256 components",
+    "quality_limits": "Smoke restricted to upload-eligible originals; no resized/augmented copies",
+    "splits": {
+      "calibration": {
+        "count": 150,
+        "fingerprint": "26dd0e3309f9e9ea254056745ecfd0f528d3213b8eb2fb344b64181d8c5e9ff7",
+        "classes": {
+          "Bacteiral Spot": 40,
+          "Healthy": 40,
+          "Early Blight": 20,
+          "Late Blight": 20,
+          "Leaf Miner Flies": 10,
+          "Magnesium Deficiency": 10,
+          "Yellow Leaf Curl Virus": 10
+        }
+      },
+      "smoke": {
+        "count": 60,
+        "fingerprint": "500eae3705f97a5f4f1c065aad9e07303de061114991594e5436ba60458c4ab4",
+        "classes": {
+          "Bacterial_Spot": 12,
+          "Disease_Free": 12,
+          "Blight_Leaf": 6,
+          "Fusarium_Wilt": 5,
+          "Leaf_Curl": 5,
+          "Mosaic_Virus": 5,
+          "Septoria_Leaf_Spot": 5,
+          "Shot_Hole_Disease": 5,
+          "Yellow_Leaf": 5
+        }
+      },
+      "final": {
+        "count": 563,
+        "fingerprint": "71d5ceb5e2a41ceadda66346cc5f5c8a72f244ff5c6e98402d2c2e6bdf0380b9",
+        "classes": {
+          "Leaf_Curl": 184,
+          "Shot_Hole_Disease": 104,
+          "Septoria_Leaf_Spot": 59,
+          "Disease_Free": 89,
+          "Mosaic_Virus": 36,
+          "Fusarium_Wilt": 21,
+          "Blight_Leaf": 35,
+          "Bacterial_Spot": 27,
+          "Yellow_Leaf": 8
+        }
+      }
+    }
+  },
+  "split_audit": {
+    "samples": 773,
+    "pairs_requiring_review": [],
+    "passed": true,
+    "note": "Perceptual matches are candidates, not proof. Review capture groups manually."
+  },
+  "limitations": [
+    "Dataset labels are not expert-confirmed diagnoses",
+    "No unrelated/other-crop negative-control images available",
+    "No original capture IDs; hash grouping is not proof of independence",
+    "No inference or model selection on reserved final images",
+    "Complete upstream model training-photo overlap unknown",
+    "Oversized/undersized images excluded, not normalized or declared corrupt"
+  ],
+  "duplicates": {
+    "exact_pairs": 77,
+    "exact_cross_label_pairs": 63,
+    "all_exact_or_phash_pairs": 1315,
+    "cross_source_detected_pairs": 0,
+    "scope": "Exact hashes on all originals; pHash only decode-eligible originals"
+  },
+  "artifact_sha256": {
+    "convnext-calibrate-calibration.json": "43f8eb2a669e6e68b0ef01732e1ffcf99ae85b2f3d59474919c5548d0cd3a028",
+    "convnext-evaluate-smoke.json": "9ab6905c8b31e9a26d933d172fc2299ff791290008f97a8917a08563ef2963d5",
+    "convnext-research-policy.json": "6fd0aaf97f28ac363b4dfc3f0529e9abc1c163e60668dc8e4f73e703c564209c",
+    "resnet-calibrate-calibration.json": "ecedf7ffd85955f7a49255ae31b782331b412ca41ca9242e8a33215912a746f2",
+    "resnet-evaluate-smoke.json": "cf51b4f0297090a36033fb372549e4425f4241950dcf90d1f8487ee9cbf908f2",
+    "resnet-research-policy.json": "6183412f87a609e1d930c2e194820c4122a24f777b51715f82792ffaa1912188"
+  }
+}

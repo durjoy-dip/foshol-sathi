@@ -1,13 +1,40 @@
 # Source register
 
+## Current state — 2026-11-15
+
+Datasets A and B are now manually acquired and extracted locally. The Phase 2
+access history below remains historical. Current inventory, archive hashes,
+provenance limitations and measured results: [Phase 3 report](PHASE3_FIELD_RESULTS.md)
+and reports/phase3/summary.json. No new network download was performed.
+
+- A: user-attested Version 1, DOI 10.17632/jttrv2w27r.1; original archive
+  `data/raw/Tomato Leaf Disease Classification Dataset.zip`, observed 2026-11-15.
+  Extracted to data/raw/jttrv2w27r-v1; 2,995 JPEGs, counts match publisher. Preserve
+  Nure Alam Siddiki Rachin, Nasim Mahmud Likhon and Md Abdullah Hel Baki attribution.
+- B: user-attested Version 1, DOI 10.17632/74zvtzx9pr.1; original archive
+  `data/raw/A High-Resolution Image Dataset of Tomato.zip`, observed 2026-11-15.
+  Nested TOMATO_LEAF_DATASET.rar retained; image extraction in
+  data/raw/74zvtzx9pr-v1. 1,007 images, counts match publisher. Preserve Puja Bapari,
+  Md Zinnahtur Rahman Zitu and Mst Ummehani attribution.
+- Both declare CC BY 4.0 at their official landing URLs; no licence/DOI file was
+  embedded. Actual download timestamp/file IDs and publisher-provided checksums
+  are unavailable. Local hashes establish integrity of these acquisitions only.
+- Original images, labels and archive bytes were not altered; only metadata,
+  conservative groups and disjoint research manifests were derived. No images
+  were redistributed into Git. All selected images carry the source/version,
+  original folder label, hash and CC BY 4.0 link in manifests.
+- No diagnostic release or complete training-data independence is established.
+
+## Historical Phase 2 record
+
 Metadata rechecked for Phase 2 on 2026-11-14; field files not inspected.
 Record actual download date, checksums, author attribution and modifications on
 acquisition. Licence tags do not establish image rights or annotation quality.
 
 | Role | Version / DOI | URL | Declared licence | Status |
 |---|---|---|---|---|
-| Primary | 10.17632/jttrv2w27r.1 | https://data.mendeley.com/datasets/jttrv2w27r/1 | CC BY 4.0 | Images not acquired |
-| Independent candidate | 10.17632/74zvtzx9pr.1 | https://data.mendeley.com/datasets/74zvtzx9pr/1 | CC BY 4.0 | Healthy/bacterial overlap; pretraining independence unknown |
+| Primary | 10.17632/jttrv2w27r.1 | https://data.mendeley.com/datasets/jttrv2w27r/1 | CC BY 4.0 | Now acquired; Phase 3 audit complete with exclusions |
+| Independent candidate | 10.17632/74zvtzx9pr.1 | https://data.mendeley.com/datasets/74zvtzx9pr/1 | CC BY 4.0 | Now acquired; duplicate/label concerns; pretraining independence unknown |
 | Optional binary check | 10.17632/rnbsw72zb5.1 | https://data.mendeley.com/datasets/rnbsw72zb5/1 | CC BY 4.0 | Binary only; preserve supplied split |
 | Deferred | PlantDoc | https://github.com/pratikkayal/PlantDoc-Dataset | CC BY 4.0 | ResNet training overlap; scraped-photo provenance needs review |
 | Deferred | PlantVillage | https://huggingface.co/datasets/mohanty/PlantVillage | CC BY-SA 3.0 | Laboratory images; grouped leaf splits required |

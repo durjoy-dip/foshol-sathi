@@ -10,14 +10,14 @@ from ml.common import decode, image_path, manifests, write_json
 
 def audit(rows, root, distance=6):
     issues, hashes = [], []
-    for i, a in enumerate(rows):
+    for a in rows:
         with decode(image_path(root, a["relative_path"])) as im:
-            phash = imagehash.phash(im)
+            phash = int(str(imagehash.phash(im)), 16)
         for b, other in hashes:
             cross = a["split"] != b["split"]
             group = (a["source_id"], a["group_id"]) == (b["source_id"], b["group_id"])
             exact = a["sha256"] == b["sha256"]
-            near = phash - other <= distance
+            near = (phash ^ other).bit_count() <= distance
             if exact or (cross and group) or near:
                 issues.append(
                     {
@@ -44,7 +44,8 @@ def main():
     p.add_argument("--data-root", required=True)
     p.add_argument("--output", default="data/private/audit.json")
     args = p.parse_args()
-    result = audit(manifests(args.manifest, args.data_root), args.data_root)
+    # audit() decodes every image; avoid decoding twice without skipping validation.
+    result = audit(manifests(args.manifest, args.data_root, check_images=False), args.data_root)
     write_json(args.output, result)
     print(json.dumps(result, indent=2))
     return 0 if result["passed"] else 1

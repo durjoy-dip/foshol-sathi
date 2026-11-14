@@ -1,0 +1,51 @@
+{
+  "seed": 20261114,
+  "independence": "Team calibration source A; smoke/reserved B; pretraining and actual capture independence unknown",
+  "exclusions": "All decode/size failures and all non-singleton pHash/SHA256 components",
+  "quality_limits": "Smoke restricted to upload-eligible originals; no resized/augmented copies",
+  "splits": {
+    "calibration": {
+      "count": 150,
+      "fingerprint": "26dd0e3309f9e9ea254056745ecfd0f528d3213b8eb2fb344b64181d8c5e9ff7",
+      "classes": {
+        "Bacteiral Spot": 40,
+        "Healthy": 40,
+        "Early Blight": 20,
+        "Late Blight": 20,
+        "Leaf Miner Flies": 10,
+        "Magnesium Deficiency": 10,
+        "Yellow Leaf Curl Virus": 10
+      }
+    },
+    "smoke": {
+      "count": 60,
+      "fingerprint": "500eae3705f97a5f4f1c065aad9e07303de061114991594e5436ba60458c4ab4",
+      "classes": {
+        "Bacterial_Spot": 12,
+        "Disease_Free": 12,
+        "Blight_Leaf": 6,
+        "Fusarium_Wilt": 5,
+        "Leaf_Curl": 5,
+        "Mosaic_Virus": 5,
+        "Septoria_Leaf_Spot": 5,
+        "Shot_Hole_Disease": 5,
+        "Yellow_Leaf": 5
+      }
+    },
+    "final": {
+      "count": 563,
+      "fingerprint": "71d5ceb5e2a41ceadda66346cc5f5c8a72f244ff5c6e98402d2c2e6bdf0380b9",
+      "classes": {
+        "Leaf_Curl": 184,
+        "Shot_Hole_Disease": 104,
+        "Septoria_Leaf_Spot": 59,
+        "Disease_Free": 89,
+        "Mosaic_Virus": 36,
+        "Fusarium_Wilt": 21,
+        "Blight_Leaf": 35,
+        "Bacterial_Spot": 27,
+        "Yellow_Leaf": 8
+      }
+    }
+  }
+}

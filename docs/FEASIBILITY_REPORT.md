@@ -1,5 +1,10 @@
 # Feasibility evidence — 2026-11-14
 
+Latest (2026-11-15): [real-image Phase 3 results](PHASE3_FIELD_RESULTS.md).
+Both datasets were acquired. Neither model supports diagnostic release; the
+decision is advisory-first Crop Guardian. This file's original Phase 1 findings
+below are historical and must not be used in place of the measured field screen.
+
 Phase 2 follow-up: [acquisition and field-validation status](PHASE2_FIELD_VALIDATION.md).
 The Phase 1 synthetic checks below remain historical runtime evidence only.
 

@@ -1,8 +1,14 @@
 # ফসলসাথী — Foshol Sathi
 
 Team Odyssey's Bangladesh-focused tomato crop-health prototype. Current milestone:
-**CPU feasibility harness**. No field accuracy has been measured or diagnostic
-release enabled. The web application follows the feasibility gate.
+**Actual-image feasibility screen completed**. Two manually acquired datasets
+were audited and both models evaluated on the same 60 real images. Neither
+supports diagnostic release. The next milestone is a Bangla advisory-first photo
+workflow with real inference and explicit abstention.
+
+See [Phase 3 results](docs/PHASE3_FIELD_RESULTS.md),
+[machine-readable evidence](reports/phase3/summary.json), and the
+[next API/implementation contract](docs/PHASE3_API_CONTRACT.md).
 
 ## Setup
 
@@ -22,9 +28,12 @@ enforces a 160,000,000-byte combined weight ceiling.
 
 ## Evaluation
 
-Acquire licensed images using the [source register](docs/SOURCE_REGISTER.md) and
+For generic harness usage, acquire licensed images using the [source register](docs/SOURCE_REGISTER.md) and
 prepare the three [manifests](data/manifests/README.md). No dataset is downloaded
-automatically. These commands require actual images and nonempty manifests:
+automatically. Actual Phase 3 commands use frozen manifests under
+`data/manifests/phase3/` and separate policy/output directories; see
+[executed commands](reports/phase3/commands.txt). The following generic template
+requires actual images and nonempty manifests:
 
 ```bash
 rtk proxy .venv/bin/python -m ml.audit_data --data-root data/raw \
@@ -57,16 +66,17 @@ Scores are not disease probabilities. First inference is separated from warm
 latency; RSS is the Linux process-lifetime peak, including earlier models in a
 both-model run. Use separate model processes for isolated memory comparison.
 
-The next milestone after data access and a passing smoke gate is React/TypeScript
-with Vite served by FastAPI, transient secure uploads, evaluated abstention, and
-reviewed Bangla advice. Weather is optional. This milestone includes no frontend,
-server, deployment, database or runtime LLM.
+The disease-detection smoke gate failed. The next milestone is React/TypeScript
+with Vite served by FastAPI, transient secure uploads, actual ML execution with
+an empty diagnostic release allowlist, and reviewed Bangla advice. Weather is
+optional. No frontend/server/deployment has been built in the current data phase.
 
 See [observed evidence](docs/FEASIBILITY_REPORT.md) and the existing planning docs.
 Exact portal cutoff and applicability of guide page 39 still need confirmation.
 
-Phase 2 acquisition stopped after an official documentation request returned 403,
+Historically, Phase 2 acquisition stopped after an official documentation request returned 403,
 following the requested access policy. No field comparison was run. See the
 [browser download handoff and exact next commands](docs/PHASE2_FIELD_VALIDATION.md),
 [source-label review](docs/PHASE2_LABEL_AUDIT.md), and
-[structured access log](reports/phase2_access.json). Diagnostic scope stays restricted.
+[structured access log](reports/phase2_access.json). Phase 3 supersedes that data
+access blocker with actual local evaluation; diagnostic release remains disabled.
