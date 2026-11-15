@@ -187,3 +187,38 @@ human agricultural/Bangla review is pending. The UF/IFAS candidate could not be
 read because of redirect loops and was not added. BAMIS snippets mixing crops were
 not treated as potato-specific drainage evidence. Corrective verification is
 isolated in reports/phase85-corrective/; prior evidence remains unchanged.
+
+
+## Phase 8.6 — bounded research transfer learning
+
+The original A/B dataset versions, authors, DOI and publisher-declared CC BY 4.0
+remain as registered above. A's official v1 page and CC BY 4.0 were re-read for
+this phase; B's page timed out, so its licence/provenance relies on the prior
+verified register, not a new successful page read. No datasets were downloaded
+or redistributed, and original ZIP hashes match Phase 3.
+
+Reused `neghani/plantvillage-resnet18` at the existing pinned revision with its
+previously registered Apache-2.0 declaration. The model card could not be re-read
+in this tool session; all existing config/weight hashes were checked by the
+original strict adapter. Only a new 3,591-parameter head was trained, privately
+stored with hash receipt. No original checkpoint was modified. Existing ResNet
+and historical ConvNeXt baselines retain their original provenance limitations.
+
+Three Wikimedia non-leaf thumbnails were attempted through verified official
+links and returned HTTP 403; no alternate route/restriction bypass was attempted.
+Instead, three already installed Ubuntu wallpapers provided small non-leaf controls:
+Clouds — Tibor Mokánszki; Northan lights — Hajime Mizuno; Fuwafuwa nanbatto san
+(dark) — João Amaral. Author/CC BY-SA 4.0 coverage was checked in
+/usr/share/doc/ubuntu-wallpapers-noble/copyright, whose SHA-256 is retained in
+reports/phase86/control_sources.json. Upstream source:
+https://launchpad.net/ubuntu-wallpapers ; licence:
+https://creativecommons.org/licenses/by-sa/4.0/ . Two are photographs, one is an
+illustration. Local copies were resized to <=960 pixels and JPEG-reencoded;
+credits/licence/modifications are retained. Images remain ignored and are not
+redistributed through Git. These are obvious controls, not Bangladesh field
+photos or representative other-crop/OOD validation.
+
+The new model failed its deployment gate. Neither source folder labels nor local
+training establish validated symptom labels, diagnosis or agricultural efficacy.
+Full results, scope and control-access history: docs/PHASE86_DELIVERY.md and
+reports/phase86/. No reserved field image was inferred or used to tune thresholds.

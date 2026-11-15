@@ -1,0 +1,1028 @@
+{
+  "note": "Derived from frozen predictions only; no new inference or threshold tuning",
+  "external_raw_healthy_on_nonhealthy": {
+    "numerator": 16,
+    "denominator": 48
+  },
+  "source_test_raw_all_inputs": {
+    "samples": 272,
+    "accuracy": {
+      "numerator": 151,
+      "denominator": 272,
+      "rate": 0.5551470588235294,
+      "wilson95": [
+        0.49572909033430024,
+        0.6130290351783009
+      ]
+    },
+    "macro_f1": 0.43947012907978195,
+    "macro_denominator": 7,
+    "per_class": {
+      "Bacteiral Spot": {
+        "support": 6,
+        "precision": {
+          "numerator": 1,
+          "denominator": 10,
+          "rate": 0.1,
+          "wilson95": [
+            0.017876213095072896,
+            0.4041500267952385
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.16666666666666666,
+          "wilson95": [
+            0.030053369748306635,
+            0.5635028221864702
+          ]
+        },
+        "f1": 0.125
+      },
+      "Early Blight": {
+        "support": 49,
+        "precision": {
+          "numerator": 17,
+          "denominator": 52,
+          "rate": 0.3269230769230769,
+          "wilson95": [
+            0.21522074458569176,
+            0.4624381063802606
+          ]
+        },
+        "recall": {
+          "numerator": 17,
+          "denominator": 49,
+          "rate": 0.3469387755102041,
+          "wilson95": [
+            0.22924392834538948,
+            0.48688805713027256
+          ]
+        },
+        "f1": 0.3366336633663366
+      },
+      "Healthy": {
+        "support": 27,
+        "precision": {
+          "numerator": 21,
+          "denominator": 37,
+          "rate": 0.5675675675675675,
+          "wilson95": [
+            0.4091418109016808,
+            0.7132828072284269
+          ]
+        },
+        "recall": {
+          "numerator": 21,
+          "denominator": 27,
+          "rate": 0.7777777777777778,
+          "wilson95": [
+            0.5924307113336742,
+            0.8939276054763996
+          ]
+        },
+        "f1": 0.65625
+      },
+      "Late Blight": {
+        "support": 7,
+        "precision": {
+          "numerator": 2,
+          "denominator": 12,
+          "rate": 0.16666666666666666,
+          "wilson95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ]
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 7,
+          "rate": 0.2857142857142857,
+          "wilson95": [
+            0.08221892400405678,
+            0.6410655481673808
+          ]
+        },
+        "f1": 0.2105263157894737
+      },
+      "Leaf Miner Flies": {
+        "support": 85,
+        "precision": {
+          "numerator": 46,
+          "denominator": 65,
+          "rate": 0.7076923076923077,
+          "wilson95": [
+            0.5880396276349971,
+            0.8041658901232009
+          ]
+        },
+        "recall": {
+          "numerator": 46,
+          "denominator": 85,
+          "rate": 0.5411764705882353,
+          "wilson95": [
+            0.4357633606996252,
+            0.6430286818098059
+          ]
+        },
+        "f1": 0.6133333333333333
+      },
+      "Magnesium Deficiency": {
+        "support": 78,
+        "precision": {
+          "numerator": 55,
+          "denominator": 70,
+          "rate": 0.7857142857142857,
+          "wilson95": [
+            0.676088137365211,
+            0.8656129698289221
+          ]
+        },
+        "recall": {
+          "numerator": 55,
+          "denominator": 78,
+          "rate": 0.7051282051282052,
+          "wilson95": [
+            0.596242057603573,
+            0.7947578153350141
+          ]
+        },
+        "f1": 0.7432432432432433
+      },
+      "Yellow Leaf Curl Virus": {
+        "support": 20,
+        "precision": {
+          "numerator": 9,
+          "denominator": 26,
+          "rate": 0.34615384615384615,
+          "wilson95": [
+            0.1941223032294052,
+            0.5377942881118918
+          ]
+        },
+        "recall": {
+          "numerator": 9,
+          "denominator": 20,
+          "rate": 0.45,
+          "wilson95": [
+            0.2581978582556243,
+            0.6579146575496577
+          ]
+        },
+        "f1": 0.3913043478260869
+      }
+    },
+    "confusion_labels": [
+      "Bacteiral Spot",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Miner Flies",
+      "Magnesium Deficiency",
+      "Yellow Leaf Curl Virus",
+      "unsupported_prediction_or_rejected"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        1,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        17,
+        3,
+        3,
+        9,
+        8,
+        7,
+        0
+      ],
+      [
+        2,
+        0,
+        21,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        3,
+        22,
+        3,
+        3,
+        46,
+        5,
+        3,
+        0
+      ],
+      [
+        1,
+        6,
+        4,
+        3,
+        6,
+        55,
+        3,
+        0
+      ],
+      [
+        1,
+        5,
+        4,
+        1,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "source_test_head_original_compatible_scope": {
+    "samples": 109,
+    "accuracy": {
+      "numerator": 50,
+      "denominator": 109,
+      "rate": 0.45871559633027525,
+      "wilson95": [
+        0.3681716204188823,
+        0.5520704599826033
+      ]
+    },
+    "macro_f1": 0.4253909008559333,
+    "macro_denominator": 5,
+    "per_class": {
+      "Bacteiral Spot": {
+        "support": 6,
+        "precision": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.16666666666666666,
+          "wilson95": [
+            0.030053369748306635,
+            0.5635028221864702
+          ]
+        },
+        "recall": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.16666666666666666,
+          "wilson95": [
+            0.030053369748306635,
+            0.5635028221864702
+          ]
+        },
+        "f1": 0.16666666666666666
+      },
+      "Early Blight": {
+        "support": 49,
+        "precision": {
+          "numerator": 17,
+          "denominator": 24,
+          "rate": 0.7083333333333334,
+          "wilson95": [
+            0.5083230633550337,
+            0.8508535180303913
+          ]
+        },
+        "recall": {
+          "numerator": 17,
+          "denominator": 49,
+          "rate": 0.3469387755102041,
+          "wilson95": [
+            0.22924392834538948,
+            0.48688805713027256
+          ]
+        },
+        "f1": 0.4657534246575343
+      },
+      "Healthy": {
+        "support": 27,
+        "precision": {
+          "numerator": 21,
+          "denominator": 30,
+          "rate": 0.7,
+          "wilson95": [
+            0.5212421254128504,
+            0.8333525173175619
+          ]
+        },
+        "recall": {
+          "numerator": 21,
+          "denominator": 27,
+          "rate": 0.7777777777777778,
+          "wilson95": [
+            0.5924307113336742,
+            0.8939276054763996
+          ]
+        },
+        "f1": 0.7368421052631577
+      },
+      "Late Blight": {
+        "support": 7,
+        "precision": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.09677141110578041,
+            0.700006684861608
+          ]
+        },
+        "recall": {
+          "numerator": 2,
+          "denominator": 7,
+          "rate": 0.2857142857142857,
+          "wilson95": [
+            0.08221892400405678,
+            0.6410655481673808
+          ]
+        },
+        "f1": 0.30769230769230765
+      },
+      "Leaf Miner Flies": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 13,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.22809537235419838
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Magnesium Deficiency": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.2775327998628892
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Yellow Leaf Curl Virus": {
+        "support": 20,
+        "precision": {
+          "numerator": 9,
+          "denominator": 20,
+          "rate": 0.45,
+          "wilson95": [
+            0.2581978582556243,
+            0.6579146575496577
+          ]
+        },
+        "recall": {
+          "numerator": 9,
+          "denominator": 20,
+          "rate": 0.45,
+          "wilson95": [
+            0.2581978582556243,
+            0.6579146575496577
+          ]
+        },
+        "f1": 0.45
+      }
+    },
+    "confusion_labels": [
+      "Bacteiral Spot",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Miner Flies",
+      "Magnesium Deficiency",
+      "Yellow Leaf Curl Virus",
+      "unsupported_prediction_or_rejected"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        1,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        17,
+        3,
+        3,
+        9,
+        8,
+        7,
+        0
+      ],
+      [
+        2,
+        0,
+        21,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        4,
+        1,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "external_screen_raw_all_inputs": {
+    "samples": 60,
+    "accuracy": {
+      "numerator": 4,
+      "denominator": 60,
+      "rate": 0.06666666666666667,
+      "wilson95": [
+        0.026228698724506214,
+        0.1592535731319717
+      ]
+    },
+    "macro_f1": 0.125,
+    "macro_denominator": 2,
+    "per_class": {
+      "Bacteiral Spot": {
+        "support": 12,
+        "precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 12,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "f1": 0
+      },
+      "Early Blight": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 15,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.20388330103584862
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Healthy": {
+        "support": 12,
+        "precision": {
+          "numerator": 4,
+          "denominator": 20,
+          "rate": 0.2,
+          "wilson95": [
+            0.08065766257979806,
+            0.41601743225189364
+          ]
+        },
+        "recall": {
+          "numerator": 4,
+          "denominator": 12,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.13812009109121315,
+            0.6093779111272004
+          ]
+        },
+        "f1": 0.25
+      },
+      "Late Blight": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 13,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.22809537235419838
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Leaf Miner Flies": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.43448246478317476
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Magnesium Deficiency": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Yellow Leaf Curl Virus": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      }
+    },
+    "confusion_labels": [
+      "Bacteiral Spot",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Miner Flies",
+      "Magnesium Deficiency",
+      "Yellow Leaf Curl Virus",
+      "unsupported_prediction_or_rejected"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        6,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        4,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        10,
+        10,
+        10,
+        3,
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  "external_screen_head_original_compatible_scope": {
+    "samples": 24,
+    "accuracy": {
+      "numerator": 4,
+      "denominator": 24,
+      "rate": 0.16666666666666666,
+      "wilson95": [
+        0.06678676328632951,
+        0.3585307064969906
+      ]
+    },
+    "macro_f1": 0.1818181818181818,
+    "macro_denominator": 2,
+    "per_class": {
+      "Bacteiral Spot": {
+        "support": 12,
+        "precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 12,
+          "rate": 0.0,
+          "wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ]
+        },
+        "f1": 0
+      },
+      "Early Blight": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.43448246478317476
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Healthy": {
+        "support": 12,
+        "precision": {
+          "numerator": 4,
+          "denominator": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.16818032970623614,
+            0.6873262302663417
+          ]
+        },
+        "recall": {
+          "numerator": 4,
+          "denominator": 12,
+          "rate": 0.3333333333333333,
+          "wilson95": [
+            0.13812009109121315,
+            0.6093779111272004
+          ]
+        },
+        "f1": 0.3636363636363636
+      },
+      "Late Blight": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Leaf Miner Flies": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0,
+          "wilson95": [
+            0,
+            0.6576197724933469
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Magnesium Deficiency": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0,
+          "wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ]
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      },
+      "Yellow Leaf Curl Virus": {
+        "support": 0,
+        "precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "f1": 0
+      }
+    },
+    "confusion_labels": [
+      "Bacteiral Spot",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Miner Flies",
+      "Magnesium Deficiency",
+      "Yellow Leaf Curl Virus",
+      "unsupported_prediction_or_rejected"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        2,
+        6,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        4,
+        2,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "historical_convnext_external_compatible": {
+    "correct": 8,
+    "total": 24,
+    "accuracy": 0.3333333333333333,
+    "note": "Phase 3 frozen artifact; not retrained or rerun; training provenance/overlap unknown"
+  },
+  "single_image_latency": {
+    "median_seconds": 0.038572561999899335,
+    "p95_seconds": 0.05317940100112536,
+    "count": 8,
+    "scope": "warm isolated CPU hash/decode/pHash/preprocess/encoder/head; no HTTP/network/UI; not directly comparable to historical timing"
+  }
+}

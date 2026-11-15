@@ -1,5 +1,9 @@
 # ফসলসাথী — Foshol Sathi
 
+Phase 8.6 completed a bounded tomato transfer-learning experiment. **The deployment
+gate failed; image assistance remains disabled.** The climate-first app is unchanged.
+[Measured results, methodology and manual checks](docs/PHASE86_DELIVERY.md).
+
 Phase 8.5 implements a climate-first Bangla application for **tomato, Aman rice
 and potato**, with shared crop/stage/district context, source-backed precautions,
 কৃষি সহায়ক, optional ফসলের স্বাস্থ্য and regional ফসলের ক্যালেন্ডার.

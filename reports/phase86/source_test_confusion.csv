@@ -1,0 +1,9 @@
+source_truth / raw_prediction,Bacteiral Spot,Early Blight,Healthy,Late Blight,Leaf Miner Flies,Magnesium Deficiency,Yellow Leaf Curl Virus,unsupported_prediction_or_rejected
+Bacteiral Spot,1,0,1,0,3,0,1,0
+Early Blight,2,17,3,3,9,8,7,0
+Healthy,2,0,21,0,1,1,2,0
+Late Blight,0,2,1,2,0,1,1,0
+Leaf Miner Flies,3,22,3,3,46,5,3,0
+Magnesium Deficiency,1,6,4,3,6,55,3,0
+Yellow Leaf Curl Virus,1,5,4,1,0,0,9,0
+unsupported_prediction_or_rejected,0,0,0,0,0,0,0,0

@@ -48,3 +48,25 @@ Mendeley landing pages loaded during planning, but file-list requests returned
 403. Actual download success and archive layout remain unverified. No automated
 dataset acquisition or access-control bypass is provided. Synthetic test fixtures
 are never agricultural evidence.
+
+
+## Phase 8.6 research-only partitions
+
+`data/manifests/phase86/` is a **separate research schema**, not an extension or
+relaxation of the legacy strict evaluator schema above. Use `ml.transfer`, not
+`ml.evaluate`, for these manifests. Each row preserves source ID/version/label,
+relative path, original bytes/hash/pHash/group and licence URL, and adds
+`partition` and `research_label` (nullable for unsupported B labels).
+
+Partitions: train 1,299 A; validation 272 A; calibration the existing 150 A;
+source_test 272 A; external_screen the previously seen 60 B smoke images.
+A uses its seven original folder labels only. Bacterial_Spot and Disease_Free are
+name-level aliases to A's Bacteiral Spot/Healthy; all other B labels remain
+unsupported. No generic blight/leaf-curl/yellow-leaf disease mapping is inferred.
+
+Protocol, sample fingerprints and policy were frozen before new test inference.
+Source A test is an internal same-source split. Source B is an external-source
+screen previously seen by the project, not a fresh blind field benchmark.
+**All 563 original reserved B images remain unopened for inference.** Do not
+relabel, reselect or open them to improve this failed experiment. The Phase 8.6
+classifier is research only; no farmer-facing conditions were approved.

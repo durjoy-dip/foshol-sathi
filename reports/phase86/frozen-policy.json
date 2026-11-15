@@ -1,0 +1,17 @@
+{
+  "labels": [
+    "Bacteiral Spot",
+    "Early Blight",
+    "Healthy",
+    "Late Blight",
+    "Leaf Miner Flies",
+    "Magnesium Deficiency",
+    "Yellow Leaf Curl Virus"
+  ],
+  "head_sha256": "745a3f3c5f97376df2d72b020488af27ba2970b944024590c4dafa3e9b83543c",
+  "protocol_sha256": "6aca3d26096bc41615f416deb3fd39d9076be729d845af4ac24a3453116ce41d",
+  "encoder_revision": "e5c713fe76c83137b315696ba4659e3fc6078385",
+  "rules": {},
+  "release_approved": false,
+  "note": "Frozen before all new test/external/control inference. Softmax not calibrated probability."
+}

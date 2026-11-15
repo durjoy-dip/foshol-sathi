@@ -1,0 +1,189 @@
+{
+  "seed": 20261115,
+  "status": "FROZEN_BEFORE_TRAINING",
+  "labels": [
+    "Bacteiral Spot",
+    "Early Blight",
+    "Healthy",
+    "Late Blight",
+    "Leaf Miner Flies",
+    "Magnesium Deficiency",
+    "Yellow Leaf Curl Virus"
+  ],
+  "target": "Source-folder appearance classification only; no validated visual-symptom labels",
+  "encoder": {
+    "repo": "neghani/plantvillage-resnet18",
+    "revision": "e5c713fe76c83137b315696ba4659e3fc6078385",
+    "licence": "Apache-2.0",
+    "licence_url": "https://huggingface.co/neghani/plantvillage-resnet18/blob/e5c713fe76c83137b315696ba4659e3fc6078385/README.md",
+    "expected_weight_bytes": 44838232,
+    "files": [
+      "config.json",
+      "preprocessor_config.json",
+      "model.safetensors"
+    ],
+    "preprocessing": "bundled AutoImageProcessor; RGB; no alternate crop strategy",
+    "labels": [
+      "Apple___Apple_scab",
+      "Apple___Black_rot",
+      "Apple___Cedar_apple_rust",
+      "Apple___healthy",
+      "Blueberry___healthy",
+      "Cherry_(including_sour)___Powdery_mildew",
+      "Cherry_(including_sour)___healthy",
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "Corn_(maize)___Common_rust_",
+      "Corn_(maize)___Northern_Leaf_Blight",
+      "Corn_(maize)___healthy",
+      "Grape___Black_rot",
+      "Grape___Esca_(Black_Measles)",
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "Grape___healthy",
+      "Orange___Haunglongbing_(Citrus_greening)",
+      "Peach___Bacterial_spot",
+      "Peach___healthy",
+      "Pepper,_bell___Bacterial_spot",
+      "Pepper,_bell___healthy",
+      "Potato___Early_blight",
+      "Potato___Late_blight",
+      "Potato___healthy",
+      "Raspberry___healthy",
+      "Soybean___healthy",
+      "Squash___Powdery_mildew",
+      "Strawberry___Leaf_scorch",
+      "Strawberry___healthy",
+      "Tomato___Bacterial_spot",
+      "Tomato___Early_blight",
+      "Tomato___Late_blight",
+      "Tomato___Leaf_Mold",
+      "Tomato___Septoria_leaf_spot",
+      "Tomato___Spider_mites Two-spotted_spider_mite",
+      "Tomato___Target_Spot",
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "Tomato___Tomato_mosaic_virus",
+      "Tomato___healthy"
+    ],
+    "artifacts": {
+      "config.json": {
+        "sha256": "f9bce66a728ab0ac4c5315a057da5441117968ef432a2e2d28e5e2ad3db68b70",
+        "bytes": 3552
+      },
+      "preprocessor_config.json": {
+        "sha256": "9ef34d18dbf7909143a91f05ad23457180fcfed05034bf94843f300e32a9b968",
+        "bytes": 352
+      },
+      "model.safetensors": {
+        "sha256": "a61d350df78dfd0f8187477c6f79396e18f2049bc64f0c836b96bcc309b85142",
+        "bytes": 44838232
+      }
+    }
+  },
+  "encoder_frozen": true,
+  "head": "512x7 linear softmax; standardization fitted on train only",
+  "candidates": [
+    {
+      "weight_decay": 0.0001,
+      "steps": 200,
+      "lr": 0.02
+    },
+    {
+      "weight_decay": 0.01,
+      "steps": 200,
+      "lr": 0.02
+    }
+  ],
+  "selection": "validation macro F1, then lower validation cross entropy",
+  "acceptance": "train class cosine-distance p95 plus calibration-only score/margin rules; raw softmax is uncalibrated",
+  "time_limit_seconds": 480,
+  "torch_threads": 2,
+  "batch_size": 16,
+  "splits": {
+    "train": {
+      "count": 1299,
+      "classes": {
+        "Bacteiral Spot": 34,
+        "Early Blight": 230,
+        "Healthy": 132,
+        "Late Blight": 36,
+        "Leaf Miner Flies": 402,
+        "Magnesium Deficiency": 366,
+        "Yellow Leaf Curl Virus": 99
+      },
+      "manifest_sha256": "f123b570582c2843cfe2ac43bf11b8ed9270965f8739281645f0ab78dec74345"
+    },
+    "validation": {
+      "count": 272,
+      "classes": {
+        "Bacteiral Spot": 6,
+        "Early Blight": 49,
+        "Healthy": 27,
+        "Late Blight": 7,
+        "Leaf Miner Flies": 85,
+        "Magnesium Deficiency": 78,
+        "Yellow Leaf Curl Virus": 20
+      },
+      "manifest_sha256": "20fafbec052c0d4267aaaf5c953f2aabd57efb8bc393e1efcf3efaac57c02549"
+    },
+    "calibration": {
+      "count": 150,
+      "classes": {
+        "Bacteiral Spot": 40,
+        "Healthy": 40,
+        "Early Blight": 20,
+        "Late Blight": 20,
+        "Leaf Miner Flies": 10,
+        "Magnesium Deficiency": 10,
+        "Yellow Leaf Curl Virus": 10
+      },
+      "manifest_sha256": "6c52b844c6b645a14ee42667f10bf776f24ffc1e7f8da28de5c10ad07afe2082"
+    },
+    "source_test": {
+      "count": 272,
+      "classes": {
+        "Bacteiral Spot": 6,
+        "Early Blight": 49,
+        "Healthy": 27,
+        "Late Blight": 7,
+        "Leaf Miner Flies": 85,
+        "Magnesium Deficiency": 78,
+        "Yellow Leaf Curl Virus": 20
+      },
+      "manifest_sha256": "051ea47265ace0ebfdd63109b229cfa8a6992f482a410a7eaa63a327dbc1a797"
+    },
+    "external_screen": {
+      "count": 60,
+      "classes": {
+        "Bacterial_Spot": 12,
+        "Disease_Free": 12,
+        "Blight_Leaf": 6,
+        "Fusarium_Wilt": 5,
+        "Leaf_Curl": 5,
+        "Mosaic_Virus": 5,
+        "Septoria_Leaf_Spot": 5,
+        "Shot_Hole_Disease": 5,
+        "Yellow_Leaf": 5
+      },
+      "manifest_sha256": "6f4a9c0e8e9cb255000fafc363bb426d92fa43c72bb5d4547fae18d789c24f3a"
+    }
+  },
+  "audit": {
+    "passed": true,
+    "known_cross_split_hash_group_phash_matches": 0,
+    "reserved_images_opened": false,
+    "capture_independence": "unknown; inferred groups only"
+  },
+  "inventory_sha256": "a23c42c0511b29d7a509349f45639ae7b230279542360dfe7474671d73259644",
+  "external_mapping": {
+    "Bacterial_Spot": "Bacteiral Spot",
+    "Disease_Free": "Healthy"
+  },
+  "external_limit": "B smoke previously used for Phase 3 model selection, not a blind independent holdout; upstream pretraining overlap unknown",
+  "reserved_count_untouched": 563,
+  "deployment_gate": {
+    "expert_reviewed_symptom_labels": false,
+    "fresh_independent_field_source": false,
+    "adequate_real_ood_controls": false,
+    "numerical_requirements": "per intended class accepted precision Wilson95 lower >=.90, correct accepted recall >=.50; no unsupported/control acceptance",
+    "note": "All evidence prerequisites AND numerical checks required. Never deploy a head solely on same-source accuracy."
+  }
+}

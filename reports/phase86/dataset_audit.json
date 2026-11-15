@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "jttrv2w27r": {
+      "Bacteiral Spot": 117,
+      "Early Blight": 524,
+      "Healthy": 380,
+      "Late Blight": 112,
+      "Leaf Miner Flies": 884,
+      "Magnesium Deficiency": 744,
+      "Yellow Leaf Curl Virus": 234
+    },
+    "74zvtzx9pr": {
+      "Bacterial_Spot": 74,
+      "Blight_Leaf": 53,
+      "Fusarium_Wilt": 28,
+      "Leaf_Curl": 264,
+      "Mosaic_Virus": 51,
+      "Septoria_Leaf_Spot": 91,
+      "Shot_Hole_Disease": 141,
+      "Yellow_Leaf": 18,
+      "Disease_Free": 287
+    }
+  },
+  "decode_rejected": 270,
+  "exact_duplicate_pairs": 77,
+  "cross_label_exact_pairs": 63,
+  "all_duplicate_candidate_pairs": 1315,
+  "cross_source_candidate_pairs": 0,
+  "exclusions": "All decode/size rejects, all non-singleton components; original A calibration excluded from training; B never trained",
+  "label_quality": "Source folder labels; no agronomist adjudication. No symptom/disease equivalence invented.",
+  "actual_file_paths_and_sizes_verified": 4002,
+  "leakage": {
+    "passed": true,
+    "known_cross_split_hash_group_phash_matches": 0,
+    "reserved_images_opened": false,
+    "capture_independence": "unknown; inferred groups only"
+  }
+}

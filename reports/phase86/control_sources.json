@@ -1,0 +1,71 @@
+[
+  {
+    "name": "mountain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg",
+    "status": "unavailable",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "cat",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cat_August_2010-4.jpg",
+    "status": "unavailable",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "earth",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+    "status": "unavailable",
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "clouds",
+    "status": "acquired",
+    "source_url": "https://launchpad.net/ubuntu-wallpapers",
+    "original_path": "/usr/share/backgrounds/Clouds_by_Tibor_Mokanszki.jpg",
+    "original_sha256": "745b1e5329d71dd79e4fcfae346922f0b3653b130da00590b7abe56349f264f5",
+    "author": "Tibor Mokánszki",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licence_evidence": "/usr/share/doc/ubuntu-wallpapers-noble/copyright",
+    "licence_evidence_sha256": "c7fada81a8d847f024329f6a38fc88c2d9a585c83681bdc78bf3404c8c1effcb",
+    "kind": "landscape photograph",
+    "relative_path": "phase86-controls/clouds.jpg",
+    "sha256": "a0a100a21e594ba6e21db79bd9e350983db83ec1970f5a77b8498b392a7e830f",
+    "bytes": 50805,
+    "changes": "Local bounded thumbnail to at most 960 pixels, JPEG quality 90; derivative retained under CC BY-SA 4.0; non-leaf control, not field-validation data",
+    "source_id": "ubuntu-wallpapers-nonleaf"
+  },
+  {
+    "name": "aurora",
+    "status": "acquired",
+    "source_url": "https://launchpad.net/ubuntu-wallpapers",
+    "original_path": "/usr/share/backgrounds/Northan_lights_by_mizuno.webp",
+    "original_sha256": "baa2e3e0d5467cb2cef298a5bef6f140267bbcadc3aa6d710b3968445a39191c",
+    "author": "Hajime Mizuno",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licence_evidence": "/usr/share/doc/ubuntu-wallpapers-noble/copyright",
+    "licence_evidence_sha256": "c7fada81a8d847f024329f6a38fc88c2d9a585c83681bdc78bf3404c8c1effcb",
+    "kind": "landscape photograph",
+    "relative_path": "phase86-controls/aurora.jpg",
+    "sha256": "5f908857c590059d90749c6b7fa973e576b2e46642e1c14d81c44be76a5e1d39",
+    "bytes": 65515,
+    "changes": "Local bounded thumbnail to at most 960 pixels, JPEG quality 90; derivative retained under CC BY-SA 4.0; non-leaf control, not field-validation data",
+    "source_id": "ubuntu-wallpapers-nonleaf"
+  },
+  {
+    "name": "numbat",
+    "status": "acquired",
+    "source_url": "https://launchpad.net/ubuntu-wallpapers",
+    "original_path": "/usr/share/backgrounds/Fuwafuwa_nanbatto_san_by_amaral-dark.png",
+    "original_sha256": "ecbf2b675c0f8e7cb29e8e0e82bd7e64cd9291763747fafe9317659e41554d03",
+    "author": "João Amaral",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licence_evidence": "/usr/share/doc/ubuntu-wallpapers-noble/copyright",
+    "licence_evidence_sha256": "c7fada81a8d847f024329f6a38fc88c2d9a585c83681bdc78bf3404c8c1effcb",
+    "kind": "illustration",
+    "relative_path": "phase86-controls/numbat.jpg",
+    "sha256": "ea2b87135a964902f23448ef038c3e8f81ef982c9eea8448e671ecd4fca53334",
+    "bytes": 36609,
+    "changes": "Local bounded thumbnail to at most 960 pixels, JPEG quality 90; derivative retained under CC BY-SA 4.0; non-leaf control, not field-validation data",
+    "source_id": "ubuntu-wallpapers-nonleaf"
+  }
+]

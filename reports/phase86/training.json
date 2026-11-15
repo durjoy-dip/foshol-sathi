@@ -1,0 +1,1276 @@
+{
+  "seconds": 67.27304449800067,
+  "trainable_parameters": 3591,
+  "encoder_trainable_parameters": 0,
+  "candidates": [
+    {
+      "config": {
+        "weight_decay": 0.0001,
+        "steps": 200,
+        "lr": 0.02
+      },
+      "metrics": {
+        "samples": 272,
+        "accuracy": {
+          "numerator": 156,
+          "denominator": 272,
+          "rate": 0.5735294117647058,
+          "wilson95": [
+            0.5141330176691795,
+            0.6308778163476217
+          ]
+        },
+        "macro_f1": 0.48470990045533213,
+        "macro_denominator": 7,
+        "per_class": {
+          "Bacteiral Spot": {
+            "support": 6,
+            "precision": {
+              "numerator": 2,
+              "denominator": 8,
+              "rate": 0.25,
+              "wilson95": [
+                0.071479212752109,
+                0.5907245696898311
+              ]
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 6,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.09677141110578041,
+                0.700006684861608
+              ]
+            },
+            "f1": 0.28571428571428575
+          },
+          "Early Blight": {
+            "support": 49,
+            "precision": {
+              "numerator": 20,
+              "denominator": 54,
+              "rate": 0.37037037037037035,
+              "wilson95": [
+                0.2542337519166028,
+                0.5037253264773334
+              ]
+            },
+            "recall": {
+              "numerator": 20,
+              "denominator": 49,
+              "rate": 0.40816326530612246,
+              "wilson95": [
+                0.28215238520386865,
+                0.5475268060815286
+              ]
+            },
+            "f1": 0.38834951456310685
+          },
+          "Healthy": {
+            "support": 27,
+            "precision": {
+              "numerator": 21,
+              "denominator": 37,
+              "rate": 0.5675675675675675,
+              "wilson95": [
+                0.4091418109016808,
+                0.7132828072284269
+              ]
+            },
+            "recall": {
+              "numerator": 21,
+              "denominator": 27,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.5924307113336742,
+                0.8939276054763996
+              ]
+            },
+            "f1": 0.65625
+          },
+          "Late Blight": {
+            "support": 7,
+            "precision": {
+              "numerator": 2,
+              "denominator": 14,
+              "rate": 0.14285714285714285,
+              "wilson95": [
+                0.040093921271464966,
+                0.39941379496970353
+              ]
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 7,
+              "rate": 0.2857142857142857,
+              "wilson95": [
+                0.08221892400405678,
+                0.6410655481673808
+              ]
+            },
+            "f1": 0.19047619047619047
+          },
+          "Leaf Miner Flies": {
+            "support": 85,
+            "precision": {
+              "numerator": 47,
+              "denominator": 70,
+              "rate": 0.6714285714285714,
+              "wilson95": [
+                0.5550093573883407,
+                0.770011306928139
+              ]
+            },
+            "recall": {
+              "numerator": 47,
+              "denominator": 85,
+              "rate": 0.5529411764705883,
+              "wilson95": [
+                0.44724061157197614,
+                0.6540634430830067
+              ]
+            },
+            "f1": 0.6064516129032258
+          },
+          "Magnesium Deficiency": {
+            "support": 78,
+            "precision": {
+              "numerator": 52,
+              "denominator": 64,
+              "rate": 0.8125,
+              "wilson95": [
+                0.7002563943589847,
+                0.8893535682705119
+              ]
+            },
+            "recall": {
+              "numerator": 52,
+              "denominator": 78,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.556414097126188,
+                0.761273299636414
+              ]
+            },
+            "f1": 0.7323943661971831
+          },
+          "Yellow Leaf Curl Virus": {
+            "support": 20,
+            "precision": {
+              "numerator": 12,
+              "denominator": 25,
+              "rate": 0.48,
+              "wilson95": [
+                0.30031285954112974,
+                0.6650148304964322
+              ]
+            },
+            "recall": {
+              "numerator": 12,
+              "denominator": 20,
+              "rate": 0.6,
+              "wilson95": [
+                0.3865815007622531,
+                0.781193467627183
+              ]
+            },
+            "f1": 0.5333333333333332
+          }
+        },
+        "confusion_labels": [
+          "Bacteiral Spot",
+          "Early Blight",
+          "Healthy",
+          "Late Blight",
+          "Leaf Miner Flies",
+          "Magnesium Deficiency",
+          "Yellow Leaf Curl Virus",
+          "unsupported_prediction_or_rejected"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            20,
+            8,
+            4,
+            6,
+            7,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            21,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            19,
+            3,
+            5,
+            47,
+            3,
+            6,
+            0
+          ],
+          [
+            0,
+            8,
+            1,
+            2,
+            13,
+            52,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            3,
+            1,
+            0,
+            2,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "loss": 1.3958673477172852
+    },
+    {
+      "config": {
+        "weight_decay": 0.01,
+        "steps": 200,
+        "lr": 0.02
+      },
+      "metrics": {
+        "samples": 272,
+        "accuracy": {
+          "numerator": 156,
+          "denominator": 272,
+          "rate": 0.5735294117647058,
+          "wilson95": [
+            0.5141330176691795,
+            0.6308778163476217
+          ]
+        },
+        "macro_f1": 0.48470990045533213,
+        "macro_denominator": 7,
+        "per_class": {
+          "Bacteiral Spot": {
+            "support": 6,
+            "precision": {
+              "numerator": 2,
+              "denominator": 8,
+              "rate": 0.25,
+              "wilson95": [
+                0.071479212752109,
+                0.5907245696898311
+              ]
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 6,
+              "rate": 0.3333333333333333,
+              "wilson95": [
+                0.09677141110578041,
+                0.700006684861608
+              ]
+            },
+            "f1": 0.28571428571428575
+          },
+          "Early Blight": {
+            "support": 49,
+            "precision": {
+              "numerator": 20,
+              "denominator": 54,
+              "rate": 0.37037037037037035,
+              "wilson95": [
+                0.2542337519166028,
+                0.5037253264773334
+              ]
+            },
+            "recall": {
+              "numerator": 20,
+              "denominator": 49,
+              "rate": 0.40816326530612246,
+              "wilson95": [
+                0.28215238520386865,
+                0.5475268060815286
+              ]
+            },
+            "f1": 0.38834951456310685
+          },
+          "Healthy": {
+            "support": 27,
+            "precision": {
+              "numerator": 21,
+              "denominator": 37,
+              "rate": 0.5675675675675675,
+              "wilson95": [
+                0.4091418109016808,
+                0.7132828072284269
+              ]
+            },
+            "recall": {
+              "numerator": 21,
+              "denominator": 27,
+              "rate": 0.7777777777777778,
+              "wilson95": [
+                0.5924307113336742,
+                0.8939276054763996
+              ]
+            },
+            "f1": 0.65625
+          },
+          "Late Blight": {
+            "support": 7,
+            "precision": {
+              "numerator": 2,
+              "denominator": 14,
+              "rate": 0.14285714285714285,
+              "wilson95": [
+                0.040093921271464966,
+                0.39941379496970353
+              ]
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 7,
+              "rate": 0.2857142857142857,
+              "wilson95": [
+                0.08221892400405678,
+                0.6410655481673808
+              ]
+            },
+            "f1": 0.19047619047619047
+          },
+          "Leaf Miner Flies": {
+            "support": 85,
+            "precision": {
+              "numerator": 47,
+              "denominator": 70,
+              "rate": 0.6714285714285714,
+              "wilson95": [
+                0.5550093573883407,
+                0.770011306928139
+              ]
+            },
+            "recall": {
+              "numerator": 47,
+              "denominator": 85,
+              "rate": 0.5529411764705883,
+              "wilson95": [
+                0.44724061157197614,
+                0.6540634430830067
+              ]
+            },
+            "f1": 0.6064516129032258
+          },
+          "Magnesium Deficiency": {
+            "support": 78,
+            "precision": {
+              "numerator": 52,
+              "denominator": 64,
+              "rate": 0.8125,
+              "wilson95": [
+                0.7002563943589847,
+                0.8893535682705119
+              ]
+            },
+            "recall": {
+              "numerator": 52,
+              "denominator": 78,
+              "rate": 0.6666666666666666,
+              "wilson95": [
+                0.556414097126188,
+                0.761273299636414
+              ]
+            },
+            "f1": 0.7323943661971831
+          },
+          "Yellow Leaf Curl Virus": {
+            "support": 20,
+            "precision": {
+              "numerator": 12,
+              "denominator": 25,
+              "rate": 0.48,
+              "wilson95": [
+                0.30031285954112974,
+                0.6650148304964322
+              ]
+            },
+            "recall": {
+              "numerator": 12,
+              "denominator": 20,
+              "rate": 0.6,
+              "wilson95": [
+                0.3865815007622531,
+                0.781193467627183
+              ]
+            },
+            "f1": 0.5333333333333332
+          }
+        },
+        "confusion_labels": [
+          "Bacteiral Spot",
+          "Early Blight",
+          "Healthy",
+          "Late Blight",
+          "Leaf Miner Flies",
+          "Magnesium Deficiency",
+          "Yellow Leaf Curl Virus",
+          "unsupported_prediction_or_rejected"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            20,
+            8,
+            4,
+            6,
+            7,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            21,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            19,
+            3,
+            5,
+            47,
+            3,
+            6,
+            0
+          ],
+          [
+            0,
+            8,
+            1,
+            2,
+            13,
+            52,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            3,
+            1,
+            0,
+            2,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "loss": 1.3888040781021118
+    }
+  ],
+  "selected": {
+    "weight_decay": 0.01,
+    "steps": 200,
+    "lr": 0.02
+  },
+  "feature_extraction_batches": {
+    "train": [
+      {
+        "batch": 16,
+        "seconds": 0.7097347150011046
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5079306190000352
+      },
+      {
+        "batch": 16,
+        "seconds": 0.593300745000306
+      },
+      {
+        "batch": 16,
+        "seconds": 0.574365399999806
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6030965200006904
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6970659689995955
+      },
+      {
+        "batch": 16,
+        "seconds": 0.9867569119996915
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6555997720006417
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6512304980005865
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5237575259998266
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5650742349989741
+      },
+      {
+        "batch": 16,
+        "seconds": 0.531112196000322
+      },
+      {
+        "batch": 16,
+        "seconds": 0.596935677998772
+      },
+      {
+        "batch": 16,
+        "seconds": 0.610315592999541
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5565981479994662
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6733759389990155
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5890239680011291
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6372192709986848
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6729843240009359
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6443906260010408
+      },
+      {
+        "batch": 16,
+        "seconds": 0.8091615739995177
+      },
+      {
+        "batch": 16,
+        "seconds": 0.62215252399983
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5521574860013061
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6073448749993986
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5333005899992713
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5974993519994314
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5487660670005425
+      },
+      {
+        "batch": 16,
+        "seconds": 0.604372288000377
+      },
+      {
+        "batch": 16,
+        "seconds": 0.529889171000832
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5603715880006348
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5732385709998198
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6014142699987133
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5983891559990298
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5534184419993835
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6045333669990214
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5384191110006213
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6072672829996009
+      },
+      {
+        "batch": 16,
+        "seconds": 0.516377908999857
+      },
+      {
+        "batch": 16,
+        "seconds": 0.567730736998783
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5130786810004793
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5577472710010625
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5735707040003035
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5700047720001749
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6032679439995263
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5700370630001999
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6295561820006697
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5546530160008842
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6075215490000119
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5331353010005841
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6232944240000506
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5873886609988404
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5881119160003436
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6016933020000579
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5732054050004081
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5821593319997191
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5620827999991889
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5938922650002496
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5862812409995968
+      },
+      {
+        "batch": 16,
+        "seconds": 0.597017007001341
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6492778419997194
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5661344219988678
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5893846740000299
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5703990849997354
+      },
+      {
+        "batch": 16,
+        "seconds": 0.7395526969994535
+      },
+      {
+        "batch": 16,
+        "seconds": 0.630040612000812
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5857128709994868
+      },
+      {
+        "batch": 16,
+        "seconds": 0.7218351060000714
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6267319920007139
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6213848450006481
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5955617560011888
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5717197360008868
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6363240909995511
+      },
+      {
+        "batch": 16,
+        "seconds": 0.584588342000643
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5926699550000194
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5966306919999624
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5940704080003343
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6146121210003912
+      },
+      {
+        "batch": 16,
+        "seconds": 0.7661127280007349
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5539368690006086
+      },
+      {
+        "batch": 16,
+        "seconds": 0.669930893000128
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5905733649997273
+      },
+      {
+        "batch": 3,
+        "seconds": 0.1072637979996216
+      }
+    ],
+    "validation": [
+      {
+        "batch": 16,
+        "seconds": 0.5933673120016465
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5592903579999984
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6241577520013379
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5931947019998915
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5641727380007069
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5537239709992718
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5748889149999741
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5549143549997098
+      },
+      {
+        "batch": 16,
+        "seconds": 0.554973106000034
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5935283760009042
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6689296900003683
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5682381250007893
+      },
+      {
+        "batch": 16,
+        "seconds": 0.584537034999812
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6120808209998359
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6465303260010842
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6966304699999455
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5342277990002913
+      }
+    ],
+    "calibration": [
+      {
+        "batch": 16,
+        "seconds": 0.6476583980002033
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5371835410005588
+      },
+      {
+        "batch": 16,
+        "seconds": 0.6150598860003811
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5628567059993657
+      },
+      {
+        "batch": 16,
+        "seconds": 0.8376403589991241
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5934933629996522
+      },
+      {
+        "batch": 16,
+        "seconds": 0.7462482320006529
+      },
+      {
+        "batch": 16,
+        "seconds": 0.5746580459999677
+      },
+      {
+        "batch": 16,
+        "seconds": 0.7254580480002915
+      },
+      {
+        "batch": 6,
+        "seconds": 0.19536105199949816
+      }
+    ]
+  },
+  "calibration": {
+    "samples": 150,
+    "accuracy": {
+      "numerator": 69,
+      "denominator": 150,
+      "rate": 0.46,
+      "wilson95": [
+        0.3822358341961156,
+        0.5397617853533305
+      ]
+    },
+    "macro_f1": 0.4370538422151325,
+    "macro_denominator": 7,
+    "per_class": {
+      "Bacteiral Spot": {
+        "support": 40,
+        "precision": {
+          "numerator": 8,
+          "denominator": 12,
+          "rate": 0.6666666666666666,
+          "wilson95": [
+            0.39062208887279953,
+            0.8618799089087867
+          ]
+        },
+        "recall": {
+          "numerator": 8,
+          "denominator": 40,
+          "rate": 0.2,
+          "wilson95": [
+            0.10499989725437704,
+            0.347573063463995
+          ]
+        },
+        "f1": 0.30769230769230765
+      },
+      "Early Blight": {
+        "support": 20,
+        "precision": {
+          "numerator": 7,
+          "denominator": 22,
+          "rate": 0.3181818181818182,
+          "wilson95": [
+            0.1636059318135624,
+            0.5268140225895723
+          ]
+        },
+        "recall": {
+          "numerator": 7,
+          "denominator": 20,
+          "rate": 0.35,
+          "wilson95": [
+            0.18119182410108206,
+            0.5671457233147638
+          ]
+        },
+        "f1": 0.3333333333333333
+      },
+      "Healthy": {
+        "support": 40,
+        "precision": {
+          "numerator": 28,
+          "denominator": 44,
+          "rate": 0.6363636363636364,
+          "wilson95": [
+            0.4886637687904344,
+            0.762164702911798
+          ]
+        },
+        "recall": {
+          "numerator": 28,
+          "denominator": 40,
+          "rate": 0.7,
+          "wilson95": [
+            0.5456998118185507,
+            0.8192515477025347
+          ]
+        },
+        "f1": 0.6666666666666666
+      },
+      "Late Blight": {
+        "support": 20,
+        "precision": {
+          "numerator": 8,
+          "denominator": 10,
+          "rate": 0.8,
+          "wilson95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "recall": {
+          "numerator": 8,
+          "denominator": 20,
+          "rate": 0.4,
+          "wilson95": [
+            0.21880653237281705,
+            0.6134184992377469
+          ]
+        },
+        "f1": 0.5333333333333333
+      },
+      "Leaf Miner Flies": {
+        "support": 10,
+        "precision": {
+          "numerator": 4,
+          "denominator": 26,
+          "rate": 0.15384615384615385,
+          "wilson95": [
+            0.06150033723578355,
+            0.3353119932821348
+          ]
+        },
+        "recall": {
+          "numerator": 4,
+          "denominator": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.16818032970623614,
+            0.6873262302663417
+          ]
+        },
+        "f1": 0.2222222222222222
+      },
+      "Magnesium Deficiency": {
+        "support": 10,
+        "precision": {
+          "numerator": 8,
+          "denominator": 21,
+          "rate": 0.38095238095238093,
+          "wilson95": [
+            0.20751011368564493,
+            0.5912134622488425
+          ]
+        },
+        "recall": {
+          "numerator": 8,
+          "denominator": 10,
+          "rate": 0.8,
+          "wilson95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "f1": 0.5161290322580645
+      },
+      "Yellow Leaf Curl Virus": {
+        "support": 10,
+        "precision": {
+          "numerator": 6,
+          "denominator": 15,
+          "rate": 0.4,
+          "wilson95": [
+            0.1982449614134158,
+            0.6425316987937539
+          ]
+        },
+        "recall": {
+          "numerator": 6,
+          "denominator": 10,
+          "rate": 0.6,
+          "wilson95": [
+            0.31267376973365824,
+            0.8318196702937638
+          ]
+        },
+        "f1": 0.48
+      }
+    },
+    "confusion_labels": [
+      "Bacteiral Spot",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Miner Flies",
+      "Magnesium Deficiency",
+      "Yellow Leaf Curl Virus",
+      "unsupported_prediction_or_rejected"
+    ],
+    "confusion_matrix": [
+      [
+        8,
+        6,
+        8,
+        0,
+        12,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        7,
+        2,
+        1,
+        3,
+        6,
+        1,
+        0
+      ],
+      [
+        4,
+        2,
+        28,
+        0,
+        2,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        8,
+        5,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        4,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "policy": {
+    "labels": [
+      "Bacteiral Spot",
+      "Early Blight",
+      "Healthy",
+      "Late Blight",
+      "Leaf Miner Flies",
+      "Magnesium Deficiency",
+      "Yellow Leaf Curl Virus"
+    ],
+    "head_sha256": "745a3f3c5f97376df2d72b020488af27ba2970b944024590c4dafa3e9b83543c",
+    "protocol_sha256": "6aca3d26096bc41615f416deb3fd39d9076be729d845af4ac24a3453116ce41d",
+    "encoder_revision": "e5c713fe76c83137b315696ba4659e3fc6078385",
+    "rules": {},
+    "release_approved": false,
+    "note": "Frozen before all new test/external/control inference. Softmax not calibrated probability."
+  },
+  "peak_process_rss_bytes": 685060096
+}
