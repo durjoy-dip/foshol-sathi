@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Assistant */
+        post: operations["assistant_api_v1_assistant_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/analyze": {
         parameters: {
             query?: never;
@@ -114,6 +131,56 @@ export interface components {
             text_bn: string;
             /** Source Ids */
             source_ids: string[];
+        };
+        /** ChatInput */
+        ChatInput: {
+            /** Question */
+            question: string;
+            /** District Id */
+            district_id: string;
+            /**
+             * Crop
+             * @default tomato
+             * @constant
+             */
+            crop: "tomato";
+            /** History */
+            history?: string[];
+        };
+        /** ChatResult */
+        ChatResult: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "answered" | "clarify" | "unsupported" | "unsafe";
+            /** Topic */
+            topic: string;
+            /** Answer Bn */
+            answer_bn: string;
+            /** Clarification Bn */
+            clarification_bn?: string | null;
+            /** Advice */
+            advice?: components["schemas"]["Advice"][];
+            /** Sources */
+            sources?: components["schemas"]["Source"][];
+            weather: components["schemas"]["Weather"];
+            ai: components["schemas"]["AIStatus"];
+            /**
+             * Review Status Bn
+             * @default উৎস দেখে সাজানো প্রাথমিক সহায়তা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।
+             */
+            review_status_bn: string;
+            /**
+             * Context Used
+             * @default false
+             */
+            context_used: boolean;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** ImageStatus */
         ImageStatus: {
@@ -188,6 +255,19 @@ export interface components {
             locator: string;
             /** Usage */
             usage: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
         /** Weather */
         Weather: {
@@ -293,6 +373,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    assistant_api_v1_assistant_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

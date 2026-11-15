@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-15",
+  "python_tests_passed": 109,
+  "frontend_production_build": "passed",
+  "ruff": "passed",
+  "fresh_process_browser_checks": {
+    "climate_regression": 9,
+    "assistant_actual_local_ai": 4,
+    "assistant_lookup_fallback": 4,
+    "total": 17,
+    "climate_widths": [
+      360,
+      390,
+      440,
+      768,
+      1360
+    ],
+    "assistant_viewports": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "actual_comparison": {
+    "questions": 18,
+    "expected_engineering_topics_matched": 18,
+    "actual_ai_executions": 13,
+    "safe_no_inference_cases": 5,
+    "same_order_including_abstentions": 14,
+    "source_linkage_valid": true,
+    "agronomic_quality_validated": false,
+    "superiority": "not demonstrated"
+  },
+  "history_context": "API and actual browser follow-up checks passed",
+  "weather": "actual authorized MET forecast context available; nonweather queries tested to avoid weather calls",
+  "historical_protected_file_hashes_unchanged": 21,
+  "confirmed_test_failures_resolved": [
+    "Assistant test label exact-match locator corrected",
+    "Climate browser initial run connection refused after background server stopped; lifecycle-managed rerun passed"
+  ],
+  "human_review": false,
+  "farmer_validation": false,
+  "reserved_image_inference": false,
+  "deployment": false
+}

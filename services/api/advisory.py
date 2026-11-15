@@ -48,6 +48,18 @@ def load_knowledge():
     for card in kb["cards"]:
         if not card["source_ids"] or not set(card["source_ids"]) <= sources:
             raise ValueError("Ungrounded knowledge card")
+    records = kb.get("assistant_records", [])
+    if len({r["id"] for r in records}) != len(records):
+        raise ValueError("Duplicate assistant knowledge IDs")
+    for r in records:
+        if (
+            not r["source_ids"]
+            or not set(r["source_ids"]) <= sources
+            or not all(
+                r.get(k) for k in ["topic", "crop", "evidence", "conditions", "review_status"]
+            )
+        ):
+            raise ValueError("Ungrounded assistant knowledge")
     return kb
 
 

@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-15-v3",
+  "version": "2026-11-15-v4",
   "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
   "sources": [
     {
@@ -116,6 +116,246 @@
       "conditions": [
         "dry_forecast",
         "unknown_forecast"
+      ]
+    }
+  ],
+  "assistant_records": [
+    {
+      "id": "drainage",
+      "title_bn": "জমে থাকা পানি সরানোর ব্যবস্থা দেখুন",
+      "text_bn": "টমেটো গাছ জলাবদ্ধতা সহ্য করতে পারে না। জমিতে পানি জমে থাকলে নালা দিয়ে অতিরিক্ত পানি বের হওয়ার পথ পরিষ্কার রাখুন।",
+      "symptoms": [
+        "waterlogged",
+        "wilting",
+        "yellowing"
+      ],
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "action_en": "If standing water is present, clear drainage channels. Check drainage before forecast rain; rainfall does not establish flooding.",
+      "conditions": [
+        "reported_standing_water",
+        "forecast_rain"
+      ],
+      "crop": "tomato",
+      "topic": "waterlogging",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "evidence": "টমেটো গাছ জলাবদ্ধতা সহ্য করতে পারে না। অতিরিক্ত বৃষ্টির পানি নালা কেটে বের করে দিতে হবে।",
+      "locator": "সেচ: tomato cannot tolerate waterlogging; irrigate through channels, prevent water reaching bed surface",
+      "sources": [
+        {
+          "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
+          "url": "https://www.bamis.gov.bd/crops/view/13"
+        }
+      ]
+    },
+    {
+      "id": "wet-foliage",
+      "title_bn": "ভেজা পাতায় কাজ করা এড়িয়ে চলুন",
+      "text_bn": "পাতা ভেজা থাকলে শুকানো পর্যন্ত গাছ ধরা বা পরিচর্যার কাজ এড়িয়ে চলুন। পানির ছিটা ও ভেজা গাছে কাজ করা কিছু সংক্রমণ ছড়াতে সাহায্য করতে পারে।",
+      "symptoms": [
+        "spots",
+        "yellowing",
+        "curling",
+        "wilting",
+        "unsure"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "action_en": "Avoid working with plants when foliage is wet. Check actual foliage first.",
+      "conditions": [
+        "forecast_rain",
+        "reported_symptoms"
+      ],
+      "crop": "tomato",
+      "topic": "rain",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "evidence": "Avoid overhead watering and working with plants when the foliage is wet.",
+      "locator": "Management: avoid overhead watering and working with wet foliage; do not crowd plants",
+      "sources": [
+        {
+          "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
+          "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato"
+        }
+      ]
+    },
+    {
+      "id": "soil-watering",
+      "title_bn": "সেচে পাতায় পানির ছিটা কমান",
+      "text_bn": "সেচের সময় উপর থেকে পাতায় পানি ছিটানো এড়িয়ে মাটির দিকে পানি দিন। এটি সাধারণ সতর্কতা; আপনার গাছের রোগ শনাক্ত করা হয়নি।",
+      "symptoms": [
+        "spots",
+        "yellowing",
+        "curling",
+        "unsure"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "action_en": "If irrigating, avoid overhead watering. This does not establish irrigation need.",
+      "conditions": [
+        "reported_symptoms"
+      ],
+      "crop": "tomato",
+      "topic": "irrigation",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "evidence": "Avoid overhead watering and working with plants when the foliage is wet.",
+      "locator": "Management: avoid overhead watering and working with wet foliage; do not crowd plants",
+      "sources": [
+        {
+          "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
+          "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato"
+        }
+      ]
+    },
+    {
+      "id": "spacing",
+      "title_bn": "গাছের মধ্যে জায়গা রাখার বিষয়টি দেখুন",
+      "text_bn": "গাছ খুব ঘন করে লাগানো এড়িয়ে চলুন। এখন গাছ কাটার বা তুলে ফেলার সিদ্ধান্ত নেওয়ার আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "symptoms": [
+        "spots",
+        "curling",
+        "yellowing"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "action_en": "Avoid crowding plants; consult an agricultural professional before removing plants.",
+      "conditions": [
+        "reported_symptoms"
+      ],
+      "crop": "tomato",
+      "topic": "symptom",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "evidence": "Avoid overhead watering and working with plants when the foliage is wet.",
+      "locator": "Management: avoid overhead watering and working with wet foliage; do not crowd plants",
+      "sources": [
+        {
+          "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
+          "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato"
+        }
+      ]
+    },
+    {
+      "id": "soil-moisture",
+      "title_bn": "সেচের আগে মাটির ভেজাভাব দেখুন",
+      "text_bn": "টমেটোর জন্য মাটির আর্দ্রতা স্থির রাখা গুরুত্বপূর্ণ। মাটি দেখে সেচের প্রয়োজন বুঝুন; শুধু বৃষ্টিহীন পূর্বাভাস দেখে পানি দেবেন না।",
+      "symptoms": [],
+      "source_ids": [
+        "umn-moisture"
+      ],
+      "action_en": "Check actual soil moisture before deciding whether to irrigate; a dry forecast does not establish irrigation need.",
+      "conditions": [
+        "dry_forecast",
+        "unknown_forecast"
+      ],
+      "crop": "tomato",
+      "topic": "irrigation",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "evidence": "Consistent soil moisture levels will help produce the best quality fruit.",
+      "locator": "Watering",
+      "sources": [
+        {
+          "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes"
+        }
+      ]
+    },
+    {
+      "id": "soil-preparation",
+      "topic": "soil",
+      "crop": "tomato",
+      "title_bn": "মাটি পরীক্ষা করে জমি প্রস্তুত করুন",
+      "text_bn": "জমি তৈরির আগে মাটির পরীক্ষা করান। সার বা মাটির সংশোধক কত লাগবে তা স্থানীয় কৃষি কর্মকর্তার সঙ্গে পরীক্ষার ফল দেখে ঠিক করুন।",
+      "source_ids": [
+        "umn-moisture"
+      ],
+      "evidence": "Have your soil tested to determine pH.",
+      "locator": "Soil pH and fertility",
+      "conditions": [
+        "topic_requested",
+        "local_conditions_unknown"
+      ],
+      "action_en": "Test soil before deciding soil amendments; consult local extension.",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "sources": [
+        {
+          "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes"
+        }
+      ]
+    },
+    {
+      "id": "season-choice",
+      "topic": "season",
+      "crop": "tomato",
+      "title_bn": "মৌসুম ও জাত মিলিয়ে চাষ করুন",
+      "text_bn": "টমেটোর জাতভেদে উপযুক্ত মৌসুম আলাদা। আপনার জাত ও চারা লাগানোর সময় জানিয়ে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "evidence": "বপনের সময়ঃ টমেটোর জাতভেদে বপনের সময় বিভিন্ন।",
+      "locator": "উন্নত জাত / বপনের সময়",
+      "conditions": [
+        "topic_requested",
+        "local_conditions_unknown"
+      ],
+      "action_en": "Choose a variety appropriate to the season; ask local extension, no universal schedule.",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "sources": [
+        {
+          "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
+          "url": "https://www.bamis.gov.bd/crops/view/13"
+        }
+      ]
+    },
+    {
+      "id": "transplant-care",
+      "topic": "temperature",
+      "crop": "tomato",
+      "title_bn": "চারা লাগানোর সময় আবহাওয়া দেখুন",
+      "text_bn": "নতুন চারা লাগানোর ক্ষেত্রে বিকেলের শেষ ভাগ বা ঠান্ডা, মেঘলা ও শান্ত আবহাওয়া বেছে নেওয়ার কথা বিবেচনা করুন। এটি বড় গাছের তাপজনিত সমস্যার চিকিৎসা নয়।",
+      "source_ids": [
+        "umn-moisture"
+      ],
+      "evidence": "Transplant in late afternoon or on a cool, cloudy, calm day.",
+      "locator": "Transplanting / Climate",
+      "conditions": [
+        "topic_requested",
+        "local_conditions_unknown"
+      ],
+      "action_en": "For transplanting only, choose late afternoon or a cool cloudy calm day.",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "sources": [
+        {
+          "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes"
+        }
+      ]
+    },
+    {
+      "id": "gentle-harvest",
+      "topic": "harvest",
+      "crop": "tomato",
+      "title_bn": "সাবধানে ফল সংগ্রহ করুন",
+      "text_bn": "টমেটো সংগ্রহের সময় ফলের গায়ে আঘাত লাগতে দেবেন না। দাগ বা পোকাযুক্ত ফল সংরক্ষণের জন্য আলাদা করে বাছাই করুন।",
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "evidence": "সতর্ক থাকতে হবে যেন টমেটোর গায়ে কোন ধরনের আঘাত না লাগে।",
+      "locator": "সংরক্ষন",
+      "conditions": [
+        "topic_requested",
+        "local_conditions_unknown"
+      ],
+      "action_en": "Handle tomatoes gently during harvest and sort damaged fruit before storage.",
+      "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
+      "sources": [
+        {
+          "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
+          "url": "https://www.bamis.gov.bd/crops/view/13"
+        }
       ]
     }
   ]

@@ -68,6 +68,8 @@ class Reranker:
         ctx = context or {}
         weather = ctx.get("weather", {})
         compact = {
+            "question": str(ctx.get("question", ""))[:600],
+            "previous_questions": ctx.get("previous_questions", [])[-2:],
             "crop": "tomato",
             "district": ctx.get("district"),
             "observations": [OBSERVATIONS_EN[s] for s in observations],

@@ -1,3 +1,7 @@
+# Phase 8: কৃষি সহায়ক
+
+[Assistant delivery, limits, verification and demo](docs/PHASE8_DELIVERY.md). The climate-first home workflow remains primary; open /#/assistant for source-grounded Bangla questions.
+
 # Phase 7: climate-first MVP
 
 [Current delivery, live configuration and run instructions](docs/PHASE7_DELIVERY.md). Two verified district reference points; symptoms optional. MET Norway replaces the former disabled provider.

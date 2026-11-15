@@ -251,6 +251,31 @@ def create_app(settings=None):
             "knowledge_review": kb["review_status"],
         }
 
+    from services.api.assistant import ChatInput, ChatResult, answer
+
+    @app.post("/api/v1/assistant", response_model=ChatResult)
+    async def assistant(request: Request, data: ChatInput):
+        ip = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        for key in list(rates):
+            while rates[key] and rates[key][0] < now - 60:
+                rates[key].popleft()
+            if not rates[key]:
+                del rates[key]
+        if (
+            (len(rates) >= 1000 and ip not in rates)
+            or len(rates[ip]) >= 10
+            or app.state.slots.locked()
+        ):
+            raise HTTPException(429, "busy")
+        rates[ip].append(now)
+        async with app.state.slots:
+            try:
+                async with asyncio.timeout(18):
+                    return await answer(data, settings)
+            except (TimeoutError, OSError, ValueError, KeyError):
+                raise HTTPException(503, "unavailable") from None
+
     @app.post(
         "/api/v1/analyze",
         response_model=Result,

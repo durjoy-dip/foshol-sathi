@@ -132,3 +132,7 @@ No model-card score is a measured Foshol Sathi score.
 ## Phase 7 current sources
 
 MET Norway Locationforecast 2.0: human terms acceptance and legitimate application contact supplied; live forecasts verified for Dhaka/Rajshahi. Terms, licence, exact verified coordinates and minimal Minnesota tomato soil-moisture source scope are documented in docs/PHASE7_DELIVERY.md. Human agricultural review remains pending. Phase 6 weather status above is historical.
+
+## Phase 8 assistant evidence
+
+2026-11-15: BAMIS tomato and Minnesota tomato source sections re-read for narrowly paraphrased soil testing, season dependence, transplanting and careful harvest records. Full locators, applicability and pending review are in content/knowledge.json assistant_records and docs/PHASE8_DELIVERY.md. FAO candidate URL returned 404 and was excluded. No new API/model/dataset rights are assumed.

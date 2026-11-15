@@ -53,6 +53,44 @@
         }
       }
     },
+    "/api/v1/assistant": {
+      "post": {
+        "summary": "Assistant",
+        "operationId": "assistant_api_v1_assistant_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/analyze": {
       "post": {
         "summary": "Analyze",
@@ -196,6 +234,126 @@
           "source_ids"
         ],
         "title": "Advice"
+      },
+      "ChatInput": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "district_id": {
+            "type": "string",
+            "title": "District Id"
+          },
+          "crop": {
+            "type": "string",
+            "const": "tomato",
+            "title": "Crop",
+            "default": "tomato"
+          },
+          "history": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "History"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question",
+          "district_id"
+        ],
+        "title": "ChatInput"
+      },
+      "ChatResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "clarify",
+              "unsupported",
+              "unsafe"
+            ],
+            "title": "Status"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "answer_bn": {
+            "type": "string",
+            "title": "Answer Bn"
+          },
+          "clarification_bn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clarification Bn"
+          },
+          "advice": {
+            "items": {
+              "$ref": "#/components/schemas/Advice"
+            },
+            "type": "array",
+            "title": "Advice"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "weather": {
+            "$ref": "#/components/schemas/Weather"
+          },
+          "ai": {
+            "$ref": "#/components/schemas/AIStatus"
+          },
+          "review_status_bn": {
+            "type": "string",
+            "title": "Review Status Bn",
+            "default": "উৎস দেখে সাজানো প্রাথমিক সহায়তা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+          },
+          "context_used": {
+            "type": "boolean",
+            "title": "Context Used",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "topic",
+          "answer_bn",
+          "weather",
+          "ai"
+        ],
+        "title": "ChatResult"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
       },
       "ImageStatus": {
         "properties": {
@@ -370,6 +528,46 @@
           "usage"
         ],
         "title": "Source"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       },
       "Weather": {
         "properties": {
