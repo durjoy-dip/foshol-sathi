@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SYMPTOMS = {
     "spots": "পাতায় দাগ",
@@ -10,18 +10,12 @@ SYMPTOMS = {
     "waterlogged": "জমিতে পানি জমেছে",
     "unsure": "ঠিক বুঝতে পারছি না",
 }
-# GeoNames city reference points, verified 2026-11-15; not district centroids.
-DISTRICTS = {
-    "dhaka": ("ঢাকা", 23.7104, 90.4074),
-    "rajshahi": ("রাজশাহী", 24.3740, 88.6011),
-}
+from services.api.registry import CROPS, DISTRICTS, CropContext
 
 
-class Input(BaseModel):
+class Input(CropContext):
     model_config = ConfigDict(extra="forbid")
-    crop: Literal["tomato"]
     symptoms: list[str] = Field(min_length=0, max_length=6)
-    district_id: str
 
     @field_validator("symptoms")
     @classmethod
@@ -39,6 +33,12 @@ class Input(BaseModel):
             raise ValueError("Unsupported district")
         return value
 
+    @model_validator(mode="after")
+    def crop_observations(self):
+        if any(s not in CROPS[self.crop]["symptom_ids"] for s in self.symptoms):
+            raise ValueError("Observation unsupported for this crop")
+        return self
+
 
 class Source(BaseModel):
     id: str
@@ -55,6 +55,8 @@ class Advice(BaseModel):
     title_bn: str
     text_bn: str
     source_ids: list[str]
+    group: str = "watch"
+    crop: str = "tomato"
 
 
 class ImageStatus(BaseModel):
@@ -71,7 +73,20 @@ class AIStatus(BaseModel):
     message_bn: str
 
 
+class ForecastPeriod(BaseModel):
+    start: str
+    end: str
+    complete: bool
+    precipitation_mm: float | None = None
+    temperature_min_c: float | None = None
+    temperature_max_c: float | None = None
+    humidity_min_pct: float | None = None
+    humidity_max_pct: float | None = None
+
+
 class Weather(BaseModel):
+    periods: list[ForecastPeriod] = Field(default_factory=list)
+    calendar_day: str | None = None
     provider: str = "MET Norway"
     updated_at: str | None = None
     expires_at: str | None = None
@@ -88,8 +103,17 @@ class Weather(BaseModel):
     source_url: str | None = None
     advice_source_ids: list[str] = Field(default_factory=list)
 
+    def rain_in_outlook(self):
+        """Presence in an available interval, never flooding/leaf-wetness inference."""
+        return self.status == "available" and (
+            (self.precipitation_mm or 0) > 0
+            or any((p.precipitation_mm or 0) > 0 for p in self.periods)
+        )
+
 
 class Result(BaseModel):
+    crop: str = "tomato"
+    growth_stage: str = "unknown"
     review_status_bn: str = "কৃষি বিশেষজ্ঞের পর্যালোচনা ও কৃষকের ব্যবহার পরীক্ষা বাকি।"
     request_id: str
     analysis_mode: Literal["advisory_only"] = "advisory_only"

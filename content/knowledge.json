@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-15-v4",
+  "version": "2026-11-15-v5-water-correction",
   "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
   "sources": [
     {
@@ -28,6 +28,33 @@
       "locator": "Watering",
       "passage": "Consistent soil moisture levels will help produce the best quality fruit.",
       "usage": "Soil moisture monitoring only; no Minnesota seasonal timings, irrigation amounts or chemical guidance transferred to Bangladesh."
+    },
+    {
+      "id": "bamis-aman",
+      "title": "আমন ধানের আবহাওয়া তথ্য — BAMIS / DAE",
+      "url": "https://www.bamis.gov.bd/crops/view/74",
+      "checked_on": "2026-11-15",
+      "locator": "Crop weather requirements; original scope retained",
+      "passage": "Rice water requirements vary with variety, local climate, growing season and soil; heading and flowering are sensitive to water deficiency. Standing water can be useful from late tillering to ripening.",
+      "usage": "Short original Bangla paraphrases; no thresholds, chemicals or irrigation schedules. Human review pending."
+    },
+    {
+      "id": "bamis-potato",
+      "title": "আলুর আবহাওয়া তথ্য — BAMIS / DAE",
+      "url": "https://www.bamis.gov.bd/crops/view/52",
+      "checked_on": "2026-11-15",
+      "locator": "Crop weather requirements; original scope retained",
+      "passage": "Heavy rainfall and alternating dry and wet conditions are harmful to potato; soil moisture and temperature influence crop growth.",
+      "usage": "Short original Bangla paraphrases; no thresholds, chemicals or irrigation schedules. Human review pending."
+    },
+    {
+      "id": "umn-potato-drainage",
+      "title": "Growing potatoes in home gardens — University of Minnesota Extension",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes",
+      "checked_on": "2026-11-15",
+      "locator": "Planting and growing → Soil testing and fertilizing: well-drained soil paragraph",
+      "passage": "Potatoes grow best in well-drained, sandy soil.",
+      "usage": "Only a short original Bangla precaution to check drainage when standing water is reported or asked about. No Minnesota dates, irrigation amounts, chemicals or disease conclusions transferred. Human agronomic review pending."
     }
   ],
   "cards": [
@@ -147,6 +174,9 @@
           "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
           "url": "https://www.bamis.gov.bd/crops/view/13"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -178,6 +208,9 @@
           "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
           "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -207,6 +240,9 @@
           "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
           "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -235,6 +271,9 @@
           "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
           "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -260,6 +299,9 @@
           "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
           "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -284,6 +326,9 @@
           "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
           "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -308,6 +353,9 @@
           "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
           "url": "https://www.bamis.gov.bd/crops/view/13"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -332,6 +380,9 @@
           "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
           "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes"
         }
+      ],
+      "stages": [
+        "*"
       ]
     },
     {
@@ -356,7 +407,222 @@
           "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
           "url": "https://www.bamis.gov.bd/crops/view/13"
         }
+      ],
+      "stages": [
+        "*"
       ]
+    }
+  ],
+  "crop_records": [
+    {
+      "id": "aman-water",
+      "crop": "aman",
+      "topic": "rain",
+      "topics": [
+        "rain",
+        "waterlogging",
+        "irrigation"
+      ],
+      "title_bn": "আমনের জমির পানির অবস্থা দেখুন",
+      "text_bn": "আমনের পানির ব্যবস্থাপনা জাত, মাটি ও বৃদ্ধির ধাপ অনুযায়ী বদলায়। জমির অবস্থা না দেখে সব পানি বের করা বা সেচ দেওয়ার সিদ্ধান্ত নেবেন না।",
+      "source_ids": [
+        "bamis-aman"
+      ],
+      "evidence": "Rice water requirements vary with variety, local climate, growing season and soil; heading and flowering are sensitive to water deficiency. Standing water can be useful from late tillering to ripening.",
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "stages": [
+        "*"
+      ],
+      "group": "now",
+      "action_en": "Observe actual Aman field water; do not assume tomato drainage rules apply to rice.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "aman-flower",
+      "crop": "aman",
+      "topic": "irrigation",
+      "topics": [
+        "irrigation",
+        "rain"
+      ],
+      "title_bn": "শীষ ও ফুলের সময়ে পানির অভাব খেয়াল করুন",
+      "text_bn": "শীষ বের হওয়া ও ফুল আসার সময়ে পানির অভাব ধানের জন্য সংবেদনশীল বিষয়। মাঠে পানির ঘাটতি মনে হলে স্থানীয় কৃষি কর্মকর্তাকে জানান; পূর্বাভাস একা সেচের পরিমাণ বলে না।",
+      "source_ids": [
+        "bamis-aman"
+      ],
+      "evidence": "Rice water requirements vary with variety, local climate, growing season and soil; heading and flowering are sensitive to water deficiency. Standing water can be useful from late tillering to ripening.",
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "stages": [
+        "flowering"
+      ],
+      "group": "now",
+      "action_en": "At Aman heading/flowering, monitor water deficiency and seek local advice without prescribing amounts.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "aman-season",
+      "crop": "aman",
+      "topic": "season",
+      "topics": [
+        "season",
+        "soil",
+        "temperature"
+      ],
+      "title_bn": "আমনকে আউশ বা বোরোর সঙ্গে মেলাবেন না",
+      "text_bn": "এই সহায়তা শুধু আমনের জন্য। জাত ও জমির তথ্য নিয়ে স্থানীয় কৃষি কর্মকর্তার সঙ্গে উপযুক্ত মৌসুম ও ধাপ মিলিয়ে নিন।",
+      "source_ids": [
+        "bamis-aman"
+      ],
+      "evidence": "Rice water requirements vary with variety, local climate, growing season and soil; heading and flowering are sensitive to water deficiency. Standing water can be useful from late tillering to ripening.",
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "stages": [
+        "unknown",
+        "seedling"
+      ],
+      "group": "watch",
+      "action_en": "Use Aman-specific seasonal guidance, not Aus or Boro instructions.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "potato-moisture",
+      "crop": "potato",
+      "topic": "irrigation",
+      "topics": [
+        "irrigation",
+        "soil",
+        "rain"
+      ],
+      "title_bn": "আলুর জমিতে মাটির ভেজাভাব দেখুন",
+      "text_bn": "আলুর জন্য মাটির পরিমিত আর্দ্রতা গুরুত্বপূর্ণ। মাটি শুকনো না ভেজা তা দেখে স্থানীয়ভাবে সেচের প্রয়োজন যাচাই করুন; শুধু বৃষ্টিহীন পূর্বাভাস থেকে সেচ ঠিক করবেন না।",
+      "source_ids": [
+        "bamis-potato"
+      ],
+      "evidence": "Heavy rainfall and alternating dry and wet conditions are harmful to potato; soil moisture and temperature influence crop growth.",
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "stages": [
+        "*"
+      ],
+      "group": "now",
+      "action_en": "Check actual potato soil moisture; do not infer irrigation need from forecast.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "potato-rain",
+      "crop": "potato",
+      "topic": "rain",
+      "topics": [
+        "rain"
+      ],
+      "title_bn": "বৃষ্টির পর আলুর জমি খেয়াল করুন",
+      "text_bn": "ভারী বৃষ্টি ও বারবার শুকনো-ভেজা অবস্থার পরিবর্তন আলুর জন্য ক্ষতিকর হতে পারে। বৃষ্টির পরে জমির অবস্থা দেখুন; সমস্যা হলে কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "source_ids": [
+        "bamis-potato"
+      ],
+      "evidence": "Heavy rainfall and alternating dry and wet conditions are harmful to potato; soil moisture and temperature influence crop growth.",
+      "conditions": [
+        "rain"
+      ],
+      "stages": [
+        "*"
+      ],
+      "group": "prepare",
+      "action_en": "Inspect potato field after rain for adverse wet-dry changes; no flooding is inferred.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "potato-tuber",
+      "crop": "potato",
+      "topic": "temperature",
+      "topics": [
+        "temperature",
+        "season"
+      ],
+      "title_bn": "কন্দ গঠনের সময়ে আবহাওয়া খেয়াল করুন",
+      "text_bn": "কন্দ গঠন ও বৃদ্ধিতে তাপমাত্রা গুরুত্বপূর্ণ। শুধু পূর্বাভাস থেকে ক্ষতি হয়েছে ধরে নেবেন না; কন্দের বৃদ্ধি নিয়ে সন্দেহ হলে স্থানীয় কৃষি কর্মকর্তাকে জানান।",
+      "source_ids": [
+        "bamis-potato"
+      ],
+      "evidence": "Heavy rainfall and alternating dry and wet conditions are harmful to potato; soil moisture and temperature influence crop growth.",
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "stages": [
+        "tuber"
+      ],
+      "group": "watch",
+      "action_en": "At potato tuber formation monitor growth and temperature context; no damage threshold is inferred.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "potato-season",
+      "crop": "potato",
+      "topic": "season",
+      "topics": [
+        "season",
+        "temperature"
+      ],
+      "title_bn": "আলুর মৌসুম ও জমির তথ্য মিলিয়ে নিন",
+      "text_bn": "আলু নাতিশীতোষ্ণ আবহাওয়ার ফসল। স্থানীয় জাত, জমি ও মৌসুম অনুযায়ী রোপণের বিষয়ে কৃষি কর্মকর্তার সঙ্গে আলোচনা করুন।",
+      "source_ids": [
+        "bamis-potato"
+      ],
+      "evidence": "Heavy rainfall and alternating dry and wet conditions are harmful to potato; soil moisture and temperature influence crop growth.",
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "stages": [
+        "unknown",
+        "seedling"
+      ],
+      "group": "watch",
+      "action_en": "Consider locally appropriate potato planting conditions; no universal planting date.",
+      "review_status": "Source checked; human agronomic review pending"
+    },
+    {
+      "id": "potato-waterlogging",
+      "crop": "potato",
+      "topic": "waterlogging",
+      "topics": [
+        "waterlogging"
+      ],
+      "stages": [
+        "*"
+      ],
+      "conditions": [
+        "rain",
+        "dry",
+        "unknown"
+      ],
+      "requires_standing_water": true,
+      "group": "now",
+      "title_bn": "আলুর জমির জমে থাকা পানির নিষ্কাশন দেখুন",
+      "text_bn": "আলুর জমিতে পানি জমে থাকলে পানি বের হওয়ার ব্যবস্থা দেখুন; ভালো নিষ্কাশন গুরুত্বপূর্ণ। পানি থেকে গেলে বা গাছের অবস্থা খারাপ হলে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "source_ids": [
+        "umn-potato-drainage"
+      ],
+      "evidence": "Potatoes grow best in well-drained, sandy soil.",
+      "action_en": "For a potato standing-water observation or question, check drainage. Seek local advice if water persists. Do not infer disease or recommend irrigation amounts.",
+      "review_status": "Source checked; human agronomic/Bangla review pending"
     }
   ]
 }

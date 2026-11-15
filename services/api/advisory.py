@@ -48,7 +48,7 @@ def load_knowledge():
     for card in kb["cards"]:
         if not card["source_ids"] or not set(card["source_ids"]) <= sources:
             raise ValueError("Ungrounded knowledge card")
-    records = kb.get("assistant_records", [])
+    records = kb.get("assistant_records", []) + kb.get("crop_records", [])
     if len({r["id"] for r in records}) != len(records):
         raise ValueError("Duplicate assistant knowledge IDs")
     for r in records:
@@ -64,16 +64,16 @@ def load_knowledge():
 
 
 async def advise(data, settings, weather=None):
+    if data.crop != "tomato":
+        from services.api.crop_advisory import crop_advise
+
+        return await crop_advise(data, settings, weather)
     started = time.monotonic()
     kb = load_knowledge()
     # Deterministic, auditable retrieval. Never labelled as model inference.
     candidates = [c for c in kb["cards"] if set(c["symptoms"]) & set(data.symptoms)]
     candidates.sort(key=lambda c: (-len(set(c["symptoms"]) & set(data.symptoms)), c["id"]))
-    rainy = (
-        weather is not None
-        and weather.status == "available"
-        and (weather.precipitation_mm or 0) > 0
-    )
+    rainy = weather is not None and weather.rain_in_outlook()
     ids = {c["id"] for c in candidates}
     ids.add("drainage" if rainy or "waterlogged" in data.symptoms else "soil-moisture")
     if rainy:
@@ -86,15 +86,27 @@ async def advise(data, settings, weather=None):
     ]
     context = {
         "crop": data.crop,
+        "growth_stage": data.growth_stage,
         "district": data.district_id,
         "weather": weather.model_dump() if weather else {"status": "unknown"},
     }
+    if data.growth_stage == "seedling":
+        c = dict(next(r for r in kb["assistant_records"] if r["id"] == "transplant-care"))
+        candidates.append(c)
     for c in candidates:
+        c["crop"] = data.crop
+        c["group"] = (
+            "now"
+            if c["id"] == "drainage" and "waterlogged" in data.symptoms
+            else "prepare"
+            if rainy
+            else "watch"
+        )
         if c["id"] == "drainage":
             c["applicability_bn"] = (
                 "আপনি জমিতে পানি জমার কথা জানিয়েছেন; বৃষ্টিহীন পূর্বাভাসেও এটি আগে দেখুন।"
                 if "waterlogged" in data.symptoms
-                else "বৃষ্টির পূর্বাভাস আছে; পানি জমেছে ধরে না নিয়ে নিষ্কাশনের পথ পরীক্ষা করুন।"
+                else "দেখানো সময়কালগুলোর মধ্যে বৃষ্টির পূর্বাভাস আছে; সময়গুলো মিলিয়ে নিষ্কাশনের পথ পরীক্ষা করুন, পানি জমেছে ধরে নেবেন না।"
                 if rainy
                 else "শুধু পানি জমে থাকলে এই করণীয় প্রযোজ্য; লক্ষণ থেকে জলাবদ্ধতা নিশ্চিত নয়।"
             )
@@ -105,7 +117,9 @@ async def advise(data, settings, weather=None):
                 else "পূর্বাভাস অজানা; মাঠের মাটি দেখে সিদ্ধান্ত নিন।"
             )
         elif rainy and c["id"] == "wet-foliage":
-            c["applicability_bn"] = "বৃষ্টির পূর্বাভাস আছে; পাতা সত্যিই ভেজা থাকলেই শুকানো পর্যন্ত অপেক্ষা করুন।"
+            c["applicability_bn"] = (
+                "দেখানো সময়কালগুলোর মধ্যে বৃষ্টির পূর্বাভাস আছে; পাতা সত্যিই ভেজা থাকলেই শুকানো পর্যন্ত অপেক্ষা করুন।"
+            )
         else:
             c["applicability_bn"] = (
                 "আপনার পর্যবেক্ষণের জন্য সাধারণ শর্তসাপেক্ষ সতর্কতা; রোগ বা সেচের প্রয়োজন নিশ্চিত নয়।"

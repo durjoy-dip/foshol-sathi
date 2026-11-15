@@ -1,0 +1,1444 @@
+{
+  "kind": "Actual local AI, fixture-weather structural comparison, separate actual MET outlooks; no agronomic efficacy claim",
+  "cases": [
+    {
+      "crop": "tomato",
+      "stage": "unknown",
+      "weather_fixture": "rain",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00023444100042979699,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "ai_selection",
+        "seconds": 3.032261579000078,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "unknown",
+      "weather_fixture": "rain",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002657040004123701,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1885475539993422,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "unknown",
+      "weather_fixture": "dry",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.000246453999352525,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1240449400002035,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "unknown",
+      "weather_fixture": "dry",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002547109997976804,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.19935031999921193,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "unknown",
+      "weather_fixture": "unavailable",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.000547374000234413,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10777211999993597,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "unknown",
+      "weather_fixture": "unavailable",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002827749995049089,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.08675214999948366,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "vegetative",
+      "weather_fixture": "rain",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002730739997787168,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1733186300007219,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "vegetative",
+      "weather_fixture": "rain",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00034116299957531737,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1699221849994501,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "vegetative",
+      "weather_fixture": "dry",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.000257366999903752,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.09649282000009407,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "vegetative",
+      "weather_fixture": "dry",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00025191600070684217,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.08253579600022931,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "vegetative",
+      "weather_fixture": "unavailable",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0004137679998166277,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.08825825799976883,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "tomato",
+      "stage": "vegetative",
+      "weather_fixture": "unavailable",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002819259998432244,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.20134151199999906,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "unknown",
+      "weather_fixture": "rain",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00045308199969440466,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.23808783100048458,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "unknown",
+      "weather_fixture": "rain",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00031739800033392385,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.2067249969995828,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "unknown",
+      "weather_fixture": "dry",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00034257299921591766,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1835009110000101,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "unknown",
+      "weather_fixture": "dry",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00029415199969662353,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.2094427470001392,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "unknown",
+      "weather_fixture": "unavailable",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00034066600073856534,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.17862144499940769,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "unknown",
+      "weather_fixture": "unavailable",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003360700002303929,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water",
+          "aman-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.24073910700008128,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "vegetative",
+      "weather_fixture": "rain",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002727390001382446,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.23527552599989576,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "vegetative",
+      "weather_fixture": "rain",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003029950003110571,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.09616290600024513,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "vegetative",
+      "weather_fixture": "dry",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00026724500003183493,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10247767599958024,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "vegetative",
+      "weather_fixture": "dry",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003148730002067168,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.09936030500011839,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "vegetative",
+      "weather_fixture": "unavailable",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003119079992757179,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.11477531199943769,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "aman",
+      "stage": "vegetative",
+      "weather_fixture": "unavailable",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002961850004794542,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10771760599982372,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "unknown",
+      "weather_fixture": "rain",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain",
+          "potato-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00035976199978904333,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain",
+          "potato-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.33527406999928644,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "unknown",
+      "weather_fixture": "rain",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain",
+          "potato-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003545339995980612,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain",
+          "potato-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.3533661379997284,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "unknown",
+      "weather_fixture": "dry",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003547549995346344,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1878554120003173,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "unknown",
+      "weather_fixture": "dry",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003549659995769616,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.16188160599995172,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "unknown",
+      "weather_fixture": "unavailable",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003048639991902746,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.18592632499985484,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "unknown",
+      "weather_fixture": "unavailable",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002609350003694999,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-season"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.16807736099963222,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "vegetative",
+      "weather_fixture": "rain",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002838910004356876,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1735683440001594,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "vegetative",
+      "weather_fixture": "rain",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003207540003131726,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture",
+          "potato-rain"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.2952481490001446,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "vegetative",
+      "weather_fixture": "dry",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00033755399999790825,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10588195299988001,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "vegetative",
+      "weather_fixture": "dry",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0003361959998073871,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10298599599991576,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "vegetative",
+      "weather_fixture": "unavailable",
+      "district": "dhaka",
+      "lookup": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00040366900066146627,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.12094806200002495,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    },
+    {
+      "crop": "potato",
+      "stage": "vegetative",
+      "weather_fixture": "unavailable",
+      "district": "rajshahi",
+      "lookup": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.000311024999973597,
+        "crop_valid": true,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.08178656600011891,
+        "crop_valid": true,
+        "sources_valid": true
+      }
+    }
+  ],
+  "assistant_cases": [
+    {
+      "crop": "tomato",
+      "question": "সেচের আগে কী দেখব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "soil-moisture",
+          "soil-watering"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0006554189994858461,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": "মাটি এখন ভেজা নাকি শুকনো?"
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "soil-watering",
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.21452328499981377,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": "মাটি এখন ভেজা নাকি শুকনো?"
+      }
+    },
+    {
+      "crop": "tomato",
+      "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00038377799955924274,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "wet-foliage",
+          "drainage"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.2583068039994032,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "tomato",
+      "question": "ফসল সংগ্রহ কখন করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "gentle-harvest"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0004975390002073254,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "gentle-harvest"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1392864859999463,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "tomato",
+      "question": "মাটি এখন শুকনো",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "soil-moisture",
+          "soil-watering"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0004928799999106559,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "soil-watering",
+          "soil-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.23618316000010964,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "aman",
+      "question": "সেচের আগে কী দেখব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0005015690003347117,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": "মাটি এখন ভেজা নাকি শুকনো?"
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.18427172299925587,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": "মাটি এখন ভেজা নাকি শুকনো?"
+      }
+    },
+    {
+      "crop": "aman",
+      "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00048797199997352436,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.1447271359993465,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "aman",
+      "question": "ফসল সংগ্রহ কখন করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "unsupported",
+        "ids": [],
+        "mode": "source_lookup",
+        "seconds": 0.0005326669997884892,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "unsupported",
+        "ids": [],
+        "mode": "source_lookup",
+        "seconds": 0.00027879800018126843,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "aman",
+      "question": "মাটি এখন শুকনো",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0002480199991623522,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "aman-water"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.11962429300001531,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "potato",
+      "question": "সেচের আগে কী দেখব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.0005028980003771721,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": "মাটি এখন ভেজা নাকি শুকনো?"
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10391452800013212,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": "মাটি এখন ভেজা নাকি শুকনো?"
+      }
+    },
+    {
+      "crop": "potato",
+      "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "potato-moisture",
+          "potato-rain"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00047918600012053503,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "potato-moisture",
+          "potato-rain"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.2682721959999981,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "potato",
+      "question": "ফসল সংগ্রহ কখন করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "unsupported",
+        "ids": [],
+        "mode": "source_lookup",
+        "seconds": 0.0004825890000574873,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "unsupported",
+        "ids": [],
+        "mode": "source_lookup",
+        "seconds": 0.0003568989995983429,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    },
+    {
+      "crop": "potato",
+      "question": "মাটি এখন শুকনো",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain",
+      "lookup": {
+        "status": "answered",
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "source_lookup",
+        "seconds": 0.00047013200037326897,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      },
+      "ai": {
+        "status": "answered",
+        "ids": [
+          "potato-moisture"
+        ],
+        "mode": "ai_selection",
+        "seconds": 0.10675280099985685,
+        "crop_valid": true,
+        "sources_valid": true,
+        "clarification": null
+      }
+    }
+  ],
+  "soil_reply_regressions": [
+    {
+      "crop": "tomato",
+      "initial_clarification": "মাটি এখন ভেজা নাকি শুকনো?",
+      "reply_clarification": null,
+      "soil": "dry",
+      "ai_mode": "ai_selection"
+    },
+    {
+      "crop": "aman",
+      "initial_clarification": "মাটি এখন ভেজা নাকি শুকনো?",
+      "reply_clarification": null,
+      "soil": "dry",
+      "ai_mode": "ai_selection"
+    },
+    {
+      "crop": "potato",
+      "initial_clarification": "মাটি এখন ভেজা নাকি শুকনো?",
+      "reply_clarification": null,
+      "soil": "dry",
+      "ai_mode": "ai_selection"
+    }
+  ],
+  "live_weather": [
+    {
+      "district": "dhaka",
+      "weather": {
+        "periods": [
+          {
+            "start": "2026-11-15T13:00:00+00:00",
+            "end": "2026-11-16T13:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 21.2,
+            "temperature_max_c": 29.2,
+            "humidity_min_pct": 51.5,
+            "humidity_max_pct": 90.9
+          },
+          {
+            "start": "2026-11-16T13:00:00+00:00",
+            "end": "2026-11-17T13:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 21.4,
+            "temperature_max_c": 30.0,
+            "humidity_min_pct": 43.3,
+            "humidity_max_pct": 92.9
+          },
+          {
+            "start": "2026-11-17T13:00:00+00:00",
+            "end": "2026-11-18T12:00:00+00:00",
+            "complete": false,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 19.5,
+            "temperature_max_c": 28.7,
+            "humidity_min_pct": 37.2,
+            "humidity_max_pct": 73.5
+          }
+        ],
+        "calendar_day": null,
+        "provider": "MET Norway",
+        "updated_at": "2026-11-15T09:18:20+00:00",
+        "expires_at": "2026-11-15T10:55:23+00:00",
+        "temperature_min_c": 21.2,
+        "temperature_max_c": 29.2,
+        "humidity_min_pct": 51.5,
+        "humidity_max_pct": 90.9,
+        "status": "available",
+        "retrieved_at": "2026-11-15T10:40:37.457153+00:00",
+        "forecast_start": "2026-11-15T13:00:00+00:00",
+        "forecast_end": "2026-11-16T13:00:00+00:00",
+        "precipitation_mm": 0.0,
+        "note_bn": "জেলার রেফারেন্স স্থানের আনুমানিক পূর্বাভাস; মাঠের মাপ নয়। অসম্পূর্ণ সময়কাল আলাদা দেখানো হয়েছে।",
+        "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+        "advice_source_ids": []
+      }
+    },
+    {
+      "district": "rajshahi",
+      "weather": {
+        "periods": [
+          {
+            "start": "2026-11-15T13:00:00+00:00",
+            "end": "2026-11-16T13:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 19.8,
+            "temperature_max_c": 29.5,
+            "humidity_min_pct": 45.7,
+            "humidity_max_pct": 92.5
+          },
+          {
+            "start": "2026-11-16T13:00:00+00:00",
+            "end": "2026-11-17T13:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 19.1,
+            "temperature_max_c": 28.5,
+            "humidity_min_pct": 42.7,
+            "humidity_max_pct": 90.0
+          },
+          {
+            "start": "2026-11-17T13:00:00+00:00",
+            "end": "2026-11-18T12:00:00+00:00",
+            "complete": false,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 16.1,
+            "temperature_max_c": 26.8,
+            "humidity_min_pct": 48.4,
+            "humidity_max_pct": 86.0
+          }
+        ],
+        "calendar_day": null,
+        "provider": "MET Norway",
+        "updated_at": "2026-11-15T09:18:20+00:00",
+        "expires_at": "2026-11-15T11:11:45+00:00",
+        "temperature_min_c": 19.8,
+        "temperature_max_c": 29.5,
+        "humidity_min_pct": 45.7,
+        "humidity_max_pct": 92.5,
+        "status": "available",
+        "retrieved_at": "2026-11-15T10:40:38.364406+00:00",
+        "forecast_start": "2026-11-15T13:00:00+00:00",
+        "forecast_end": "2026-11-16T13:00:00+00:00",
+        "precipitation_mm": 0.0,
+        "note_bn": "জেলার রেফারেন্স স্থানের আনুমানিক পূর্বাভাস; মাঠের মাপ নয়। অসম্পূর্ণ সময়কাল আলাদা দেখানো হয়েছে।",
+        "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+        "advice_source_ids": []
+      }
+    },
+    {
+      "district": "sylhet",
+      "weather": {
+        "periods": [
+          {
+            "start": "2026-11-15T13:00:00+00:00",
+            "end": "2026-11-16T13:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 18.9,
+            "temperature_max_c": 27.2,
+            "humidity_min_pct": 56.5,
+            "humidity_max_pct": 94.7
+          },
+          {
+            "start": "2026-11-16T13:00:00+00:00",
+            "end": "2026-11-17T13:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 18.8,
+            "temperature_max_c": 28.1,
+            "humidity_min_pct": 50.6,
+            "humidity_max_pct": 94.7
+          },
+          {
+            "start": "2026-11-17T13:00:00+00:00",
+            "end": "2026-11-18T12:00:00+00:00",
+            "complete": false,
+            "precipitation_mm": 0.0,
+            "temperature_min_c": 16.7,
+            "temperature_max_c": 28.3,
+            "humidity_min_pct": 47.1,
+            "humidity_max_pct": 90.7
+          }
+        ],
+        "calendar_day": null,
+        "provider": "MET Norway",
+        "updated_at": "2026-11-15T11:21:47+00:00",
+        "expires_at": "2026-11-15T12:32:11+00:00",
+        "temperature_min_c": 18.9,
+        "temperature_max_c": 27.2,
+        "humidity_min_pct": 56.5,
+        "humidity_max_pct": 94.7,
+        "status": "available",
+        "retrieved_at": "2026-11-15T12:00:17.837439+00:00",
+        "forecast_start": "2026-11-15T13:00:00+00:00",
+        "forecast_end": "2026-11-16T13:00:00+00:00",
+        "precipitation_mm": 0.0,
+        "note_bn": "জেলার রেফারেন্স স্থানের আনুমানিক পূর্বাভাস; মাঠের মাপ নয়। অসম্পূর্ণ সময়কাল আলাদা দেখানো হয়েছে।",
+        "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+        "advice_source_ids": []
+      }
+    }
+  ],
+  "ai_advantage": "not established"
+}

@@ -136,3 +136,54 @@ MET Norway Locationforecast 2.0: human terms acceptance and legitimate applicati
 ## Phase 8 assistant evidence
 
 2026-11-15: BAMIS tomato and Minnesota tomato source sections re-read for narrowly paraphrased soil testing, season dependence, transplanting and careful harvest records. Full locators, applicability and pending review are in content/knowledge.json assistant_records and docs/PHASE8_DELIVERY.md. FAO candidate URL returned 404 and was excluded. No new API/model/dataset rights are assumed.
+
+
+## Phase 8.5 — crop, calendar and district expansion (2026-11-15)
+
+- BAMIS / DAE Aman: https://www.bamis.gov.bd/crops/view/74 — water requirements
+  vary with variety, soil, season and climate; heading/flowering sensitivity.
+  The Aman-labelled page includes broader rice information. Only the narrow water
+  precautions are used for selected Aman; no Aus/Boro schedule or numerical water
+  prescription is transferred. Three canonical records; human review pending.
+- BAMIS / DAE potato: https://www.bamis.gov.bd/crops/view/52 — moisture,
+  wet/dry variation and temperature context. Four short original Bangla precaution
+  records. Numeric thresholds, fertiliser and chemical schedules are excluded.
+- BAMIS regional crop calendars:
+  https://www.bamis.gov.bd/calendar/1/13/9/ (Rabi tomato),
+  https://www.bamis.gov.bd/calendar/1/74/9/ (Aman),
+  https://www.bamis.gov.bd/calendar/1/52/9/ (potato).
+  Linked official PDFs and checking method are in docs/PHASE85_DELIVERY.md.
+  Stage names and general seasonal spans retain Dhaka-region applicability.
+  No images/full calendars are copied. Open redistribution rights were not
+  established: only selected factual summaries, original paraphrases and links
+  are used; no ownership or blanket licence claim is made.
+- District registry: https://github.com/nuhil/bangladesh-geocode,
+  districts/districts.json, publisher MIT, Copyright (c) 2014 Nuhil Mehdy.
+  Full licence in content/locations-LICENSE.txt; acquisition hash/provenance in
+  content/locations.json. Publisher describes DC-office points from mixed
+  government/Wikipedia/Google Maps inputs; upstream rights and claimed positional
+  accuracy are not independently certified. Do not repeat the publisher's accuracy
+  claim as measured fact. Dhaka/Rajshahi retain Phase 7 GeoNames city points.
+  All 64 rows were checked for unique IDs, finite coordinates and Bangladesh bounds;
+  this is structural validation, not a district-boundary survey. Forecast points
+  are approximate, not district centroids or farmer coordinates.
+- MET terms, operator acceptance, real-contact identification, CC BY 4.0 credit,
+  cache intervals and request limits remain from Phase 7. Actual forecast coverage
+  checks for Dhaka/Rajshahi/Sylhet are in reports/phase85/verification.json.
+- The BRRI water PDF candidate could not be retrieved and was not used. NASA POWER
+  climatology was deferred; no historical climate dataset or prediction is claimed.
+
+
+## Phase 8.5 corrective patch — potato standing water
+
+Verified the official University of Minnesota Extension potato publication:
+https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes
+(“Planting and growing → Soil testing and fertilizing”, well-drained soil paragraph).
+The new `umn-potato-drainage` source and `potato-waterlogging` record use only a
+short original Bangla precaution to check drainage if water is actually standing.
+This does not transfer Minnesota dates, water amounts, fertiliser or disease advice.
+No source photos/full article are copied. Referral remains a safety template;
+human agricultural/Bangla review is pending. The UF/IFAS candidate could not be
+read because of redirect loops and was not added. BAMIS snippets mixing crops were
+not treated as potato-specific drainage evidence. Corrective verification is
+isolated in reports/phase85-corrective/; prior evidence remains unchanged.

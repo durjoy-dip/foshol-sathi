@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-11-15T13:32:48.457052+00:00",
+  "scope": "Targeted Phase 8.5 corrective patch; engineering verification, not expert agronomic validation",
+  "baseline": {
+    "existing_python_passed": 150,
+    "new_regressions_before_patch": {
+      "failed": 40,
+      "passed": 13
+    },
+    "reproduction": {
+      "dry_reply": "irrigation, soil unknown, repeated wet/dry clarification, same soil-moisture/soil-watering cards",
+      "potato_waterlogging": "waterlogging intent recognized, only potato-moisture record returned"
+    }
+  },
+  "after": {
+    "python_passed": 203,
+    "python_failed": 0,
+    "python_seconds": 5.14,
+    "targeted_passed": 53,
+    "browser_passed": 43,
+    "browser_groups": {
+      "auto-workflow-desktop": 9,
+      "auto-workflow-mobile": 9,
+      "auto-assistant-desktop": 2,
+      "auto-assistant-mobile": 2,
+      "auto-phase85-desktop": 6,
+      "auto-phase85-mobile": 6,
+      "auto-water-regressions-desktop": 3,
+      "auto-water-regressions-mobile": 3,
+      "lookup-water-regressions-desktop": 3
+    },
+    "production_build_exit_code": 0,
+    "ruff_exit_code": 0,
+    "openapi_unchanged": true
+  },
+  "preserved_evidence": {
+    "file_count": 33,
+    "all_unchanged": true,
+    "sha256": {
+      "reports/phase3/resnet-calibrate-calibration.json": "ecedf7ffd85955f7a49255ae31b782331b412ca41ca9242e8a33215912a746f2",
+      "reports/phase3/resnet-research-policy.json": "6183412f87a609e1d930c2e194820c4122a24f777b51715f82792ffaa1912188",
+      "reports/phase3/convnext-research-policy.json": "6fd0aaf97f28ac363b4dfc3f0529e9abc1c163e60668dc8e4f73e703c564209c",
+      "reports/phase3/convnext-evaluate-smoke.json": "9ab6905c8b31e9a26d933d172fc2299ff791290008f97a8917a08563ef2963d5",
+      "reports/phase3/resnet-evaluate-smoke.json": "cf51b4f0297090a36033fb372549e4425f4241950dcf90d1f8487ee9cbf908f2",
+      "reports/phase3/commands.txt": "200cc7a4e71abd3de481487fe8aad7545c347e5474c63ec2dadb63ef2b54244b",
+      "reports/phase3/convnext-calibrate-calibration.json": "43f8eb2a669e6e68b0ef01732e1ffcf99ae85b2f3d59474919c5548d0cd3a028",
+      "reports/phase3/summary.json": "8ec9b56222fd0997148a2659a5f863b7f179112cfa30d8dd5502b53e20aa685f",
+      "reports/phase4/local-ai-verification.json": "126f7dfdd17af108de7de04f97ce7b68f30d19ee7971210fe20ca6063ede0189",
+      "reports/phase4/verification.json": "a10e1d38ecee80be4449fda45cf9dcbdbb07fb98d3a37b9ef09294984aaaf637",
+      "reports/phase6/matrix.json": "04e37adca553f92fccb9cabaf1c62a79f633c6d310a28648df255ede7d27b285",
+      "reports/phase6/comparison.json": "0aaaf3762e7624860f9e94f1062b727c2b935861a223cc5e2cdf266effed71b1",
+      "reports/phase6/verification.json": "357be8e36be0970cd88d18b9272cdd0b071e1f8f508984a284a70f0976de2f09",
+      "reports/phase7/live-weather.json": "e0a0d346eb58a2e1563aa9e1bedd758bcab19f5f9d3f87ad466ff18cd31baa25",
+      "reports/phase7/matrix.json": "76fdb357b1f1ebc2962f4c470a899d4e2640e9757304c5f25276a2acc1d22801",
+      "reports/phase7/comparison.json": "c429f664d945950f126f41335cc04781dac0194fa691bcabb3e112933b9b6316",
+      "reports/phase7/verification.json": "b882c1cf2479874ebcbc4e42e4e28369f31562686601aaae3a44ea8ee7b2d0aa",
+      "reports/phase8/cases.json": "39ea7b9dce6e56740ebaafb0912446c02bb48ef31d54a0e6d8896823e54b6d63",
+      "reports/phase8/comparison.json": "f61e54c0653695b3d2aeedf1d4d5a4a89a5d455e975ffd5cc98b47a10ff683e1",
+      "reports/phase8/verification.json": "10b9c8b4a17b44d975de52b8be2cab7e1dfb627c60952521198fce1320ff1db4",
+      "reports/phase85/browser-lookup-phase85-desktop.txt": "64c1a3212f554f2067620171085e65300f8b1ba14bd82f527a2e996996381e7e",
+      "reports/phase85/cases.json": "561b9094a3529443c505c7a7c55baab3f35c88a39b347bb8545a0891893d83ae",
+      "reports/phase85/browser-auto-assistant-both.txt": "065452c251b42c23171c2d83143b63693c0b42872908c51589413e179405c07b",
+      "reports/phase85/browser-auto-phase85-desktop.txt": "1dc61b206e1320a10a03f9fde6a3439404ac90e5771d0b6f9eb13eade9ef9299",
+      "reports/phase85/browser-auto-phase85-mobile.txt": "5eb2b95985b79abb4010061d026399a29f803d52d87128277cc710f2ff197232",
+      "reports/phase85/browser-auto-workflow-desktop.txt": "dc7efa662ae011953d69ad925d81958cdf5b89d731cd7cc96c4ded831e5442db",
+      "reports/phase85/verification.json": "2f5f74f6309e5f75518a5320c41420bc9fbb5a5d085c2a647f27bd1924477a2f",
+      "reports/phase85/tests.json": "c6e5d4b2a350ce40eed17982dc04901bfb58e94f275f0d26d4697e83664b19eb",
+      "reports/phase85/browser.json": "3e121f1f6ddf3862c9e9c45786da1673f7154eef9aeedb484bf53a5ace5c6804",
+      "data/manifests/phase3/calibration.jsonl": "3dae609502be37015b929284c450c7c596126ac7d9e26efa7a91beaa7d71d5bc",
+      "data/manifests/phase3/final.jsonl": "2bc72118b63a65b83596452882c180e97a7db26bbceb2b55934102d85a6f2049",
+      "data/manifests/phase3/split-summary.json": "66ceac1fc10d49ac4f8ec594d11548cf012a97801d66ab87daa70518394436ce",
+      "data/manifests/phase3/smoke.jsonl": "b54c7893cf9d45c1454beef53fc2e4aa7f22ec8f51a5f3c4bce708aa275d399b"
+    }
+  },
+  "model_checks": "Exact regression questions passed with actual local ai_selection in desktop/mobile; separate lookup mode passed. No claim of AI advantage.",
+  "source": {
+    "id": "umn-potato-drainage",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes",
+    "scope": "General well-drained soil precaution only; no schedules, thresholds, pesticides or disease conclusions. Human review pending."
+  },
+  "limitations": [
+    "Bounded phrase parsing, not general Bangla understanding",
+    "No new irrigation amounts or fixed schedules",
+    "No agricultural expert validation claimed"
+  ]
+}

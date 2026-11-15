@@ -24,6 +24,7 @@ from starlette.formparsers import MultiPartException
 
 from ml.common import decode
 from services.api.advisory import advise, load_knowledge
+from services.api.registry import CROPS, CropId, CropRegistryEntry
 from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -204,7 +205,7 @@ def create_app(settings=None):
                 "error": {
                     "code": code,
                     "message_bn": messages.get(
-                        code, "তথ্যগুলো যাচাই করুন। টমেটো এবং অন্তত একটি লক্ষণ বেছে নিন।"
+                        code, "তথ্যগুলো যাচাই করুন। সমর্থিত ফসল, জেলা ও বৃদ্ধির ধাপ বেছে নিন; পর্যবেক্ষণ ঐচ্ছিক।"
                     ),
                 },
             },
@@ -239,10 +240,19 @@ def create_app(settings=None):
             "ai_configured": ai_configured(),
         }
 
+    @app.get("/api/v1/crops", response_model=list[CropRegistryEntry])
+    async def crops():
+        return list(CROPS.values())
+
+    @app.get("/api/v1/calendar/{crop}", response_model=CropRegistryEntry)
+    async def calendar(crop: CropId):
+        return CROPS[crop]
+
     @app.get("/api/v1/options")
     async def options():
         return {
             "crop": {"id": "tomato", "label_bn": "টমেটো"},
+            "crops": list(CROPS.values()),
             "symptoms": [{"id": k, "label_bn": v} for k, v in SYMPTOMS.items()],
             "districts": [{"id": k, "label_bn": v[0]} for k, v in DISTRICTS.items()],
             "photo_analysis": "validation_only",
@@ -288,12 +298,13 @@ def create_app(settings=None):
                             "type": "object",
                             "required": ["crop", "district_id"],
                             "properties": {
-                                "crop": {"type": "string", "enum": ["tomato"]},
+                                "crop": {"type": "string", "enum": list(CROPS)},
                                 "symptoms": {
                                     "type": "string",
                                     "description": "Optional JSON array of observation IDs; defaults to []",
                                 },
                                 "district_id": {"type": "string"},
+                                "growth_stage": {"type": "string", "default": "unknown"},
                                 "image": {"type": "string", "format": "binary"},
                             },
                             "additionalProperties": False,
@@ -321,7 +332,7 @@ def create_app(settings=None):
                 async with request.form(
                     max_files=1, max_fields=8, max_part_size=BODY_LIMIT
                 ) as form:
-                    if set(form) - {"crop", "symptoms", "district_id", "image"}:
+                    if set(form) - {"crop", "symptoms", "district_id", "image", "growth_stage"}:
                         raise HTTPException(422, "invalid_input")
                     if any(len(form.getlist(k)) > 1 for k in form):
                         raise HTTPException(422, "invalid_input")
@@ -330,6 +341,7 @@ def create_app(settings=None):
                         raise HTTPException(422, "invalid_input")
                     data = Input(
                         crop=form.get("crop"),
+                        growth_stage=form.get("growth_stage", "unknown"),
                         symptoms=json.loads(raw_symptoms),
                         district_id=form.get("district_id") or None,
                     )
@@ -352,6 +364,8 @@ def create_app(settings=None):
             except (OSError, ValueError, KeyError):
                 raise HTTPException(503, "unavailable") from None
             return Result(
+                crop=data.crop,
+                growth_stage=data.growth_stage,
                 request_id=str(uuid.uuid4()),
                 message_bn="পূর্বাভাস ও জমির তথ্য থেকে শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।",
                 observations=data.symptoms,

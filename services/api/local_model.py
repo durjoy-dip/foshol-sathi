@@ -70,7 +70,9 @@ class Reranker:
         compact = {
             "question": str(ctx.get("question", ""))[:600],
             "previous_questions": ctx.get("previous_questions", [])[-2:],
-            "crop": "tomato",
+            "crop": ctx.get("crop", "tomato"),
+            "growth_stage": ctx.get("growth_stage", "unknown"),
+            "soil_moisture": ctx.get("soil_moisture", "unknown"),
             "district": ctx.get("district"),
             "observations": [OBSERVATIONS_EN[s] for s in observations],
             "weather": {
@@ -87,8 +89,13 @@ class Reranker:
                 ]
             },
         }
-        prompt = "Rank this conditional tomato precaution, never diagnose. Context: " + json.dumps(
-            compact
+        compact["outlook"] = [
+            {k: p.get(k) for k in ["start", "end", "complete", "precipitation_mm"]}
+            for p in weather.get("periods", [])[:3]
+        ]
+        prompt = (
+            "Rank this crop-specific conditional precaution, never diagnose. Context: "
+            + json.dumps(compact)
         )
         scores = []
         with self.torch.inference_mode():

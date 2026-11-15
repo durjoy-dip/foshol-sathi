@@ -38,6 +38,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/crops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Crops */
+        get: operations["crops_api_v1_crops_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendar/{crop}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Calendar */
+        get: operations["calendar_api_v1_calendar__crop__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/options": {
         parameters: {
             query?: never;
@@ -131,19 +165,35 @@ export interface components {
             text_bn: string;
             /** Source Ids */
             source_ids: string[];
-        };
-        /** ChatInput */
-        ChatInput: {
-            /** Question */
-            question: string;
-            /** District Id */
-            district_id: string;
+            /**
+             * Group
+             * @default watch
+             */
+            group: string;
             /**
              * Crop
              * @default tomato
-             * @constant
              */
-            crop: "tomato";
+            crop: string;
+        };
+        /** ChatInput */
+        ChatInput: {
+            /**
+             * Crop
+             * @default tomato
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /**
+             * Growth Stage
+             * @default unknown
+             */
+            growth_stage: string;
+            /** District Id */
+            district_id: string;
+            /** Question */
+            question: string;
+            context?: components["schemas"]["ConversationContext"] | null;
             /** History */
             history?: string[];
         };
@@ -176,6 +226,69 @@ export interface components {
              * @default false
              */
             context_used: boolean;
+            context?: components["schemas"]["ConversationContext"] | null;
+            /** Unsupported Kind */
+            unsupported_kind?: string | null;
+        };
+        /** ConversationContext */
+        ConversationContext: {
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /** District Id */
+            district_id: string;
+            /**
+             * Topic
+             * @default
+             */
+            topic: string;
+            /**
+             * Soil Moisture
+             * @default unknown
+             * @enum {string}
+             */
+            soil_moisture: "unknown" | "dry" | "wet";
+        };
+        /** CropRegistryEntry */
+        CropRegistryEntry: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "tomato" | "aman" | "potato";
+            /** Label Bn */
+            label_bn: string;
+            /** Stages */
+            stages: {
+                [key: string]: string;
+            };
+            /** Calendar Url */
+            calendar_url: string;
+            /** Calendar Scope */
+            calendar_scope: string;
+            /** Symptom Ids */
+            symptom_ids: string[];
+        };
+        /** ForecastPeriod */
+        ForecastPeriod: {
+            /** Start */
+            start: string;
+            /** End */
+            end: string;
+            /** Complete */
+            complete: boolean;
+            /** Precipitation Mm */
+            precipitation_mm?: number | null;
+            /** Temperature Min C */
+            temperature_min_c?: number | null;
+            /** Temperature Max C */
+            temperature_max_c?: number | null;
+            /** Humidity Min Pct */
+            humidity_min_pct?: number | null;
+            /** Humidity Max Pct */
+            humidity_max_pct?: number | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -200,6 +313,16 @@ export interface components {
         };
         /** Result */
         Result: {
+            /**
+             * Crop
+             * @default tomato
+             */
+            crop: string;
+            /**
+             * Growth Stage
+             * @default unknown
+             */
+            growth_stage: string;
             /**
              * Review Status Bn
              * @default কৃষি বিশেষজ্ঞের পর্যালোচনা ও কৃষকের ব্যবহার পরীক্ষা বাকি।
@@ -271,6 +394,10 @@ export interface components {
         };
         /** Weather */
         Weather: {
+            /** Periods */
+            periods?: components["schemas"]["ForecastPeriod"][];
+            /** Calendar Day */
+            calendar_day?: string | null;
             /**
              * Provider
              * @default MET Norway
@@ -357,6 +484,57 @@ export interface operations {
             };
         };
     };
+    crops_api_v1_crops_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropRegistryEntry"][];
+                };
+            };
+        };
+    };
+    calendar_api_v1_calendar__crop__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                crop: "tomato" | "aman" | "potato";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CropRegistryEntry"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     options_api_v1_options_get: {
         parameters: {
             query?: never;
@@ -421,10 +599,12 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** @enum {string} */
-                    crop: "tomato";
+                    crop: "tomato" | "aman" | "potato";
                     /** @description Optional JSON array of observation IDs; defaults to [] */
                     symptoms?: string;
                     district_id: string;
+                    /** @default unknown */
+                    growth_stage?: string;
                     /** Format: binary */
                     image?: string;
                 };

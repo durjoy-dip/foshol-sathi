@@ -1,0 +1,314 @@
+{
+  "kind": "Predefined engineering cases, not agronomic ground truth",
+  "matrix": [
+    [
+      "tomato",
+      "unknown",
+      "rain",
+      "dhaka"
+    ],
+    [
+      "tomato",
+      "unknown",
+      "rain",
+      "rajshahi"
+    ],
+    [
+      "tomato",
+      "unknown",
+      "dry",
+      "dhaka"
+    ],
+    [
+      "tomato",
+      "unknown",
+      "dry",
+      "rajshahi"
+    ],
+    [
+      "tomato",
+      "unknown",
+      "unavailable",
+      "dhaka"
+    ],
+    [
+      "tomato",
+      "unknown",
+      "unavailable",
+      "rajshahi"
+    ],
+    [
+      "tomato",
+      "vegetative",
+      "rain",
+      "dhaka"
+    ],
+    [
+      "tomato",
+      "vegetative",
+      "rain",
+      "rajshahi"
+    ],
+    [
+      "tomato",
+      "vegetative",
+      "dry",
+      "dhaka"
+    ],
+    [
+      "tomato",
+      "vegetative",
+      "dry",
+      "rajshahi"
+    ],
+    [
+      "tomato",
+      "vegetative",
+      "unavailable",
+      "dhaka"
+    ],
+    [
+      "tomato",
+      "vegetative",
+      "unavailable",
+      "rajshahi"
+    ],
+    [
+      "aman",
+      "unknown",
+      "rain",
+      "dhaka"
+    ],
+    [
+      "aman",
+      "unknown",
+      "rain",
+      "rajshahi"
+    ],
+    [
+      "aman",
+      "unknown",
+      "dry",
+      "dhaka"
+    ],
+    [
+      "aman",
+      "unknown",
+      "dry",
+      "rajshahi"
+    ],
+    [
+      "aman",
+      "unknown",
+      "unavailable",
+      "dhaka"
+    ],
+    [
+      "aman",
+      "unknown",
+      "unavailable",
+      "rajshahi"
+    ],
+    [
+      "aman",
+      "vegetative",
+      "rain",
+      "dhaka"
+    ],
+    [
+      "aman",
+      "vegetative",
+      "rain",
+      "rajshahi"
+    ],
+    [
+      "aman",
+      "vegetative",
+      "dry",
+      "dhaka"
+    ],
+    [
+      "aman",
+      "vegetative",
+      "dry",
+      "rajshahi"
+    ],
+    [
+      "aman",
+      "vegetative",
+      "unavailable",
+      "dhaka"
+    ],
+    [
+      "aman",
+      "vegetative",
+      "unavailable",
+      "rajshahi"
+    ],
+    [
+      "potato",
+      "unknown",
+      "rain",
+      "dhaka"
+    ],
+    [
+      "potato",
+      "unknown",
+      "rain",
+      "rajshahi"
+    ],
+    [
+      "potato",
+      "unknown",
+      "dry",
+      "dhaka"
+    ],
+    [
+      "potato",
+      "unknown",
+      "dry",
+      "rajshahi"
+    ],
+    [
+      "potato",
+      "unknown",
+      "unavailable",
+      "dhaka"
+    ],
+    [
+      "potato",
+      "unknown",
+      "unavailable",
+      "rajshahi"
+    ],
+    [
+      "potato",
+      "vegetative",
+      "rain",
+      "dhaka"
+    ],
+    [
+      "potato",
+      "vegetative",
+      "rain",
+      "rajshahi"
+    ],
+    [
+      "potato",
+      "vegetative",
+      "dry",
+      "dhaka"
+    ],
+    [
+      "potato",
+      "vegetative",
+      "dry",
+      "rajshahi"
+    ],
+    [
+      "potato",
+      "vegetative",
+      "unavailable",
+      "dhaka"
+    ],
+    [
+      "potato",
+      "vegetative",
+      "unavailable",
+      "rajshahi"
+    ]
+  ],
+  "regressions": [
+    "soil dry reply must not reask moisture",
+    "crop/district change resets observations",
+    "no tomato card in Aman/potato",
+    "hourly/six-hourly no overlap",
+    "tomorrow uses Bangladesh calendar day"
+  ],
+  "assistant_matrix": [
+    {
+      "crop": "tomato",
+      "question": "সেচের আগে কী দেখব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "tomato",
+      "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "tomato",
+      "question": "ফসল সংগ্রহ কখন করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "tomato",
+      "question": "মাটি এখন শুকনো",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "aman",
+      "question": "সেচের আগে কী দেখব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "aman",
+      "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "aman",
+      "question": "ফসল সংগ্রহ কখন করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "aman",
+      "question": "মাটি এখন শুকনো",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "potato",
+      "question": "সেচের আগে কী দেখব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "potato",
+      "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "potato",
+      "question": "ফসল সংগ্রহ কখন করব?",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    },
+    {
+      "crop": "potato",
+      "question": "মাটি এখন শুকনো",
+      "district": "dhaka",
+      "growth_stage": "unknown",
+      "weather_fixture": "rain"
+    }
+  ]
+}

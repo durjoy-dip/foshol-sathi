@@ -10,10 +10,11 @@ import re
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 
-from services.api.schemas import DISTRICTS, Weather
+from services.api.schemas import DISTRICTS, ForecastPeriod, Weather
 
 log = logging.getLogger(__name__)
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data/private/met-cache"
@@ -43,7 +44,7 @@ def timestamp(value):
     return t
 
 
-def validate(payload, district_id, now):
+def validate(payload, district_id, now, start_override=None):
     def number(v):
         return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
@@ -71,52 +72,101 @@ def validate(payload, district_id, now):
         }.items()
     ):
         raise ValueError("units")
-    start = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+    start = start_override or now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
     rows = props["timeseries"]
     times = [timestamp(r["time"]) for r in rows]
     if any(b <= a for a, b in itertools.pairwise(times)):
         raise ValueError("sequence")
     lookup = dict(zip(times, rows))
-    selected = [lookup[start + timedelta(hours=i)] for i in range(25)]
-    rain = []
-    temps = []
-    humidity = []
-    for i, row in enumerate(selected):
-        instant = row["data"]["instant"]["details"]
-        t = instant["air_temperature"]
-        h = instant["relative_humidity"]
-        if not number(t) or not -90 <= t <= 65 or not number(h) or not 0 <= h <= 100:
-            raise ValueError("instant")
-        temps.append(t)
-        humidity.append(h)
-        if i < 24:
-            v = row["data"]["next_1_hours"]["details"]["precipitation_amount"]
-            if not number(v) or v < 0:
-                raise ValueError("rain")
-            rain.append(v)
+    periods = []
+    for day in range(3):
+        requested = start + timedelta(days=day)
+        limit = requested + timedelta(days=1)
+        available = [t for t in times if requested <= t < limit]
+        if not available:
+            break
+        cursor = available[0]
+        actual_start = cursor
+        rain = []
+        temps = []
+        humidity = []
+        while cursor in lookup:
+            details = lookup[cursor]["data"].get("instant", {}).get("details", {})
+            for key, values, low, high in [
+                ("air_temperature", temps, -90, 65),
+                ("relative_humidity", humidity, 0, 100),
+            ]:
+                value = details.get(key)
+                if value is not None:
+                    if not number(value) or not low <= value <= high:
+                        raise ValueError("instant")
+                    values.append(value)
+            if cursor >= limit:
+                break
+            data = lookup[cursor]["data"]
+            step = None
+            for hours in [1, 6]:
+                detail = data.get(f"next_{hours}_hours", {}).get("details", {})
+                if "precipitation_amount" in detail and cursor + timedelta(hours=hours) <= limit:
+                    value = detail["precipitation_amount"]
+                    if not number(value) or value < 0:
+                        raise ValueError("rain")
+                    step = hours
+                    rain.append(value)
+                    break
+            if step is None:
+                break
+            cursor += timedelta(hours=step)
+        if not rain:
+            break
+        periods.append(
+            ForecastPeriod(
+                start=actual_start.isoformat(),
+                end=cursor.isoformat(),
+                complete=actual_start == requested and cursor == limit,
+                precipitation_mm=round(sum(rain), 2),
+                temperature_min_c=min(temps) if temps else None,
+                temperature_max_c=max(temps) if temps else None,
+                humidity_min_pct=min(humidity) if humidity else None,
+                humidity_max_pct=max(humidity) if humidity else None,
+            )
+        )
+    if not periods:
+        raise ValueError("no_coverage")
+    first = periods[0]
     return Weather(
         status="available",
+        periods=periods,
         updated_at=updated.isoformat(),
         retrieved_at=now.isoformat(),
-        forecast_start=start.isoformat(),
-        forecast_end=(start + timedelta(hours=24)).isoformat(),
-        precipitation_mm=round(sum(rain), 2),
-        temperature_min_c=min(temps),
-        temperature_max_c=max(temps),
-        humidity_min_pct=min(humidity),
-        humidity_max_pct=max(humidity),
+        forecast_start=first.start,
+        forecast_end=first.end,
+        precipitation_mm=first.precipitation_mm,
+        temperature_min_c=first.temperature_min_c,
+        temperature_max_c=first.temperature_max_c,
+        humidity_min_pct=first.humidity_min_pct,
+        humidity_max_pct=first.humidity_max_pct,
+        calendar_day=start.astimezone(ZoneInfo("Asia/Dhaka")).date().isoformat()
+        if start_override
+        else None,
         source_url="https://api.met.no/weatherapi/locationforecast/2.0/",
-        note_bn="জেলার শহর এলাকার আনুমানিক পূর্বাভাস; আপনার মাঠের মাপ নয়। তাপমাত্রা ও আর্দ্রতা থেকে রোগ বা সেচের প্রয়োজন নির্ণয় করা হয়নি।",
+        note_bn="জেলার রেফারেন্স স্থানের আনুমানিক পূর্বাভাস; মাঠের মাপ নয়। অসম্পূর্ণ সময়কাল আলাদা দেখানো হয়েছে।",
     )
 
 
-async def forecast(district_id):
+async def forecast(district_id, calendar_day=None):
     if not configured():
         return Weather(status="disabled")
     if district_id not in DISTRICTS:
         return Weather(status="unavailable")
     async with _lock:
         now = datetime.now(UTC)
+        start_override = None
+        if calendar_day == "tomorrow":
+            local = now.astimezone(ZoneInfo("Asia/Dhaka"))
+            start_override = (
+                local.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+            ).astimezone(UTC)
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         path = CACHE_DIR / (district_id + ".json")
         try:
@@ -127,7 +177,7 @@ async def forecast(district_id):
             return Weather(status="unavailable")
         if now.timestamp() < cached.get("next_request", 0):
             try:
-                result = validate(cached["payload"], district_id, now)
+                result = validate(cached["payload"], district_id, now, start_override)
                 result.retrieved_at = cached["retrieved_at"]
                 result.expires_at = cached.get("expires_at")
                 return result
@@ -189,7 +239,7 @@ async def forecast(district_id):
                         cached["last_modified"] = response.headers.get("Last-Modified")
                     if response.status_code == 203:
                         log.warning("weather_provider_deprecated")
-            result = validate(cached["payload"], district_id, now)
+            result = validate(cached["payload"], district_id, now, start_override)
             cached["retrieved_at"] = now.isoformat()
             path.write_text(json.dumps(cached))
             result.expires_at = cached.get("expires_at")

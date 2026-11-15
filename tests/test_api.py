@@ -47,7 +47,7 @@ def test_health_options_and_real_fallback(client):
 @pytest.mark.parametrize(
     "fields",
     [
-        {"crop": "potato"},
+        {"crop": "rice"},
         {"symptoms": "bad-json"},
         {"symptoms": '["unknown"]'},
         {"symptoms": '["spots","spots"]'},

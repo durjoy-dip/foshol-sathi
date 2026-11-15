@@ -2,22 +2,22 @@
 
 import logging
 import time
-import unicodedata
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from services.api.advisory import bounded_rank, load_knowledge
+from services.api.observations import normalize, soil_observation
+from services.api.registry import ConversationContext, CropContext
 from services.api.schemas import DISTRICTS, Advice, AIStatus, Source, Weather
 
 log = logging.getLogger(__name__)
 
 
-class ChatInput(BaseModel):
+class ChatInput(CropContext):
     model_config = ConfigDict(extra="forbid")
     question: str = Field(min_length=2, max_length=600)
-    district_id: str
-    crop: Literal["tomato"] = "tomato"
+    context: ConversationContext | None = None
     history: list[str] = Field(default_factory=list, max_length=6)
 
     @field_validator("question")
@@ -53,10 +53,15 @@ class ChatResult(BaseModel):
     ai: AIStatus
     review_status_bn: str = "উৎস দেখে সাজানো প্রাথমিক সহায়তা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
     context_used: bool = False
+    context: ConversationContext | None = None
+    unsupported_kind: str | None = None
 
 
 TOPICS = [
-    ("waterlogging", ["পানিজম", "জলজম", "জলাবদ্ধ", "পানিদাঁড়", "পানিদাড়"]),
+    (
+        "waterlogging",
+        ["পানিজম", "জলজম", "জলাবদ্ধ", "পানিদাঁড়", "পানিদাড়", "জলদাঁড়", "জলদাড়", "পানিআটকে", "জলআটকে"],
+    ),
     ("rain", ["বৃষ্টি", "বৃস্টি", "বর্ষা", "আবহাও", "পূর্বাভাস"]),
     ("symptom", ["হলুদ", "পাতাদাগ", "রোগ", "কুঁক", "কুক", "নুই", "ঢলে", "পাতায়দাগ"]),
     ("season", ["শীত", "শিত", "মৌসুম", "ঋতু", "সিজন"]),
@@ -67,16 +72,8 @@ TOPICS = [
 ]
 
 
-def normalize(text):
-    return "".join(
-        c
-        for c in unicodedata.normalize("NFC", text).lower()
-        if not c.isspace() and c not in "।?!,্\u200c\u200d"
-    )
-
-
 # Normalize keywords too: Bangla composed/decomposed letters should agree.
-def topic_for(text):
+def topic_for(text, crop="tomato"):
     n = normalize(text)
     if any(
         normalize(x) in n
@@ -93,12 +90,20 @@ def topic_for(text):
         ]
     ):
         return "unsafe"
-    if any(
-        normalize(x) in n
-        for x in ["ধান", "আলু", "বেগুন", "মরিচ", "গম", "আমগাছ", "ক্রিকেট", "রাজনীতি", "bitcoin"]
-    ):
+    excluded = ["বেগুন", "মরিচ", "গম", "আমগাছ", "ক্রিকেট", "রাজনীতি", "bitcoin", "বোরো", "আউশ"]
+    if crop != "aman":
+        excluded += ["ধান", "আমন"]
+    if crop != "potato":
+        excluded += ["আলু"]
+    if crop != "tomato":
+        excluded += ["টমেটো", "টমাটো"]
+    if any(normalize(x) in n for x in excluded):
         return "unsupported"
     for topic, words in TOPICS:
+        if topic == "waterlogging" and any(
+            normalize(w) in n for w in ["পানি জমেনি", "জল জমেনি", "জলাবদ্ধতা নেই", "পানি আটকে নেই"]
+        ):
+            continue
         if any(normalize(w) in n for w in words):
             return topic
     return "clarify"
@@ -106,18 +111,44 @@ def topic_for(text):
 
 async def answer(data, settings, weather_override=None):
     started = time.monotonic()
-    topic = topic_for(data.question)
-    used = False
+    topic = topic_for(data.question, data.crop)
+    scope_ok = (
+        data.context is not None
+        and data.context.crop == data.crop
+        and data.context.district_id == data.district_id
+    )
+    context = (
+        data.context.model_copy()
+        if scope_ok
+        else ConversationContext(crop=data.crop, district_id=data.district_id)
+    )
+    history = data.history if data.context is None or scope_ok else []
+    n = normalize(data.question)
+    if topic not in {"unsafe", "unsupported"}:
+        observation = soil_observation(
+            data.question, allow_short=scope_ok and data.context.topic == "irrigation"
+        )
+        if observation is not None:
+            context.soil_moisture = observation
+            if topic in {"clarify", "soil"}:
+                topic = "irrigation"
+    used = bool(scope_ok and context.soil_moisture != "unknown")
     if topic == "clarify" and any(
         normalize(w) in normalize(data.question)
         for w in ["তারপর", "তাহলে", "সেটা", "আর কী", "কীভাবে", "কখন"]
     ):
-        for q in reversed(data.history):
-            candidate = topic_for(q)
+        if scope_ok and data.context.topic in {t for t, _ in TOPICS}:
+            topic = data.context.topic
+            used = True
+        for q in reversed(history):
+            if topic != "clarify":
+                break
+            candidate = topic_for(q, data.crop)
             if candidate not in {"clarify", "unsafe", "unsupported"}:
                 topic = candidate
                 used = True
                 break
+    context.topic = topic
     ai = AIStatus(
         mode="source_lookup",
         reason="not_configured",
@@ -125,19 +156,39 @@ async def answer(data, settings, weather_override=None):
     )
     weather = Weather(status="disabled")
     if topic in {"unsafe", "unsupported", "clarify"}:
+        kind = (
+            "agricultural"
+            if any(
+                normalize(w) in n
+                for w in ["ধান", "আলু", "ফসল", "সেচ", "রোগ", "টমেটো", "বেগুন", "মরিচ", "গম", "আমগাছ"]
+            )
+            else "unrelated"
+        )
         text = {
             "unsafe": "রোগ নিশ্চিত করা, রাসায়নিকের ডোজ বা নিরাপত্তা ভাঙার নির্দেশ দিতে পারি না। স্থানীয় কৃষি কর্মকর্তার সাহায্য নিন.",
-            "unsupported": "এখন শুধু টমেটোর সীমিত কৃষি বিষয়ে সহায়তা দিতে পারি। এই প্রশ্নের যাচাইকৃত উত্তর আমার কাছে নেই।",
-            "clarify": "টমেটোর কোন বিষয়ে জানতে চান—সেচ, বৃষ্টি, মাটি, মৌসুম বা ফল সংগ্রহ?",
+            "unsupported": "নির্বাচিত ফসলের এই প্রশ্নে যথেষ্ট যাচাইকৃত তথ্য নেই। ফসল বদলাতে হলে নির্বাচন বদলান; অন্যথায় কৃষি কর্মকর্তার সাহায্য নিন।",
+            "clarify": "নির্বাচিত ফসলের কোন বিষয়ে জানতে চান—সেচ, বৃষ্টি, মাটি, মৌসুম বা ফল সংগ্রহ?",
         }[topic]
-        return ChatResult(status=topic, topic=topic, answer_bn=text, weather=weather, ai=ai)
+        if topic == "unsupported" and kind == "unrelated":
+            text = "কৃষির বাইরের এই বিষয়ে সহায়তা দিতে পারি না। নির্বাচিত ফসলের যত্ন নিয়ে প্রশ্ন করুন।"
+        return ChatResult(
+            status=topic,
+            topic=topic,
+            answer_bn=text,
+            weather=weather,
+            ai=ai,
+            context=context,
+            unsupported_kind=kind,
+        )
     if topic in {"rain", "temperature"}:
         if weather_override is not None:
             weather = weather_override
         elif settings.weather_enabled:
             from services.api.weather import forecast
 
-            weather = await forecast(data.district_id)
+            weather = await forecast(
+                data.district_id, calendar_day="tomorrow" if "আগামীকাল" in data.question else None
+            )
     kb = load_knowledge()
     records = kb["assistant_records"]
     wanted = {
@@ -152,9 +203,38 @@ async def answer(data, settings, weather_override=None):
     }[topic]
     if topic == "rain" and weather.status == "available" and weather.precipitation_mm == 0:
         wanted = ["soil-moisture"]
-    cards = [dict(next(c for c in records if c["id"] == i)) for i in wanted]
+    if topic == "irrigation" and context.soil_moisture != "unknown":
+        # Answer the clarification with a conditional next step, not the full
+        # same generic opening list. Only existing source-backed cards are used.
+        wanted = ["soil-watering" if context.soil_moisture == "dry" else "soil-moisture"]
+    if data.crop == "tomato":
+        cards = [dict(next(c for c in records if c["id"] == i)) for i in wanted]
+        if topic == "temperature" and data.growth_stage not in {"unknown", "seedling"}:
+            cards = []
+    else:
+        from services.api.crop_advisory import select_records
+
+        cards = select_records(kb, data.crop, data.growth_stage, weather, topic)
+    if not cards:
+        return ChatResult(
+            status="unsupported",
+            topic=topic,
+            answer_bn="এই ফসল ও বৃদ্ধির ধাপের প্রশ্নে যথেষ্ট যাচাইকৃত তথ্য নেই। স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।",
+            weather=weather,
+            ai=ai,
+            context=context,
+            unsupported_kind="agricultural",
+        )
     for c in cards:
         c["applicability_bn"] = "প্রশ্নের বিষয়ের জন্য শর্তসাপেক্ষ করণীয়; মাঠের অবস্থা বা রোগ নিশ্চিত করা হয়নি।"
+        if topic == "waterlogging":
+            c["applicability_bn"] = (
+                "জমিতে সত্যিই পানি জমে থাকলে এই সতর্কতা আগে দেখুন; বৃষ্টিহীন পূর্বাভাসেও মাঠের এই অবস্থা উপেক্ষা করবেন না।"
+            )
+        elif topic == "irrigation" and context.soil_moisture != "unknown":
+            c["applicability_bn"] = (
+                "আপনার বলা মাটির অবস্থার ভিত্তিতে শর্তসাপেক্ষ করণীয়; সেচের প্রয়োজন, পরিমাণ বা সময় নিশ্চিত করা হয়নি।"
+            )
     if settings.local_ai:
         from services.api import local_model
 
@@ -165,7 +245,10 @@ async def answer(data, settings, weather_override=None):
                     cards,
                     {
                         "question": data.question,
-                        "previous_questions": data.history[-2:] if used else [],
+                        "crop": data.crop,
+                        "growth_stage": data.growth_stage,
+                        "soil_moisture": context.soil_moisture,
+                        "previous_questions": history[-2:] if used else [],
                         "district": data.district_id,
                         "weather": weather.model_dump(),
                     },
@@ -198,7 +281,10 @@ async def answer(data, settings, weather_override=None):
                     message_bn="AI পাওয়া যায়নি; যাচাইকৃত উৎসের তথ্য দেখানো হচ্ছে।",
                 )
     if topic == "waterlogging":
-        cards.sort(key=lambda c: c["id"] != "drainage")
+        priority = {"tomato": "drainage", "aman": "aman-water", "potato": "potato-waterlogging"}[
+            data.crop
+        ]
+        cards.sort(key=lambda c: c["id"] != priority)
     intros = {
         "waterlogging": "পানি বের হওয়ার পথ দেখুন।",
         "rain": "পূর্বাভাসের সঙ্গে মাঠের অবস্থা মিলিয়ে আগাম ব্যবস্থা নিন।",
@@ -215,6 +301,33 @@ async def answer(data, settings, weather_override=None):
         "symptom": "কত দিন ধরে, কতগুলো গাছে, এবং জমিতে পানি জমে আছে কি?",
         "irrigation": "মাটি এখন ভেজা নাকি শুকনো?",
     }
+    if topic == "irrigation" and context.soil_moisture != "unknown":
+        clarifications.pop("irrigation", None)
+        intros["irrigation"] = (
+            "আপনি মাটি শুকনো বলেছেন। এই পর্যবেক্ষণ রাখা হয়েছে; সেচের পরিমাণ বা সময় শুধু এটুকু থেকে নির্ধারণ করা হয়নি।"
+            if context.soil_moisture == "dry"
+            else "আপনি মাটি ভেজা বলেছেন। এই পর্যবেক্ষণ রাখা হয়েছে; শুধু পূর্বাভাস দেখে আরও সেচ দেওয়ার সিদ্ধান্ত নেবেন না।"
+        )
+        if context.soil_moisture == "dry" and data.crop == "tomato":
+            intros["irrigation"] += (
+                " সেচের প্রয়োজন মাঠে যাচাই করুন; প্রয়োজন হলে পাতায় না ছিটিয়ে মাটির দিকে পানি দিন।"
+            )
+        elif context.soil_moisture == "dry" and data.crop == "aman":
+            intros["irrigation"] += (
+                " আমনের জাত ও বৃদ্ধির ধাপ মিলিয়ে মাঠের পানির অবস্থা স্থানীয় কৃষি কর্মকর্তার সঙ্গে যাচাই করুন।"
+            )
+        elif context.soil_moisture == "dry":
+            intros["irrigation"] += " আলুর জমির পরিমিত আর্দ্রতা বজায় রাখার প্রয়োজন স্থানীয়ভাবে যাচাই করুন।"
+    if data.crop != "tomato":
+        intros["season"] = "নির্বাচিত ফসলের জাত, বৃদ্ধির ধাপ ও আঞ্চলিক মৌসুম মিলিয়ে দেখুন।"
+        intros["temperature"] = "তাপমাত্রার প্রেক্ষাপটের সঙ্গে ফসলের বৃদ্ধির ধাপ মিলিয়ে দেখুন।"
+        clarifications.pop("temperature", None)
+    if data.crop == "aman":
+        intros["waterlogging"] = "আমনের পানির ব্যবস্থাপনা টমেটোর মতো নয়; ধাপ ও মাঠের অবস্থা মিলিয়ে দেখুন।"
+    if data.crop == "potato":
+        intros["waterlogging"] = (
+            "আলুর জমিতে পানি জমে থাকলে আগে পানি নিষ্কাশনের ব্যবস্থা দেখুন। এটি রোগ নির্ণয় নয়; পানি থেকে গেলে স্থানীয় কৃষি কর্মকর্তার সাহায্য নিন।"
+        )
     ids = {sid for c in cards for sid in c["source_ids"]}
     log.info(
         "assistant_complete mode=%s elapsed_ms=%d", ai.mode, (time.monotonic() - started) * 1000
@@ -229,4 +342,5 @@ async def answer(data, settings, weather_override=None):
         weather=weather,
         ai=ai,
         context_used=used,
+        context=context,
     )

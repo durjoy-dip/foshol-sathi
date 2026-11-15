@@ -1,0 +1,521 @@
+{
+  "source": "https://github.com/nuhil/bangladesh-geocode",
+  "licence": "MIT; Copyright (c) 2014 Nuhil Mehdy",
+  "source_sha256": "966edc85af81d49bf3caf8bcde6b33949341fbe87de26693a8b8a2b0006cc4b8",
+  "checked_on": "2026-11-15",
+  "limitations": "Community-maintained, mixed government/Wikipedia/Google Maps upstream provenance; publisher accuracy claim not independently verified. Coarse reference forecasts only. Dhaka/Rajshahi retain separately verified GeoNames city points.",
+  "locations": [
+    {
+      "id": "cumilla",
+      "label_bn": "কুমিল্লা",
+      "latitude": 23.4682,
+      "longitude": 91.1788,
+      "source_id": "1",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "feni",
+      "label_bn": "ফেনী",
+      "latitude": 23.0232,
+      "longitude": 91.384,
+      "source_id": "2",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "brahmanbaria",
+      "label_bn": "ব্রাহ্মণবাড়িয়া",
+      "latitude": 23.957,
+      "longitude": 91.1119,
+      "source_id": "3",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "rangamati",
+      "label_bn": "রাঙ্গামাটি",
+      "latitude": 22.6556,
+      "longitude": 92.1754,
+      "source_id": "4",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "noakhali",
+      "label_bn": "নোয়াখালী",
+      "latitude": 22.8695,
+      "longitude": 91.0993,
+      "source_id": "5",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "chandpur",
+      "label_bn": "চাঁদপুর",
+      "latitude": 23.2332,
+      "longitude": 90.6712,
+      "source_id": "6",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "lakshmipur",
+      "label_bn": "লক্ষ্মীপুর",
+      "latitude": 22.9424,
+      "longitude": 90.8411,
+      "source_id": "7",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "chattogram",
+      "label_bn": "চট্টগ্রাম",
+      "latitude": 22.3351,
+      "longitude": 91.834,
+      "source_id": "8",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "cox-s-bazar",
+      "label_bn": "কক্সবাজার",
+      "latitude": 21.4431,
+      "longitude": 91.9738,
+      "source_id": "9",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "khagrachhari",
+      "label_bn": "খাগড়াছড়ি",
+      "latitude": 23.1192,
+      "longitude": 91.9846,
+      "source_id": "10",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "bandarban",
+      "label_bn": "বান্দরবান",
+      "latitude": 22.1953,
+      "longitude": 92.2183,
+      "source_id": "11",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "sirajganj",
+      "label_bn": "সিরাজগঞ্জ",
+      "latitude": 24.4533,
+      "longitude": 89.7006,
+      "source_id": "12",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "pabna",
+      "label_bn": "পাবনা",
+      "latitude": 23.9985,
+      "longitude": 89.2336,
+      "source_id": "13",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "bogura",
+      "label_bn": "বগুড়া",
+      "latitude": 24.8465,
+      "longitude": 89.3777,
+      "source_id": "14",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "rajshahi",
+      "label_bn": "রাজশাহী",
+      "latitude": 24.374,
+      "longitude": 88.6011,
+      "source_id": "15",
+      "reference": "GeoNames 1185128 city point retained from Phase 7"
+    },
+    {
+      "id": "natore",
+      "label_bn": "নাটোর",
+      "latitude": 24.4205,
+      "longitude": 89.0002,
+      "source_id": "16",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "joypurhat",
+      "label_bn": "জয়পুরহাট",
+      "latitude": 25.0963,
+      "longitude": 89.04,
+      "source_id": "17",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "chapainababganj",
+      "label_bn": "চাঁপাইনবাবগঞ্জ",
+      "latitude": 24.5965,
+      "longitude": 88.2775,
+      "source_id": "18",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "naogaon",
+      "label_bn": "নওগাঁ",
+      "latitude": 24.8325,
+      "longitude": 88.9248,
+      "source_id": "19",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "jashore",
+      "label_bn": "যশোর",
+      "latitude": 23.1664,
+      "longitude": 89.2081,
+      "source_id": "20",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "satkhira",
+      "label_bn": "সাতক্ষীরা",
+      "latitude": 22.718,
+      "longitude": 89.0687,
+      "source_id": "21",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "meherpur",
+      "label_bn": "মেহেরপুর",
+      "latitude": 23.7622,
+      "longitude": 88.6318,
+      "source_id": "22",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "narail",
+      "label_bn": "নড়াইল",
+      "latitude": 23.1725,
+      "longitude": 89.5126,
+      "source_id": "23",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "chuadanga",
+      "label_bn": "চুয়াডাঙ্গা",
+      "latitude": 23.6401,
+      "longitude": 88.8418,
+      "source_id": "24",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "kushtia",
+      "label_bn": "কুষ্টিয়া",
+      "latitude": 23.9012,
+      "longitude": 89.1204,
+      "source_id": "25",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "magura",
+      "label_bn": "মাগুরা",
+      "latitude": 23.4873,
+      "longitude": 89.4199,
+      "source_id": "26",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "khulna",
+      "label_bn": "খুলনা",
+      "latitude": 22.8157,
+      "longitude": 89.5686,
+      "source_id": "27",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "bagerhat",
+      "label_bn": "বাগেরহাট",
+      "latitude": 22.6515,
+      "longitude": 89.7859,
+      "source_id": "28",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "jhenaidah",
+      "label_bn": "ঝিনাইদহ",
+      "latitude": 23.5448,
+      "longitude": 89.1539,
+      "source_id": "29",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "jhalokati",
+      "label_bn": "ঝালকাঠি",
+      "latitude": 22.6422,
+      "longitude": 90.2003,
+      "source_id": "30",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "patuakhali",
+      "label_bn": "পটুয়াখালী",
+      "latitude": 22.3596,
+      "longitude": 90.3298,
+      "source_id": "31",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "pirojpur",
+      "label_bn": "পিরোজপুর",
+      "latitude": 22.5781,
+      "longitude": 89.9983,
+      "source_id": "32",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "barishal",
+      "label_bn": "বরিশাল",
+      "latitude": 22.7004,
+      "longitude": 90.3731,
+      "source_id": "33",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "bhola",
+      "label_bn": "ভোলা",
+      "latitude": 22.6859,
+      "longitude": 90.6481,
+      "source_id": "34",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "barguna",
+      "label_bn": "বরগুনা",
+      "latitude": 22.1591,
+      "longitude": 90.1255,
+      "source_id": "35",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "sylhet",
+      "label_bn": "সিলেট",
+      "latitude": 24.8897,
+      "longitude": 91.8697,
+      "source_id": "36",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "moulvibazar",
+      "label_bn": "মৌলভীবাজার",
+      "latitude": 24.4829,
+      "longitude": 91.7774,
+      "source_id": "37",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "habiganj",
+      "label_bn": "হবিগঞ্জ",
+      "latitude": 24.3749,
+      "longitude": 91.4155,
+      "source_id": "38",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "sunamganj",
+      "label_bn": "সুনামগঞ্জ",
+      "latitude": 25.0658,
+      "longitude": 91.395,
+      "source_id": "39",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "narsingdi",
+      "label_bn": "নরসিংদী",
+      "latitude": 23.9322,
+      "longitude": 90.7154,
+      "source_id": "40",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "gazipur",
+      "label_bn": "গাজীপুর",
+      "latitude": 24.0022,
+      "longitude": 90.4264,
+      "source_id": "41",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "shariatpur",
+      "label_bn": "শরীয়তপুর",
+      "latitude": 23.206,
+      "longitude": 90.3477,
+      "source_id": "42",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "narayanganj",
+      "label_bn": "নারায়ণগঞ্জ",
+      "latitude": 23.6336,
+      "longitude": 90.4964,
+      "source_id": "43",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "tangail",
+      "label_bn": "টাঙ্গাইল",
+      "latitude": 24.2641,
+      "longitude": 89.918,
+      "source_id": "44",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "kishoreganj",
+      "label_bn": "কিশোরগঞ্জ",
+      "latitude": 24.4449,
+      "longitude": 90.7765,
+      "source_id": "45",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "manikganj",
+      "label_bn": "মানিকগঞ্জ",
+      "latitude": 23.8602,
+      "longitude": 90.0018,
+      "source_id": "46",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "dhaka",
+      "label_bn": "ঢাকা",
+      "latitude": 23.7104,
+      "longitude": 90.4074,
+      "source_id": "47",
+      "reference": "GeoNames 1185241 city point retained from Phase 7"
+    },
+    {
+      "id": "munshiganj",
+      "label_bn": "মুন্সিগঞ্জ",
+      "latitude": 23.5435,
+      "longitude": 90.5354,
+      "source_id": "48",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "rajbari",
+      "label_bn": "রাজবাড়ী",
+      "latitude": 23.7574,
+      "longitude": 89.6444,
+      "source_id": "49",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "madaripur",
+      "label_bn": "মাদারীপুর",
+      "latitude": 23.1641,
+      "longitude": 90.1896,
+      "source_id": "50",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "gopalganj",
+      "label_bn": "গোপালগঞ্জ",
+      "latitude": 23.005,
+      "longitude": 89.8266,
+      "source_id": "51",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "faridpur",
+      "label_bn": "ফরিদপুর",
+      "latitude": 23.607,
+      "longitude": 89.8429,
+      "source_id": "52",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "panchagarh",
+      "label_bn": "পঞ্চগড়",
+      "latitude": 26.3411,
+      "longitude": 88.5541,
+      "source_id": "53",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "dinajpur",
+      "label_bn": "দিনাজপুর",
+      "latitude": 25.6217,
+      "longitude": 88.6354,
+      "source_id": "54",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "lalmonirhat",
+      "label_bn": "লালমনিরহাট",
+      "latitude": 25.9165,
+      "longitude": 89.4532,
+      "source_id": "55",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "nilphamari",
+      "label_bn": "নীলফামারী",
+      "latitude": 25.9317,
+      "longitude": 88.856,
+      "source_id": "56",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "gaibandha",
+      "label_bn": "গাইবান্ধা",
+      "latitude": 25.3287,
+      "longitude": 89.528,
+      "source_id": "57",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "thakurgaon",
+      "label_bn": "ঠাকুরগাঁও",
+      "latitude": 26.0336,
+      "longitude": 88.4616,
+      "source_id": "58",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "rangpur",
+      "label_bn": "রংপুর",
+      "latitude": 25.7558,
+      "longitude": 89.2444,
+      "source_id": "59",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "kurigram",
+      "label_bn": "কুড়িগ্রাম",
+      "latitude": 25.8054,
+      "longitude": 89.6361,
+      "source_id": "60",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "sherpur",
+      "label_bn": "শেরপুর",
+      "latitude": 25.0204,
+      "longitude": 90.0152,
+      "source_id": "61",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "mymensingh",
+      "label_bn": "ময়মনসিংহ",
+      "latitude": 24.7465,
+      "longitude": 90.4072,
+      "source_id": "62",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "jamalpur",
+      "label_bn": "জামালপুর",
+      "latitude": 24.9375,
+      "longitude": 89.9377,
+      "source_id": "63",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    },
+    {
+      "id": "netrakona",
+      "label_bn": "নেত্রকোণা",
+      "latitude": 24.8709,
+      "longitude": 90.7278,
+      "source_id": "64",
+      "reference": "Publisher-declared DC office point; not independently surveyed"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('assistant inherits district, answers Bangla and retains follow-up',async({page},info)=>{
  await page.goto('/');await page.locator('#district').selectOption('dhaka');
- await page.getByRole('link',{name:'কৃষি সহায়ক',exact:true}).click();
+ await page.getByRole('banner').getByRole('link',{name:'কৃষি সহায়ক',exact:true}).click();
  await expect(page.getByRole('heading',{name:'কৃষি সহায়ক',exact:true})).toBeVisible();
  await expect(page.getByLabel('আপনার জেলা',{exact:true})).toHaveValue('dhaka');
  await page.getByLabel('আপনার প্রশ্ন লিখুন').fill('আগামীকাল বৃষ্টি হলে কী করব?');
@@ -23,6 +23,6 @@ test('unsupported question is honestly rejected',async({page})=>{
  await page.goto('/#/assistant');await page.getByLabel('আপনার জেলা',{exact:true}).selectOption('rajshahi');
  await page.getByLabel('আপনার প্রশ্ন লিখুন').fill('ধানের সেচ কীভাবে');
  await page.getByRole('button',{name:'প্রশ্ন পাঠান'}).click();
- await expect(page.locator('.chat-answer')).toContainText('শুধু টমেটোর');
+ await expect(page.locator('.chat-answer')).toContainText('যথেষ্ট যাচাইকৃত তথ্য নেই');
  await expect(page.locator('.chat-sources')).toHaveCount(0);
 });

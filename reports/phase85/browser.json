@@ -1,0 +1,27 @@
+[
+  {
+    "group": "auto-workflow-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:681183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/workflow.spec.ts:4:2 › climate workflow without symptoms at 360px (4.0s)\n  ✓  2 [desktop] › tests/workflow.spec.ts:4:2 › climate workflow without symptoms at 390px (773ms)\n  ✓  3 [desktop] › tests/workflow.spec.ts:4:2 › climate workflow without symptoms at 440px (929ms)\n  ✓  4 [desktop] › tests/workflow.spec.ts:4:2 › climate workflow without symptoms at 768px (750ms)\n  ✓  5 [desktop] › tests/workflow.spec.ts:4:2 › climate workflow without symptoms at 1360px (943ms)\n  ✓  6 [desktop] › tests/workflow.spec.ts:21:2 › explicit forecast fixture rain (1.2s)\n  ✓  7 [desktop] › tests/workflow.spec.ts:21:2 › explicit forecast fixture dry (725ms)\n  ✓  8 [desktop] › tests/workflow.spec.ts:21:2 › explicit forecast fixture unavailable (700ms)\n  ✓  9 [desktop] › tests/workflow.spec.ts:33:1 › network failure recovers (336ms)\n\n  9 passed (11.0s)\n"
+  },
+  {
+    "group": "auto-assistant-both",
+    "exit_code": 0,
+    "output": "\nRunning 4 tests using 1 worker\n\n(node:683279) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/assistant.spec.ts:2:1 › assistant inherits district, answers Bangla and retains follow-up (5.6s)\n  ✓  2 [desktop] › tests/assistant.spec.ts:22:1 › unsupported question is honestly rejected (715ms)\n(node:684420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  3 [mobile] › tests/assistant.spec.ts:2:1 › assistant inherits district, answers Bangla and retains follow-up (1.6s)\n  ✓  4 [mobile] › tests/assistant.spec.ts:22:1 › unsupported question is honestly rejected (395ms)\n\n  4 passed (9.3s)\n"
+  },
+  {
+    "group": "auto-phase85-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 6 tests using 1 worker\n\n(node:685135) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase85.spec.ts:3:2 › multi-crop tomato (4.8s)\n  ✓  2 [desktop] › tests/phase85.spec.ts:3:2 › multi-crop aman (1.8s)\n  ✓  3 [desktop] › tests/phase85.spec.ts:3:2 › multi-crop potato (1.5s)\n  ✓  4 [desktop] › tests/phase85.spec.ts:16:1 › soil clarification answered and crop switch clears chat (3.0s)\n  ✓  5 [desktop] › tests/phase85.spec.ts:28:1 › health guidance is optional and non-diagnostic (1.3s)\n  ✓  6 [desktop] › tests/phase85.spec.ts:33:1 › late response cannot leak a previous crop into a new context (765ms)\n\n  6 passed (13.8s)\n"
+  },
+  {
+    "group": "auto-phase85-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 6 tests using 1 worker\n\n(node:687370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/phase85.spec.ts:3:2 › multi-crop tomato (4.3s)\n  ✓  2 [mobile] › tests/phase85.spec.ts:3:2 › multi-crop aman (980ms)\n  ✓  3 [mobile] › tests/phase85.spec.ts:3:2 › multi-crop potato (1.0s)\n  ✓  4 [mobile] › tests/phase85.spec.ts:16:1 › soil clarification answered and crop switch clears chat (2.8s)\n  ✓  5 [mobile] › tests/phase85.spec.ts:28:1 › health guidance is optional and non-diagnostic (1.3s)\n  ✓  6 [mobile] › tests/phase85.spec.ts:33:1 › late response cannot leak a previous crop into a new context (1.8s)\n\n  6 passed (12.9s)\n"
+  },
+  {
+    "group": "lookup-phase85-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 6 tests using 1 worker\n\n(node:689455) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase85.spec.ts:3:2 › multi-crop tomato (1.3s)\n  ✓  2 [desktop] › tests/phase85.spec.ts:3:2 › multi-crop aman (1.0s)\n  ✓  3 [desktop] › tests/phase85.spec.ts:3:2 › multi-crop potato (1.1s)\n  ✓  4 [desktop] › tests/phase85.spec.ts:16:1 › soil clarification answered and crop switch clears chat (513ms)\n  ✓  5 [desktop] › tests/phase85.spec.ts:28:1 › health guidance is optional and non-diagnostic (409ms)\n  ✓  6 [desktop] › tests/phase85.spec.ts:33:1 › late response cannot leak a previous crop into a new context (518ms)\n\n  6 passed (5.4s)\n"
+  }
+]

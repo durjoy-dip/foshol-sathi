@@ -37,6 +37,72 @@
         }
       }
     },
+    "/api/v1/crops": {
+      "get": {
+        "summary": "Crops",
+        "operationId": "crops_api_v1_crops_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CropRegistryEntry"
+                  },
+                  "type": "array",
+                  "title": "Response Crops Api V1 Crops Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calendar/{crop}": {
+      "get": {
+        "summary": "Calendar",
+        "operationId": "calendar_api_v1_calendar__crop__get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "tomato",
+                "aman",
+                "potato"
+              ],
+              "type": "string",
+              "title": "Crop"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CropRegistryEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/options": {
       "get": {
         "summary": "Options",
@@ -103,7 +169,9 @@
                   "crop": {
                     "type": "string",
                     "enum": [
-                      "tomato"
+                      "tomato",
+                      "aman",
+                      "potato"
                     ]
                   },
                   "symptoms": {
@@ -112,6 +180,10 @@
                   },
                   "district_id": {
                     "type": "string"
+                  },
+                  "growth_stage": {
+                    "type": "string",
+                    "default": "unknown"
                   },
                   "image": {
                     "type": "string",
@@ -224,6 +296,16 @@
             },
             "type": "array",
             "title": "Source Ids"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group",
+            "default": "watch"
+          },
+          "crop": {
+            "type": "string",
+            "title": "Crop",
+            "default": "tomato"
           }
         },
         "type": "object",
@@ -237,21 +319,40 @@
       },
       "ChatInput": {
         "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop",
+            "default": "tomato"
+          },
+          "growth_stage": {
+            "type": "string",
+            "title": "Growth Stage",
+            "default": "unknown"
+          },
+          "district_id": {
+            "type": "string",
+            "title": "District Id"
+          },
           "question": {
             "type": "string",
             "maxLength": 600,
             "minLength": 2,
             "title": "Question"
           },
-          "district_id": {
-            "type": "string",
-            "title": "District Id"
-          },
-          "crop": {
-            "type": "string",
-            "const": "tomato",
-            "title": "Crop",
-            "default": "tomato"
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConversationContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "history": {
             "items": {
@@ -265,8 +366,8 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
-          "question",
-          "district_id"
+          "district_id",
+          "question"
         ],
         "title": "ChatInput"
       },
@@ -330,6 +431,27 @@
             "type": "boolean",
             "title": "Context Used",
             "default": false
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConversationContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unsupported_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unsupported Kind"
           }
         },
         "type": "object",
@@ -341,6 +463,173 @@
           "ai"
         ],
         "title": "ChatResult"
+      },
+      "ConversationContext": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "district_id": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "District Id"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Topic",
+            "default": ""
+          },
+          "soil_moisture": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "dry",
+              "wet"
+            ],
+            "title": "Soil Moisture",
+            "default": "unknown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "district_id"
+        ],
+        "title": "ConversationContext"
+      },
+      "CropRegistryEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Id"
+          },
+          "label_bn": {
+            "type": "string",
+            "title": "Label Bn"
+          },
+          "stages": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Stages"
+          },
+          "calendar_url": {
+            "type": "string",
+            "title": "Calendar Url"
+          },
+          "calendar_scope": {
+            "type": "string",
+            "title": "Calendar Scope"
+          },
+          "symptom_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Symptom Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label_bn",
+          "stages",
+          "calendar_url",
+          "calendar_scope",
+          "symptom_ids"
+        ],
+        "title": "CropRegistryEntry"
+      },
+      "ForecastPeriod": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "title": "End"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "precipitation_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precipitation Mm"
+          },
+          "temperature_min_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Min C"
+          },
+          "temperature_max_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Max C"
+          },
+          "humidity_min_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Min Pct"
+          },
+          "humidity_max_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Max Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "complete"
+        ],
+        "title": "ForecastPeriod"
       },
       "HTTPValidationError": {
         "properties": {
@@ -385,6 +674,16 @@
       },
       "Result": {
         "properties": {
+          "crop": {
+            "type": "string",
+            "title": "Crop",
+            "default": "tomato"
+          },
+          "growth_stage": {
+            "type": "string",
+            "title": "Growth Stage",
+            "default": "unknown"
+          },
           "review_status_bn": {
             "type": "string",
             "title": "Review Status Bn",
@@ -571,6 +870,24 @@
       },
       "Weather": {
         "properties": {
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastPeriod"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "calendar_day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calendar Day"
+          },
           "provider": {
             "type": "string",
             "title": "Provider",

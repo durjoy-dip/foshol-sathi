@@ -1,0 +1,87 @@
+{
+  "verified_at": "2026-11-15T12:27:43.731883+00:00",
+  "kind": "Engineering and integration verification, not agronomic expert validation",
+  "python": {
+    "command": "rtk proxy .venv/bin/python -m pytest -q",
+    "passed": 150,
+    "failed": 0,
+    "seconds": 4.87
+  },
+  "browser": {
+    "command": "rtk proxy .venv/bin/python scripts/verify_phase85_browser.py",
+    "passed": 31,
+    "failed": 0,
+    "groups": {
+      "auto-workflow-desktop": 9,
+      "auto-assistant-both": 4,
+      "auto-phase85-desktop": 6,
+      "auto-phase85-mobile": 6,
+      "lookup-phase85-desktop": 6
+    },
+    "fresh_process_per_group": true,
+    "port": 8765,
+    "rate_limit_unchanged": true
+  },
+  "build": {
+    "command": "rtk proxy npm --prefix apps/web run build",
+    "exit_code": 0
+  },
+  "ruff": {
+    "command": "rtk proxy .venv/bin/ruff check services tests scripts/verify_phase85.py scripts/verify_phase85_browser.py",
+    "exit_code": 0
+  },
+  "openapi_export_matches_runtime": true,
+  "protected_historical_files": {
+    "count": 24,
+    "all_unchanged": true,
+    "sha256": {
+      "reports/phase3/resnet-calibrate-calibration.json": "ecedf7ffd85955f7a49255ae31b782331b412ca41ca9242e8a33215912a746f2",
+      "reports/phase3/resnet-research-policy.json": "6183412f87a609e1d930c2e194820c4122a24f777b51715f82792ffaa1912188",
+      "reports/phase3/convnext-research-policy.json": "6fd0aaf97f28ac363b4dfc3f0529e9abc1c163e60668dc8e4f73e703c564209c",
+      "reports/phase3/convnext-evaluate-smoke.json": "9ab6905c8b31e9a26d933d172fc2299ff791290008f97a8917a08563ef2963d5",
+      "reports/phase3/resnet-evaluate-smoke.json": "cf51b4f0297090a36033fb372549e4425f4241950dcf90d1f8487ee9cbf908f2",
+      "reports/phase3/commands.txt": "200cc7a4e71abd3de481487fe8aad7545c347e5474c63ec2dadb63ef2b54244b",
+      "reports/phase3/convnext-calibrate-calibration.json": "43f8eb2a669e6e68b0ef01732e1ffcf99ae85b2f3d59474919c5548d0cd3a028",
+      "reports/phase3/summary.json": "8ec9b56222fd0997148a2659a5f863b7f179112cfa30d8dd5502b53e20aa685f",
+      "reports/phase4/local-ai-verification.json": "126f7dfdd17af108de7de04f97ce7b68f30d19ee7971210fe20ca6063ede0189",
+      "reports/phase4/verification.json": "a10e1d38ecee80be4449fda45cf9dcbdbb07fb98d3a37b9ef09294984aaaf637",
+      "reports/phase6/matrix.json": "04e37adca553f92fccb9cabaf1c62a79f633c6d310a28648df255ede7d27b285",
+      "reports/phase6/comparison.json": "0aaaf3762e7624860f9e94f1062b727c2b935861a223cc5e2cdf266effed71b1",
+      "reports/phase6/verification.json": "357be8e36be0970cd88d18b9272cdd0b071e1f8f508984a284a70f0976de2f09",
+      "reports/phase7/live-weather.json": "e0a0d346eb58a2e1563aa9e1bedd758bcab19f5f9d3f87ad466ff18cd31baa25",
+      "reports/phase7/matrix.json": "76fdb357b1f1ebc2962f4c470a899d4e2640e9757304c5f25276a2acc1d22801",
+      "reports/phase7/comparison.json": "c429f664d945950f126f41335cc04781dac0194fa691bcabb3e112933b9b6316",
+      "reports/phase7/verification.json": "b882c1cf2479874ebcbc4e42e4e28369f31562686601aaae3a44ea8ee7b2d0aa",
+      "reports/phase8/cases.json": "39ea7b9dce6e56740ebaafb0912446c02bb48ef31d54a0e6d8896823e54b6d63",
+      "reports/phase8/comparison.json": "f61e54c0653695b3d2aeedf1d4d5a4a89a5d455e975ffd5cc98b47a10ff683e1",
+      "reports/phase8/verification.json": "10b9c8b4a17b44d975de52b8be2cab7e1dfb627c60952521198fce1320ff1db4",
+      "data/manifests/phase3/calibration.jsonl": "3dae609502be37015b929284c450c7c596126ac7d9e26efa7a91beaa7d71d5bc",
+      "data/manifests/phase3/final.jsonl": "2bc72118b63a65b83596452882c180e97a7db26bbceb2b55934102d85a6f2049",
+      "data/manifests/phase3/split-summary.json": "66ceac1fc10d49ac4f8ec594d11548cf012a97801d66ab87daa70518394436ce",
+      "data/manifests/phase3/smoke.jsonl": "b54c7893cf9d45c1454beef53fc2e4aa7f22ec8f51a5f3c4bce708aa275d399b"
+    }
+  },
+  "security_scope": {
+    "reserved_image_inference": false,
+    "disease_classifier_execution": false,
+    "new_checkpoints": false,
+    "public_deployment": false,
+    "commits_or_pushes": false,
+    "env_mode": "0o600"
+  },
+  "visual_review": "Mobile Aman result screenshot inspected; original visual identity retained, sources/intervals readable and no horizontal overflow in tested widths",
+  "earlier_failures_fixed": [
+    "Old API process on 8000 incompatible with new client; isolated owned QA processes on 8765, no unrelated process killed",
+    "Assistant navigation test locator ambiguous after added supporting navigation; scoped to header",
+    "TypeScript optional source array required null-safe access",
+    "Existing forecast wording assertion caught copy drift; restored explicit phrase without weakening test"
+  ],
+  "limitations": [
+    "No human agronomic/Bangla review or farmer usability study",
+    "64 registry points structurally checked, not independently surveyed; only three live locations checked",
+    "Calendar applicability remains Dhaka region",
+    "Forecast coverage can be partial",
+    "No demonstrated AI advantage; no agronomic ground-truth evaluation",
+    "NASA climatology deferred"
+  ]
+}
