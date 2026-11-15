@@ -1,14 +1,122 @@
 {
-  "version": "2026-11-15-v1",
+  "version": "2026-11-15-v3",
   "review_status": "Source passages checked by coding assistant; Bangla/agronomic human review pending",
   "sources": [
-    {"id": "umd-tomato", "title": "Bacterial Diseases of Tomato — University of Maryland Extension", "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato", "checked_on": "2026-11-15", "locator": "Management: avoid overhead watering and working with wet foliage; do not crowd plants", "usage": "Original short Bangla paraphrases of cultural precautions; no copied photographs, chemicals or doses"},
-    {"id": "bamis-tomato", "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস", "url": "https://www.bamis.gov.bd/crops/view/13", "checked_on": "2026-11-15", "locator": "সেচ: tomato cannot tolerate waterlogging; irrigate through channels, prevent water reaching bed surface", "usage": "Original short Bangla paraphrases of waterlogging precautions only; other page sections excluded"}
+    {
+      "id": "umd-tomato",
+      "title": "Bacterial Diseases of Tomato — University of Maryland Extension",
+      "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato",
+      "checked_on": "2026-11-15",
+      "locator": "Management: avoid overhead watering and working with wet foliage; do not crowd plants",
+      "usage": "Original short Bangla paraphrases of cultural precautions; no copied photographs, chemicals or doses",
+      "passage": "Avoid overhead watering and working with plants when the foliage is wet."
+    },
+    {
+      "id": "bamis-tomato",
+      "title": "টমাটো — কৃষি সম্প্রসারণ অধিদপ্তর, বামিস",
+      "url": "https://www.bamis.gov.bd/crops/view/13",
+      "checked_on": "2026-11-15",
+      "locator": "সেচ: tomato cannot tolerate waterlogging; irrigate through channels, prevent water reaching bed surface",
+      "usage": "Original short Bangla paraphrases of waterlogging precautions only; other page sections excluded",
+      "passage": "টমেটো গাছ জলাবদ্ধতা সহ্য করতে পারে না। অতিরিক্ত বৃষ্টির পানি নালা কেটে বের করে দিতে হবে।"
+    },
+    {
+      "id": "umn-moisture",
+      "title": "Growing tomatoes in home gardens — University of Minnesota Extension",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes",
+      "checked_on": "2026-11-15",
+      "locator": "Watering",
+      "passage": "Consistent soil moisture levels will help produce the best quality fruit.",
+      "usage": "Soil moisture monitoring only; no Minnesota seasonal timings, irrigation amounts or chemical guidance transferred to Bangladesh."
+    }
   ],
   "cards": [
-    {"id": "drainage", "title_bn": "জমে থাকা পানি সরানোর ব্যবস্থা দেখুন", "text_bn": "টমেটো গাছ জলাবদ্ধতা সহ্য করতে পারে না। জমিতে পানি জমে থাকলে নালা দিয়ে অতিরিক্ত পানি বের হওয়ার পথ পরিষ্কার রাখুন।", "symptoms": ["waterlogged", "wilting", "yellowing"], "source_ids": ["bamis-tomato"]},
-    {"id": "wet-foliage", "title_bn": "ভেজা পাতায় কাজ করা এড়িয়ে চলুন", "text_bn": "পাতা ভেজা থাকলে শুকানো পর্যন্ত গাছ ধরা বা পরিচর্যার কাজ এড়িয়ে চলুন। পানির ছিটা ও ভেজা গাছে কাজ করা কিছু সংক্রমণ ছড়াতে সাহায্য করতে পারে।", "symptoms": ["spots", "yellowing", "curling", "wilting", "unsure"], "source_ids": ["umd-tomato"]},
-    {"id": "soil-watering", "title_bn": "সেচে পাতায় পানির ছিটা কমান", "text_bn": "সেচের সময় উপর থেকে পাতায় পানি ছিটানো এড়িয়ে মাটির দিকে পানি দিন। এটি সাধারণ সতর্কতা; আপনার গাছের রোগ শনাক্ত করা হয়নি।", "symptoms": ["spots", "yellowing", "curling", "unsure"], "source_ids": ["umd-tomato"]},
-    {"id": "spacing", "title_bn": "গাছের মধ্যে জায়গা রাখার বিষয়টি দেখুন", "text_bn": "গাছ খুব ঘন করে লাগানো এড়িয়ে চলুন। এখন গাছ কাটার বা তুলে ফেলার সিদ্ধান্ত নেওয়ার আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।", "symptoms": ["spots", "curling", "yellowing"], "source_ids": ["umd-tomato"]}
+    {
+      "id": "drainage",
+      "title_bn": "জমে থাকা পানি সরানোর ব্যবস্থা দেখুন",
+      "text_bn": "টমেটো গাছ জলাবদ্ধতা সহ্য করতে পারে না। জমিতে পানি জমে থাকলে নালা দিয়ে অতিরিক্ত পানি বের হওয়ার পথ পরিষ্কার রাখুন।",
+      "symptoms": [
+        "waterlogged",
+        "wilting",
+        "yellowing"
+      ],
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "action_en": "If standing water is present, clear drainage channels. Check drainage before forecast rain; rainfall does not establish flooding.",
+      "conditions": [
+        "reported_standing_water",
+        "forecast_rain"
+      ]
+    },
+    {
+      "id": "wet-foliage",
+      "title_bn": "ভেজা পাতায় কাজ করা এড়িয়ে চলুন",
+      "text_bn": "পাতা ভেজা থাকলে শুকানো পর্যন্ত গাছ ধরা বা পরিচর্যার কাজ এড়িয়ে চলুন। পানির ছিটা ও ভেজা গাছে কাজ করা কিছু সংক্রমণ ছড়াতে সাহায্য করতে পারে।",
+      "symptoms": [
+        "spots",
+        "yellowing",
+        "curling",
+        "wilting",
+        "unsure"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "action_en": "Avoid working with plants when foliage is wet. Check actual foliage first.",
+      "conditions": [
+        "forecast_rain",
+        "reported_symptoms"
+      ]
+    },
+    {
+      "id": "soil-watering",
+      "title_bn": "সেচে পাতায় পানির ছিটা কমান",
+      "text_bn": "সেচের সময় উপর থেকে পাতায় পানি ছিটানো এড়িয়ে মাটির দিকে পানি দিন। এটি সাধারণ সতর্কতা; আপনার গাছের রোগ শনাক্ত করা হয়নি।",
+      "symptoms": [
+        "spots",
+        "yellowing",
+        "curling",
+        "unsure"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "action_en": "If irrigating, avoid overhead watering. This does not establish irrigation need.",
+      "conditions": [
+        "reported_symptoms"
+      ]
+    },
+    {
+      "id": "spacing",
+      "title_bn": "গাছের মধ্যে জায়গা রাখার বিষয়টি দেখুন",
+      "text_bn": "গাছ খুব ঘন করে লাগানো এড়িয়ে চলুন। এখন গাছ কাটার বা তুলে ফেলার সিদ্ধান্ত নেওয়ার আগে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "symptoms": [
+        "spots",
+        "curling",
+        "yellowing"
+      ],
+      "source_ids": [
+        "umd-tomato"
+      ],
+      "action_en": "Avoid crowding plants; consult an agricultural professional before removing plants.",
+      "conditions": [
+        "reported_symptoms"
+      ]
+    },
+    {
+      "id": "soil-moisture",
+      "title_bn": "সেচের আগে মাটির ভেজাভাব দেখুন",
+      "text_bn": "টমেটোর জন্য মাটির আর্দ্রতা স্থির রাখা গুরুত্বপূর্ণ। মাটি দেখে সেচের প্রয়োজন বুঝুন; শুধু বৃষ্টিহীন পূর্বাভাস দেখে পানি দেবেন না।",
+      "symptoms": [],
+      "source_ids": [
+        "umn-moisture"
+      ],
+      "action_en": "Check actual soil moisture before deciding whether to irrigate; a dry forecast does not establish irrigation need.",
+      "conditions": [
+        "dry_forecast",
+        "unknown_forecast"
+      ]
+    }
   ]
 }

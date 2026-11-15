@@ -101,6 +101,11 @@ export interface components {
         };
         /** Advice */
         Advice: {
+            /**
+             * Applicability Bn
+             * @default সাধারণ শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।
+             */
+            applicability_bn: string;
             /** Id */
             id: string;
             /** Title Bn */
@@ -128,6 +133,11 @@ export interface components {
         };
         /** Result */
         Result: {
+            /**
+             * Review Status Bn
+             * @default কৃষি বিশেষজ্ঞের পর্যালোচনা ও কৃষকের ব্যবহার পরীক্ষা বাকি।
+             */
+            review_status_bn: string;
             /** Request Id */
             request_id: string;
             /**
@@ -181,6 +191,23 @@ export interface components {
         };
         /** Weather */
         Weather: {
+            /**
+             * Provider
+             * @default MET Norway
+             */
+            provider: string;
+            /** Updated At */
+            updated_at?: string | null;
+            /** Expires At */
+            expires_at?: string | null;
+            /** Temperature Min C */
+            temperature_min_c?: number | null;
+            /** Temperature Max C */
+            temperature_max_c?: number | null;
+            /** Humidity Min Pct */
+            humidity_min_pct?: number | null;
+            /** Humidity Max Pct */
+            humidity_max_pct?: number | null;
             /**
              * Status
              * @enum {string}
@@ -282,9 +309,9 @@ export interface operations {
                 "multipart/form-data": {
                     /** @enum {string} */
                     crop: "tomato";
-                    /** @description JSON array of symptom IDs from /api/v1/options */
-                    symptoms: string;
-                    district_id?: string;
+                    /** @description Optional JSON array of observation IDs; defaults to [] */
+                    symptoms?: string;
+                    district_id: string;
                     /** Format: binary */
                     image?: string;
                 };

@@ -27,6 +27,11 @@ from services.api.advisory import advise, load_knowledge
 from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
 
 ROOT = Path(__file__).resolve().parents[2]
+# Small dotenv subset; no dependency or execution of configuration as code.
+for line in (ROOT / ".env").read_text().splitlines() if (ROOT / ".env").is_file() else []:
+    key, sep, value = line.strip().partition("=")
+    if sep and key in {"MET_CONTACT", "MET_TERMS_ACCEPTED", "WEATHER_ENABLED", "ADVISORY_AI_MODE"}:
+        os.environ.setdefault(key, value.strip().strip('"').strip("'"))
 BODY_LIMIT = 6 * 1024**2
 
 
@@ -74,7 +79,8 @@ class Settings:
             url,
             origins,
             os.getenv("WEATHER_ENABLED") == "true"
-            and os.getenv("WEATHER_TERMS_CONFIRMED") == "true",
+            and os.getenv("MET_TERMS_ACCEPTED") == "true"
+            and bool(os.getenv("MET_CONTACT", "").strip()),
             mode == "auto" and not model,
         )
 
@@ -255,12 +261,12 @@ def create_app(settings=None):
                     "multipart/form-data": {
                         "schema": {
                             "type": "object",
-                            "required": ["crop", "symptoms"],
+                            "required": ["crop", "district_id"],
                             "properties": {
                                 "crop": {"type": "string", "enum": ["tomato"]},
                                 "symptoms": {
                                     "type": "string",
-                                    "description": "JSON array of symptom IDs from /api/v1/options",
+                                    "description": "Optional JSON array of observation IDs; defaults to []",
                                 },
                                 "district_id": {"type": "string"},
                                 "image": {"type": "string", "format": "binary"},
@@ -311,24 +317,18 @@ def create_app(settings=None):
                         del payload
             except (ValidationError, ValueError, TypeError):
                 raise HTTPException(422, "invalid_input") from None
-            try:
-                knowledge, cards, sources, ai = await advise(data, settings)
-            except (OSError, ValueError, KeyError):
-                raise HTTPException(503, "unavailable") from None
             weather = Weather(status="disabled")
             if settings.weather_enabled:
                 from services.api.weather import forecast
 
                 weather = await forecast(data.district_id)
-                existing = {s["id"] for s in sources}
-                sources.extend(
-                    s
-                    for s in knowledge["sources"]
-                    if s["id"] in weather.advice_source_ids and s["id"] not in existing
-                )
+            try:
+                knowledge, cards, sources, ai = await advise(data, settings, weather)
+            except (OSError, ValueError, KeyError):
+                raise HTTPException(503, "unavailable") from None
             return Result(
                 request_id=str(uuid.uuid4()),
-                message_bn="আপনার বলা লক্ষণ অনুযায়ী সাধারণ সতর্কতা। এটি রোগ নির্ণয় নয়।",
+                message_bn="পূর্বাভাস ও জমির তথ্য থেকে শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।",
                 observations=data.symptoms,
                 district_id=data.district_id,
                 image=ImageStatus(

@@ -21,7 +21,7 @@ def client():
 
 
 def submit(client, symptoms=None, **kw):
-    data = {"crop": "tomato", "symptoms": json.dumps(symptoms or ["spots"])}
+    data = {"crop": "tomato", "district_id": "dhaka", "symptoms": json.dumps(symptoms or ["spots"])}
     data.update(kw.pop("data", {}))
     return client.post("/api/v1/analyze", data=data, **kw)
 
@@ -49,7 +49,6 @@ def test_health_options_and_real_fallback(client):
     [
         {"crop": "potato"},
         {"symptoms": "bad-json"},
-        {"symptoms": "[]"},
         {"symptoms": '["unknown"]'},
         {"symptoms": '["spots","spots"]'},
         {"symptoms": '["unsure","spots"]'},

@@ -10,24 +10,18 @@ SYMPTOMS = {
     "waterlogged": "জমিতে পানি জমেছে",
     "unsure": "ঠিক বুঝতে পারছি না",
 }
+# GeoNames city reference points, verified 2026-11-15; not district centroids.
 DISTRICTS = {
-    "dhaka": ("ঢাকা", 23.81, 90.41),
-    "pirojpur": ("পিরোজপুর", 22.58, 89.97),
-    "rajshahi": ("রাজশাহী", 24.37, 88.60),
-    "rangpur": ("রংপুর", 25.74, 89.25),
-    "khulna": ("খুলনা", 22.85, 89.54),
-    "barishal": ("বরিশাল", 22.70, 90.37),
-    "chattogram": ("চট্টগ্রাম", 22.36, 91.78),
-    "sylhet": ("সিলেট", 24.89, 91.87),
-    "mymensingh": ("ময়মনসিংহ", 24.75, 90.41),
+    "dhaka": ("ঢাকা", 23.7104, 90.4074),
+    "rajshahi": ("রাজশাহী", 24.3740, 88.6011),
 }
 
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid")
     crop: Literal["tomato"]
-    symptoms: list[str] = Field(min_length=1, max_length=6)
-    district_id: str | None = None
+    symptoms: list[str] = Field(min_length=0, max_length=6)
+    district_id: str
 
     @field_validator("symptoms")
     @classmethod
@@ -56,6 +50,7 @@ class Source(BaseModel):
 
 
 class Advice(BaseModel):
+    applicability_bn: str = "সাধারণ শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।"
     id: str
     title_bn: str
     text_bn: str
@@ -77,6 +72,13 @@ class AIStatus(BaseModel):
 
 
 class Weather(BaseModel):
+    provider: str = "MET Norway"
+    updated_at: str | None = None
+    expires_at: str | None = None
+    temperature_min_c: float | None = None
+    temperature_max_c: float | None = None
+    humidity_min_pct: float | None = None
+    humidity_max_pct: float | None = None
     status: Literal["disabled", "no_location", "unavailable", "available"]
     retrieved_at: str | None = None
     forecast_start: str | None = None
@@ -88,6 +90,7 @@ class Weather(BaseModel):
 
 
 class Result(BaseModel):
+    review_status_bn: str = "কৃষি বিশেষজ্ঞের পর্যালোচনা ও কৃষকের ব্যবহার পরীক্ষা বাকি।"
     request_id: str
     analysis_mode: Literal["advisory_only"] = "advisory_only"
     status: Literal["unknown"] = "unknown"

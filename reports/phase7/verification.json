@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-15",
+  "python_tests_passed": 79,
+  "browser_checks": {
+    "actual_ai_desktop": 9,
+    "actual_ai_mobile": 9,
+    "explicit_lookup_desktop": 9,
+    "viewports": [
+      360,
+      390,
+      440,
+      768,
+      1360
+    ],
+    "initial_combined_run": "12 passed, 6 failed due to existing rate limit; fresh-process project reruns passed"
+  },
+  "actual_live_weather": {
+    "provider": "MET Norway",
+    "locations": [
+      "dhaka",
+      "rajshahi"
+    ],
+    "human_acceptance": true,
+    "legitimate_contact_configured_in_ignored_env": true,
+    "status": "both available",
+    "evidence": "live-weather.json"
+  },
+  "actual_ai_fixture_comparison": {
+    "cases": 24,
+    "completed": 24,
+    "same_final_order_as_lookup": 20,
+    "priority_violations": 0,
+    "citations_valid": true,
+    "superiority": "not established"
+  },
+  "historical_sha256_unchanged": 17,
+  "holdout_inference": false,
+  "agronomic_review": false,
+  "farmer_validation": false,
+  "public_deployment": false
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-15",
+  "python_tests": {
+    "passed": 77,
+    "failed": 0
+  },
+  "browser_checks": {
+    "actual_local_ai": 8,
+    "explicit_lookup": 8,
+    "viewports": [
+      1360,
+      390
+    ],
+    "forecast_fixtures_explicitly_labelled": true
+  },
+  "frontend_build": "passed",
+  "ruff": "passed",
+  "comparison": {
+    "cases": 24,
+    "real_ai_completed": 24,
+    "unchanged_final_order": 24,
+    "checked_priority_violations": 0,
+    "all_source_links_valid": true,
+    "ai_advantage": "not established"
+  },
+  "weather": {
+    "live_enabled": false,
+    "live_requested_this_phase": false,
+    "blocker": "Competition promotional-use permission unresolved"
+  },
+  "historical_files_sha256_checked": 14,
+  "reserved_image_inference": false,
+  "deployment": false,
+  "limitations": [
+    "No agronomic human review",
+    "No farmer usability validation",
+    "Restricted-runtime model attempt fell back; normal-host run succeeded",
+    "No quantitative expert relevance labels; worse agricultural ordering cannot be assessed"
+  ]
+}

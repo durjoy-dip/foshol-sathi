@@ -1,0 +1,692 @@
+{
+  "kind": "Fixture weather; structural engineering checks, NOT agronomic validation",
+  "results": [
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 9.169699978883727e-05,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 3.268334293999942,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00017631499986237031,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.1339992479997818,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00015005500017650775,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.08398271499982002,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.0001959679998435604,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.08618505599997661,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00018257200008520158,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.12927820999993855,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00014867600020807004,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.08577861100002337,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.00020366900025692303,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.462724979000086,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.00013909300014347536,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.4500955339999564,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.00022103899982539588,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.4359784009998293,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.00017776400000002468,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.3442150910000237,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.00021242999991955003,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.31595702399999936,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.000168271000347886,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "spacing",
+          "wet-foliage"
+        ],
+        "seconds": 0.26723695400005454,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00019396499965296243,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.21682841200026814,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00021823099996254314,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.18518199900017862,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.000197512999875471,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.2232457479999539,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00018209899963039788,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.20159134300001824,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00022060599985707086,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.22845018099997105,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00015685700009271386,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.18421034399989367,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.00018371499982094974,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.4158227729999453,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.00020029899997098255,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.557753312999921,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.0001802310002858576,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.16357827399997404,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.00021032299991929904,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.17046595900001194,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.00022945299997445545,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.2559416920003059,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.0001940749998539104,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-watering",
+          "wet-foliage"
+        ],
+        "seconds": 0.1830631419998099,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    }
+  ],
+  "unchanged_order": 24,
+  "ai_advantage": "Not established; no human relevance ground truth",
+  "limitations": [
+    "No human agricultural relevance labels; same final ordering does not prove equal agricultural quality",
+    "Initial restricted runtime returned fallback for all 24; normal-host rerun completed all 24",
+    "Fixture precipitation is not live weather"
+  ]
+}

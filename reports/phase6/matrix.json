@@ -1,0 +1,173 @@
+{
+  "kind": "Predefined functional fixtures, not agricultural ground truth",
+  "cases": [
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "rain",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "zero",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "unavailable",
+      "district_id": "pirojpur"
+    },
+    {
+      "symptoms": [
+        "unsure"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    }
+  ]
+}

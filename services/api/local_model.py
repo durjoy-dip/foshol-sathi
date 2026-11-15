@@ -20,12 +20,6 @@ OBSERVATIONS_EN = {
     "waterlogged": "standing water in the field",
     "unsure": "unclear leaf changes",
 }
-ACTIONS_EN = {
-    "drainage": "If water has accumulated, keep drainage channels clear because tomatoes cannot tolerate waterlogging.",
-    "wet-foliage": "Avoid handling plants while foliage is wet to reduce splashing and contact spread.",
-    "soil-watering": "Avoid overhead watering and direct irrigation water toward the soil instead of splashing leaves.",
-    "spacing": "Avoid crowding tomato plants and consult an agricultural professional before removing plants.",
-}
 
 
 def available():
@@ -70,20 +64,38 @@ class Reranker:
             .eval()
         )
 
-    def rank(self, observations, cards):
-        prompt = (
-            "Choose a relevant general precaution for a tomato farmer. Do not diagnose. "
-            "The farmer reports: "
-            + ", ".join(OBSERVATIONS_EN[s] for s in observations)
-            + ". Source-backed possible precautions: "
-            + " ".join(ACTIONS_EN[c["id"]] for c in cards)
-            + " Which precaution is relevant?"
+    def rank(self, observations, cards, context=None):
+        ctx = context or {}
+        weather = ctx.get("weather", {})
+        compact = {
+            "crop": "tomato",
+            "district": ctx.get("district"),
+            "observations": [OBSERVATIONS_EN[s] for s in observations],
+            "weather": {
+                k: weather.get(k)
+                for k in [
+                    "status",
+                    "precipitation_mm",
+                    "forecast_start",
+                    "forecast_end",
+                    "temperature_min_c",
+                    "temperature_max_c",
+                    "humidity_min_pct",
+                    "humidity_max_pct",
+                ]
+            },
+        }
+        prompt = "Rank this conditional tomato precaution, never diagnose. Context: " + json.dumps(
+            compact
         )
-        tokens = self.tokenizer(prompt, return_tensors="pt", truncation=True, max_length=512)
         scores = []
         with self.torch.inference_mode():
             for card in cards:
-                labels = self.tokenizer(ACTIONS_EN[card["id"]], return_tensors="pt")["input_ids"]
+                evidence_prompt = "Source evidence: " + card.get("evidence", "") + "\n" + prompt
+                tokens = self.tokenizer(
+                    evidence_prompt, return_tensors="pt", truncation=True, max_length=512
+                )
+                labels = self.tokenizer(card["action_en"], return_tensors="pt")["input_ids"]
                 loss = float(self.model(**tokens, labels=labels).loss)
                 if not self.torch.isfinite(self.torch.tensor(loss)):
                     raise ValueError("Non-finite reranking output")
@@ -91,12 +103,12 @@ class Reranker:
         return [c for _, c in sorted(scores, key=lambda item: item[0])]
 
 
-def rank(observations, cards):
+def rank(observations, cards, context=None):
     global _instance
     with _lock:
         if _instance is None:
             _instance = Reranker()
-        return _instance.rank(observations, cards)
+        return _instance.rank(observations, cards, context)
 
 
 def fetch():

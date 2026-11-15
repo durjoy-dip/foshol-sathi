@@ -124,3 +124,11 @@ link and modifications. Preserve ConvNeXt's requested credit: “Multi-crop dise
 models, IXR (agritechixr)” and the training datasets. Detailed LeafNet/private-photo
 overlap remains unverified. ResNet metadata identifies PlantVillage/Cropped-PlantDoc.
 No model-card score is a measured Foshol Sathi score.
+
+## Phase 6 source and weather status
+
+2026-11-15: retained exact short source passages in canonical knowledge records, including BAMIS excess-rain drainage guidance. Human review remains pending. Open-Meteo terms were rechecked: competition promotional-use permission remains unresolved, so live requests remain disabled. No Phase 6 live forecast is claimed. Current implementation and reproducible checks: docs/PHASE6_DELIVERY.md and reports/phase6/. Historical Phase 3/4 artifacts were preserved.
+
+## Phase 7 current sources
+
+MET Norway Locationforecast 2.0: human terms acceptance and legitimate application contact supplied; live forecasts verified for Dhaka/Rajshahi. Terms, licence, exact verified coordinates and minimal Minnesota tomato soil-moisture source scope are documented in docs/PHASE7_DELIVERY.md. Human agricultural review remains pending. Phase 6 weather status above is historical.

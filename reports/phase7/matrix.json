@@ -1,0 +1,161 @@
+{
+  "kind": "Fixture forecasts; not live weather or agronomic validation",
+  "cases": [
+    {
+      "symptoms": [],
+      "weather": "rain",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [],
+      "weather": "zero",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [],
+      "weather": "unavailable",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "dhaka"
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi"
+    }
+  ]
+}

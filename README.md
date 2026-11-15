@@ -1,3 +1,11 @@
+# Phase 7: climate-first MVP
+
+[Current delivery, live configuration and run instructions](docs/PHASE7_DELIVERY.md). Two verified district reference points; symptoms optional. MET Norway replaces the former disabled provider.
+
+# Phase 6: weather-aware advisory
+
+See [current delivery and run instructions](docs/PHASE6_DELIVERY.md). Climate Smart Farming is proposed, not organizer-approved. Live weather remains disabled pending intended-use permission.
+
 # ফসলসাথী — Foshol Sathi
 
 ## Run the working advisory app

@@ -1,5 +1,36 @@
 import asyncio
 import json
+import logging
+import threading
+import time
+from concurrent.futures import Future
+
+_job = None
+_job_lock = threading.Lock()
+INFERENCE_DEADLINE = 10
+log = logging.getLogger(__name__)
+
+
+async def bounded_rank(observations, cards, context):
+    global _job
+    from services.api import local_model
+
+    with _job_lock:
+        if _job is not None and not _job.done():
+            raise RuntimeError("inference_busy")
+        job = Future()
+        _job = job
+
+        def work():
+            try:
+                job.set_result(local_model.rank(observations, cards, context))
+            except Exception as exc:  # noqa: BLE001
+                job.set_exception(exc)
+
+        threading.Thread(target=work, daemon=True, name="advisory-inference").start()
+    return await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(job)), INFERENCE_DEADLINE)
+
+
 from pathlib import Path
 
 import httpx
@@ -20,11 +51,54 @@ def load_knowledge():
     return kb
 
 
-async def advise(data, settings):
+async def advise(data, settings, weather=None):
+    started = time.monotonic()
     kb = load_knowledge()
     # Deterministic, auditable retrieval. Never labelled as model inference.
     candidates = [c for c in kb["cards"] if set(c["symptoms"]) & set(data.symptoms)]
     candidates.sort(key=lambda c: (-len(set(c["symptoms"]) & set(data.symptoms)), c["id"]))
+    rainy = (
+        weather is not None
+        and weather.status == "available"
+        and (weather.precipitation_mm or 0) > 0
+    )
+    ids = {c["id"] for c in candidates}
+    ids.add("drainage" if rainy or "waterlogged" in data.symptoms else "soil-moisture")
+    if rainy:
+        ids.add("wet-foliage")
+    candidates = [c for c in kb["cards"] if c["id"] in ids]
+    sources_by_id = {s["id"]: s for s in kb["sources"]}
+    candidates = [
+        dict(c, evidence=" ".join(sources_by_id[i]["passage"] for i in c["source_ids"]))
+        for c in candidates
+    ]
+    context = {
+        "crop": data.crop,
+        "district": data.district_id,
+        "weather": weather.model_dump() if weather else {"status": "unknown"},
+    }
+    for c in candidates:
+        if c["id"] == "drainage":
+            c["applicability_bn"] = (
+                "আপনি জমিতে পানি জমার কথা জানিয়েছেন; বৃষ্টিহীন পূর্বাভাসেও এটি আগে দেখুন।"
+                if "waterlogged" in data.symptoms
+                else "বৃষ্টির পূর্বাভাস আছে; পানি জমেছে ধরে না নিয়ে নিষ্কাশনের পথ পরীক্ষা করুন।"
+                if rainy
+                else "শুধু পানি জমে থাকলে এই করণীয় প্রযোজ্য; লক্ষণ থেকে জলাবদ্ধতা নিশ্চিত নয়।"
+            )
+        elif c["id"] == "soil-moisture":
+            c["applicability_bn"] = (
+                "এই সময়ে বৃষ্টি ধরা পড়েনি; মাঠের মাটি শুকনো কি না নিজে দেখুন।"
+                if weather and weather.status == "available"
+                else "পূর্বাভাস অজানা; মাঠের মাটি দেখে সিদ্ধান্ত নিন।"
+            )
+        elif rainy and c["id"] == "wet-foliage":
+            c["applicability_bn"] = "বৃষ্টির পূর্বাভাস আছে; পাতা সত্যিই ভেজা থাকলেই শুকানো পর্যন্ত অপেক্ষা করুন।"
+        else:
+            c["applicability_bn"] = (
+                "আপনার পর্যবেক্ষণের জন্য সাধারণ শর্তসাপেক্ষ সতর্কতা; রোগ বা সেচের প্রয়োজন নিশ্চিত নয়।"
+            )
+
     ai = AIStatus(
         mode="source_lookup",
         reason="not_configured",
@@ -71,6 +145,7 @@ async def advise(data, settings):
                                         if data.district_id
                                         else None,
                                         "knowledge": candidates,
+                                        "weather": context["weather"],
                                     },
                                     ensure_ascii=False,
                                 ),
@@ -112,7 +187,7 @@ async def advise(data, settings):
                 method="ollama_selection",
                 reason="completed",
                 model=settings.ollama_model,
-                message_bn="AI আপনার বলা লক্ষণ অনুযায়ী উৎসভিত্তিক সতর্কতা বেছে দিয়েছে; রোগ নির্ণয় করেনি।",
+                message_bn="AI পাওয়া পূর্বাভাস ও জমির তথ্য থেকে উৎসভিত্তিক করণীয় বেছে দিয়েছে।",
             )
         except (httpx.HTTPError, ValueError, KeyError, TypeError, TimeoutError):
             ai = AIStatus(
@@ -125,19 +200,32 @@ async def advise(data, settings):
 
         if local_model.available():
             try:
-                candidates = await asyncio.to_thread(local_model.rank, data.symptoms, candidates)
+                candidates = await bounded_rank(data.symptoms, candidates, context)
                 ai = AIStatus(
                     mode="ai_selection",
                     method="local_reranking",
                     reason="completed",
                     model=f"{local_model.LOCK['repo']}@{local_model.LOCK['revision']}",
-                    message_bn="স্থানীয় AI আপনার বলা লক্ষণ অনুযায়ী উৎসভিত্তিক সতর্কতা সাজিয়েছে; রোগ নির্ণয় করেনি।",
+                    message_bn="স্থানীয় AI পাওয়া পূর্বাভাস ও জমির তথ্য থেকে উৎসভিত্তিক করণীয় সাজিয়েছে।",
                 )
-            except (OSError, ValueError, RuntimeError, ImportError):
+            except (OSError, ValueError, RuntimeError, ImportError, TimeoutError):
+                log.warning("local_inference_unavailable")
                 ai = AIStatus(
                     mode="source_lookup",
                     reason="provider_failed",
                     message_bn="স্থানীয় AI চালানো যায়নি। উৎসভিত্তিক তালিকা দেখানো হচ্ছে।",
                 )
+    # Explicit safety priority; never delegate standing-water urgency to language likelihood.
+    if "waterlogged" in data.symptoms or rainy:
+        if not any(c["id"] == "drainage" for c in candidates):
+            c = dict(next(c for c in kb["cards"] if c["id"] == "drainage"))
+            c["applicability_bn"] = (
+                "আপনার পর্যবেক্ষণ বা বৃষ্টির পূর্বাভাসের কারণে নিষ্কাশন পরীক্ষা করুন; জলাবদ্ধতা ধরে নেওয়া হয়নি।"
+            )
+            candidates.insert(0, c)
+        candidates.sort(key=lambda c: c["id"] != "drainage")
+    log.info(
+        "advisory_complete mode=%s elapsed_ms=%d", ai.mode, (time.monotonic() - started) * 1000
+    )
     source_ids = {sid for c in candidates for sid in c["source_ids"]}
     return kb, candidates, [s for s in kb["sources"] if s["id"] in source_ids], ai

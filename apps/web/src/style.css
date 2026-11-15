@@ -190,3 +190,8 @@ h1{font-size:32px}
 *{scroll-behavior:auto!important;transition:none!important}
 .spinner{animation:none}
 }
+
+.optional-photo{margin:24px 0;font-size:13px}.optional-photo summary{cursor:pointer;min-height:44px}.applicability{border-top:1px solid var(--line);padding-top:12px}.weather{background:#f7f8f3}.advice-card .applicability{grid-column:2;font-size:13px}
+
+/* Phase 7: comfortable Bangla reading and farmer-sized controls. */
+body{font-size:17px;line-height:1.9}.intro{padding:20px 0 24px}h1{font-size:clamp(28px,3vw,40px)}.lead,.symptom,.field-title,.quiet,.notice p,.submit-note,.result-context,.expert p,.source strong,.source span,.advice-card p,.steps strong,.steps p,.intro-note,.privacy{font-size:16px;line-height:1.9;color:#344d3c}.select-wrap select{font-size:17px;min-height:52px}.submit{font-size:18px;min-height:56px}.text-button,.header-link,.source,.card-sources a,summary{min-height:48px}.observations{margin:16px 0}.observations summary{cursor:pointer;padding:8px 0}.symptom{min-height:52px}.advice-card .applicability{font-size:16px}.brand{color:#233c31}.weather{font-size:17px}.form-card{padding:24px}.guide .steps{display:none}.privacy{display:none}.small-label{font-size:16px}.notice .mode-detail{font-size:16px}.results .quiet{font-size:16px}@media(max-width:800px){.intro{padding:16px 0}h1{font-size:28px;line-height:1.5}.intro-note{display:none}.lead{font-size:16px}.workspace{margin-top:8px}.symptoms{grid-template-columns:1fr}.card-heading h2{font-size:23px}.header{height:72px}.header-link{font-size:14px}.form-card,.results{padding:20px 16px}.advice-card{padding:20px 12px}.brand{font-size:22px}}

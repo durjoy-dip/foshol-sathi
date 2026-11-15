@@ -14,7 +14,10 @@ from services.api.main import Settings, create_app
 @pytest.mark.parametrize("observations", ['["spots"]', '["waterlogged"]'])
 def test_real_pretrained_local_advisory_inference(observations):
     with TestClient(create_app(Settings(local_ai=True))) as client:
-        response = client.post("/api/v1/analyze", data={"crop": "tomato", "symptoms": observations})
+        response = client.post(
+            "/api/v1/analyze",
+            data={"crop": "tomato", "district_id": "dhaka", "symptoms": observations},
+        )
     assert response.status_code == 200
     body = response.json()
     assert body["ai"]["mode"] == "ai_selection"
@@ -29,7 +32,8 @@ def test_missing_local_artifacts_remains_honest_fallback(monkeypatch):
     monkeypatch.setattr(local_model, "available", lambda: False)
     with TestClient(create_app(Settings(local_ai=True))) as client:
         body = client.post(
-            "/api/v1/analyze", data={"crop": "tomato", "symptoms": '["spots"]'}
+            "/api/v1/analyze",
+            data={"crop": "tomato", "district_id": "dhaka", "symptoms": '["spots"]'},
         ).json()
     assert body["ai"]["mode"] == "source_lookup"
     assert body["ai"]["reason"] == "not_configured"
@@ -44,7 +48,8 @@ def test_invalid_local_artifacts_do_not_create_fake_ai(monkeypatch):
     monkeypatch.setattr(local_model, "rank", invalid)
     with TestClient(create_app(Settings(local_ai=True))) as client:
         body = client.post(
-            "/api/v1/analyze", data={"crop": "tomato", "symptoms": '["spots"]'}
+            "/api/v1/analyze",
+            data={"crop": "tomato", "district_id": "dhaka", "symptoms": '["spots"]'},
         ).json()
     assert body["ai"]["mode"] == "source_lookup"
     assert body["ai"]["reason"] == "provider_failed"

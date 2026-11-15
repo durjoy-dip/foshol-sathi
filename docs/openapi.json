@@ -70,7 +70,7 @@
                   },
                   "symptoms": {
                     "type": "string",
-                    "description": "JSON array of symptom IDs from /api/v1/options"
+                    "description": "Optional JSON array of observation IDs; defaults to []"
                   },
                   "district_id": {
                     "type": "string"
@@ -84,7 +84,7 @@
                 "type": "object",
                 "required": [
                   "crop",
-                  "symptoms"
+                  "district_id"
                 ]
               }
             }
@@ -163,6 +163,11 @@
       },
       "Advice": {
         "properties": {
+          "applicability_bn": {
+            "type": "string",
+            "title": "Applicability Bn",
+            "default": "সাধারণ শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।"
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -222,6 +227,11 @@
       },
       "Result": {
         "properties": {
+          "review_status_bn": {
+            "type": "string",
+            "title": "Review Status Bn",
+            "default": "কৃষি বিশেষজ্ঞের পর্যালোচনা ও কৃষকের ব্যবহার পরীক্ষা বাকি।"
+          },
           "request_id": {
             "type": "string",
             "title": "Request Id"
@@ -363,6 +373,77 @@
       },
       "Weather": {
         "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": "MET Norway"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "temperature_min_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Min C"
+          },
+          "temperature_max_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature Max C"
+          },
+          "humidity_min_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Min Pct"
+          },
+          "humidity_max_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Max Pct"
+          },
           "status": {
             "type": "string",
             "enum": [

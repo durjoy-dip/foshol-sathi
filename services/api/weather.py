@@ -1,81 +1,200 @@
-"""Optional forecast context; never a disease prediction."""
+"""MET Norway backend proxy. Persistent minimum-three-hour cache; explicit consent."""
 
+import asyncio
+import itertools
+import json
+import logging
 import math
-import time
-from datetime import UTC, datetime
+import os
+import re
+from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 import httpx
 
 from services.api.schemas import DISTRICTS, Weather
 
-_cache: dict[str, tuple[float, Weather]] = {}
+log = logging.getLogger(__name__)
+CACHE_DIR = Path(__file__).resolve().parents[2] / "data/private/met-cache"
+_lock = asyncio.Lock()
+_cache = {}  # retained for test compatibility; disk cache survives app restarts
+
+
+def configured():
+    contact = os.getenv("MET_CONTACT", "").strip()
+    valid = bool(
+        re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact)
+        or re.fullmatch(r"https://[^\s]+", contact)
+    )
+    return (
+        os.getenv("MET_TERMS_ACCEPTED") == "true"
+        and valid
+        and not any(
+            x in contact.lower() for x in ["example.", "localhost", "your-email", "placeholder"]
+        )
+    )
+
+
+def timestamp(value):
+    t = datetime.fromisoformat(value)
+    if t.utcoffset() != timedelta(0):
+        raise ValueError("expected_utc")
+    return t
+
+
+def validate(payload, district_id, now):
+    def number(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+    coords = payload["geometry"]["coordinates"]
+    _, lat, lon = DISTRICTS[district_id]
+    if (
+        len(coords) < 2
+        or any(not number(v) for v in coords[:2])
+        or abs(coords[0] - lon) > 0.01
+        or abs(coords[1] - lat) > 0.01
+    ):
+        raise ValueError("coordinates")
+    props = payload["properties"]
+    meta = props["meta"]
+    updated = timestamp(meta["updated_at"])
+    if not timedelta(minutes=-10) <= now - updated <= timedelta(hours=12):
+        raise ValueError("stale")
+    units = meta["units"]
+    if any(
+        units.get(k) != v
+        for k, v in {
+            "air_temperature": "celsius",
+            "relative_humidity": "%",
+            "precipitation_amount": "mm",
+        }.items()
+    ):
+        raise ValueError("units")
+    start = now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+    rows = props["timeseries"]
+    times = [timestamp(r["time"]) for r in rows]
+    if any(b <= a for a, b in itertools.pairwise(times)):
+        raise ValueError("sequence")
+    lookup = dict(zip(times, rows))
+    selected = [lookup[start + timedelta(hours=i)] for i in range(25)]
+    rain = []
+    temps = []
+    humidity = []
+    for i, row in enumerate(selected):
+        instant = row["data"]["instant"]["details"]
+        t = instant["air_temperature"]
+        h = instant["relative_humidity"]
+        if not number(t) or not -90 <= t <= 65 or not number(h) or not 0 <= h <= 100:
+            raise ValueError("instant")
+        temps.append(t)
+        humidity.append(h)
+        if i < 24:
+            v = row["data"]["next_1_hours"]["details"]["precipitation_amount"]
+            if not number(v) or v < 0:
+                raise ValueError("rain")
+            rain.append(v)
+    return Weather(
+        status="available",
+        updated_at=updated.isoformat(),
+        retrieved_at=now.isoformat(),
+        forecast_start=start.isoformat(),
+        forecast_end=(start + timedelta(hours=24)).isoformat(),
+        precipitation_mm=round(sum(rain), 2),
+        temperature_min_c=min(temps),
+        temperature_max_c=max(temps),
+        humidity_min_pct=min(humidity),
+        humidity_max_pct=max(humidity),
+        source_url="https://api.met.no/weatherapi/locationforecast/2.0/",
+        note_bn="জেলার শহর এলাকার আনুমানিক পূর্বাভাস; আপনার মাঠের মাপ নয়। তাপমাত্রা ও আর্দ্রতা থেকে রোগ বা সেচের প্রয়োজন নির্ণয় করা হয়নি।",
+    )
 
 
 async def forecast(district_id):
-    if not district_id:
-        return Weather(status="no_location")
+    if not configured():
+        return Weather(status="disabled")
     if district_id not in DISTRICTS:
         return Weather(status="unavailable")
-    cached = _cache.get(district_id)
-    if cached and time.monotonic() - cached[0] < 1800:
-        return cached[1]
-    _, latitude, longitude = DISTRICTS[district_id]
-    try:
-        async with httpx.AsyncClient(timeout=2, trust_env=False) as client:
-            response = await client.get(
-                "https://api.open-meteo.com/v1/forecast",
-                params={
-                    "latitude": latitude,
-                    "longitude": longitude,
-                    "hourly": "precipitation",
-                    "forecast_hours": 24,
-                    "timezone": "Asia/Dhaka",
-                },
-            )
-            response.raise_for_status()
-        if len(response.content) > 65536:
-            raise ValueError("Forecast response too large")
-        payload = response.json()
-        dates, rain = payload["hourly"]["time"], payload["hourly"]["precipitation"]
-        if (
-            len(dates) != 24
-            or len(rain) != 24
-            or any(
-                isinstance(v, bool)
-                or not isinstance(v, (int, float))
-                or not math.isfinite(v)
-                or v < 0
-                for v in rain
-            )
-            or payload.get("hourly_units", {}).get("precipitation") != "mm"
-            or payload.get("timezone") != "Asia/Dhaka"
-        ):
-            raise ValueError("Invalid forecast")
-        start = datetime.fromisoformat(dates[0] + "+06:00")
-        end = datetime.fromisoformat(dates[-1] + "+06:00")
+    async with _lock:
         now = datetime.now(UTC)
-        if (
-            not -2 * 3600 <= (start - now).total_seconds() <= 2 * 3600
-            or (end - start).total_seconds() != 23 * 3600
-        ):
-            raise ValueError("Forecast is stale or malformed")
-        amount = sum(rain)
-        note = "এটি জেলার আনুমানিক পূর্বাভাস, আপনার মাঠের সরাসরি পর্যবেক্ষণ নয়।"
-        if amount > 0:
-            note += " বৃষ্টির পূর্বাভাস আছে; জমিতে পানি জমছে কি না দেখুন এবং নিষ্কাশনের পথ পরিষ্কার রাখুন।"
-        else:
-            note += " এই পূর্বাভাসে বৃষ্টি ধরা পড়েনি; স্থানীয় আবহাওয়া বদলাতে পারে।"
-        result = Weather(
-            status="available",
-            retrieved_at=now.isoformat(),
-            forecast_start=start.isoformat(),
-            forecast_end=end.isoformat(),
-            precipitation_mm=round(amount, 2),
-            note_bn=note,
-            source_url="https://open-meteo.com/",
-            advice_source_ids=["bamis-tomato"] if amount > 0 else [],
-        )
-        _cache[district_id] = (time.monotonic(), result)
-        return result
-    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
-        return Weather(status="unavailable")
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        path = CACHE_DIR / (district_id + ".json")
+        try:
+            cached = json.loads(path.read_text())
+        except (OSError, ValueError):
+            cached = {}
+        if cached.get("blocked"):
+            return Weather(status="unavailable")
+        if now.timestamp() < cached.get("next_request", 0):
+            try:
+                result = validate(cached["payload"], district_id, now)
+                result.retrieved_at = cached["retrieved_at"]
+                result.expires_at = cached.get("expires_at")
+                return result
+            except (KeyError, ValueError, TypeError):
+                return Weather(status="unavailable")
+        # Persist a cooldown BEFORE networking, including failures/restarts.
+        cached["next_request"] = now.timestamp() + 10800
+        path.write_text(json.dumps(cached))
+        headers = {
+            "User-Agent": "FosholSathi/0.7 (" + os.environ["MET_CONTACT"].strip() + ")",
+            "Accept-Encoding": "gzip, deflate",
+        }
+        if cached.get("last_modified"):
+            headers["If-Modified-Since"] = cached["last_modified"]
+        try:
+            async with asyncio.timeout(6):
+                async with (
+                    httpx.AsyncClient(timeout=3, trust_env=False, follow_redirects=True) as client,
+                    client.stream(
+                        "GET",
+                        "https://api.met.no/weatherapi/locationforecast/2.0/compact",
+                        params={
+                            "lat": f"{DISTRICTS[district_id][1]:.4f}",
+                            "lon": f"{DISTRICTS[district_id][2]:.4f}",
+                        },
+                        headers=headers,
+                    ) as response,
+                ):
+                    if response.status_code == 403:
+                        cached["blocked"] = True
+                    if response.status_code == 429:
+                        retry = response.headers.get("Retry-After", "")
+                        try:
+                            until = (
+                                now.timestamp() + int(retry)
+                                if retry.isdigit()
+                                else parsedate_to_datetime(retry).timestamp()
+                            )
+                            cached["next_request"] = max(cached["next_request"], until)
+                        except (ValueError, TypeError, OverflowError):
+                            pass
+                    if response.status_code not in {200, 203, 304}:
+                        response.raise_for_status()
+                        raise ValueError("status")
+                    raw = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        raw.extend(chunk)
+                        if len(raw) > 524288:
+                            raise ValueError("size")
+                    expiry = response.headers.get("Expires")
+                    if expiry:
+                        expires = parsedate_to_datetime(expiry)
+                        if expires.tzinfo is None:
+                            raise ValueError("expiry")
+                        cached["next_request"] = max(cached["next_request"], expires.timestamp())
+                        cached["expires_at"] = expires.isoformat()
+                    if response.status_code != 304:
+                        cached["payload"] = json.loads(raw)
+                        cached["last_modified"] = response.headers.get("Last-Modified")
+                    if response.status_code == 203:
+                        log.warning("weather_provider_deprecated")
+            result = validate(cached["payload"], district_id, now)
+            cached["retrieved_at"] = now.isoformat()
+            path.write_text(json.dumps(cached))
+            result.expires_at = cached.get("expires_at")
+            return result
+        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError, OSError):
+            path.write_text(json.dumps(cached))
+            log.warning("met_forecast_unavailable")
+            return Weather(status="unavailable")

@@ -1,0 +1,683 @@
+{
+  "kind": "Fixture weather; structural engineering checks, NOT agronomic validation",
+  "results": [
+    {
+      "symptoms": [],
+      "weather": "rain",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00012553400006254378,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 3.906088574000023,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00017030300000442367,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.3335930980001649,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [],
+      "weather": "zero",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.00020881199998257216,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.17401655200001187,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.000225220999936937,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.20541250800010857,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [],
+      "weather": "unavailable",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.0002526050000142277,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.19689855999990868,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.00025671799994597677,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "soil-moisture"
+        ],
+        "seconds": 0.17392783899981623,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00020709299997179187,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.3465541289999692,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00018480600010661874,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.3542563700000301,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00028710199990200636,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.24025424399997064,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.0002531590000671713,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.21906994799996937,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00024632600002405525,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.16918736699994952,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "waterlogged"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.00023409100003846106,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage"
+        ],
+        "seconds": 0.09285938100015301,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-watering",
+          "spacing"
+        ],
+        "seconds": 0.00024638600007165223,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-watering",
+          "spacing"
+        ],
+        "seconds": 0.588594336000142,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-watering",
+          "spacing"
+        ],
+        "seconds": 0.00025180400007229764,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-watering",
+          "spacing"
+        ],
+        "seconds": 0.7230321649999496,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.00019723700006579747,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.2987563649999174,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.0002812630000335048,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.2983384499998465,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.0001816210001379659,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.3554809900001601,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "spots"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.00019847700013997382,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-watering",
+          "spacing",
+          "soil-moisture"
+        ],
+        "seconds": 0.5410153130001163,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00016716599998289894,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.19130827899994074,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "rain",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.00021321099984561442,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "drainage",
+          "wet-foliage"
+        ],
+        "seconds": 0.16125499600002513,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": true
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-moisture"
+        ],
+        "seconds": 0.0002209659999152791,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-moisture",
+          "drainage"
+        ],
+        "seconds": 0.21350143699987711,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": false
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "zero",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-moisture"
+        ],
+        "seconds": 0.0002507720000721747,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-moisture",
+          "drainage"
+        ],
+        "seconds": 0.277547739000056,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": false
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "dhaka",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-moisture"
+        ],
+        "seconds": 0.0002793630001178826,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-moisture",
+          "drainage"
+        ],
+        "seconds": 0.3098846840000533,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": false
+    },
+    {
+      "symptoms": [
+        "wilting"
+      ],
+      "weather": "unavailable",
+      "district_id": "rajshahi",
+      "lookup": {
+        "ids": [
+          "drainage",
+          "wet-foliage",
+          "soil-moisture"
+        ],
+        "seconds": 0.0002175290001105168,
+        "mode": "source_lookup",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "ai": {
+        "ids": [
+          "wet-foliage",
+          "soil-moisture",
+          "drainage"
+        ],
+        "seconds": 0.4358142769999631,
+        "mode": "ai_selection",
+        "applicability_violations": 0,
+        "sources_valid": true
+      },
+      "same_order": false
+    }
+  ],
+  "unchanged_order": 20,
+  "ai_advantage": "Not established; no human relevance ground truth"
+}

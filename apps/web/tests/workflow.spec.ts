@@ -1,66 +1,39 @@
-import { test, expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
-import { resolve } from 'node:path';
-import { tmpdir } from 'node:os';
-const fixture = resolve(tmpdir(), 'foshol-e2e-synthetic.png');
-test.beforeAll(() => { execFileSync(resolve('../../.venv/bin/python'), ['-c', 'from PIL import Image; import sys; Image.new("RGB",(640,640),(70,110,60)).save(sys.argv[1])', fixture]); });
-test('farmer observations produce real sourced advice and visible fallback', async ({ page }, info) => {
-    const errors: string[] = [];
-    page.on('pageerror', e => errors.push(e.message));
-    await page.goto('/');
-    await expect(page.locator('header')).not.toContainText(/Team Odyssey/i);
-    const favicon = page.locator('link[rel="icon"]');
-    await expect(favicon).toHaveAttribute('type', 'image/svg+xml');
-    const iconUrl = new URL((await favicon.getAttribute('href'))!, page.url()).href;
-    const iconResponse = await page.request.get(iconUrl);
-    expect(iconResponse.ok()).toBe(true);
-    expect(await iconResponse.text()).toContain('<svg');
-    await expect(page.getByRole('heading', { name: 'কী লক্ষণ দেখছেন?' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'পরবর্তী করণীয় দেখুন' })).toBeEnabled();
-    await page.screenshot({ path: `test-results/${info.project.name}-landing.png`, fullPage: true });
-    await page.getByLabel('জমিতে পানি জমেছে', { exact: true }).check();
-    await page.getByLabel('আপনার জেলা').selectOption('pirojpur');
-    await page.getByRole('button', { name: 'পরবর্তী করণীয় দেখুন' }).click();
-    await expect(page.getByRole('heading', { name: 'আপনার বলা লক্ষণ অনুযায়ী করণীয়' })).toBeVisible();
-    await expect(page.getByText('রোগ নির্ণয় করা হয়নি', { exact: true })).toBeVisible();
-    await expect(page.getByText('ছবি ছাড়াই পরামর্শ', { exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'জমে থাকা পানি সরানোর ব্যবস্থা দেখুন' })).toBeVisible();
-    await expect(page.getByText(process.env.EXPECT_AI === '1'
-        ? 'স্থানীয় AI আপনার বলা লক্ষণ অনুযায়ী উৎসভিত্তিক সতর্কতা সাজিয়েছে; রোগ নির্ণয় করেনি।'
-        : 'উৎসভিত্তিক নির্দেশনা দেখানো হচ্ছে; AI মডেল দিয়ে পরামর্শ তৈরি হয়নি।', { exact: true })).toBeVisible();
-    await expect(page.locator('.sources a')).toHaveCount(1);
-    await expect(page.locator('.sources a')).toHaveAttribute('href', 'https://www.bamis.gov.bd/crops/view/13');
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    expect(overflow).toBe(false);
-    expect(errors).toEqual([]);
-    await page.screenshot({ path: `test-results/${info.project.name}-result.png`, fullPage: true });
-});
-test('optional upload is previewed and explicitly never described as image inference', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByText('চাইলে একটি সহায়ক ছবি যোগ করুন', { exact: true })).toBeVisible();
-    await expect(page.locator('#photo-help')).toContainText('ছবির বিষয়বস্তু বিশ্লেষণ করা হয় না');
-    await page.getByLabel('পাতায় দাগ', { exact: true }).check();
-    await page.locator('#photo').setInputFiles(fixture);
-    await expect(page.getByAltText('আপনার বেছে নেওয়া সহায়ক পাতার ছবি')).toBeVisible();
-    await expect(page.getByText('ছবিটি থেকে রোগ বা লক্ষণ বিশ্লেষণ করা হয়নি', { exact: true })).toBeVisible();
-    const responsePromise = page.waitForResponse(r => r.url().includes('/api/v1/analyze') && r.request().method() === 'POST');
-    await page.getByRole('button', { name: 'পরবর্তী করণীয় দেখুন' }).click();
-    const response = await responsePromise;
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.finding).toBe(null);
-    expect(body.image.analyzed_by_model).toBe(false);
-    const displayedTitles = await page.locator('.advice-card h3').allTextContents();
-    expect(displayedTitles).toEqual(body.advice.map((a: { title_bn: string }) => a.title_bn));
-    await expect(page.getByText('ছবিটি গ্রহণ ও যাচাই করা হয়েছে। কোনো মডেল দিয়ে ছবি বিশ্লেষণ বা রোগ শনাক্ত করা হয়নি।', { exact: true })).toBeVisible();
-});
-test('missing observations and connection failure recover visibly', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'পরবর্তী করণীয় দেখুন' }).click();
-    await expect(page.getByRole('alert')).toContainText('অন্তত একটি লক্ষণ');
-    await page.getByLabel('ঠিক বুঝতে পারছি না', { exact: true }).check();
-    await page.route('**/api/v1/analyze', route => route.abort());
-    await page.getByRole('button', { name: 'পরবর্তী করণীয় দেখুন' }).click();
-    await expect(page.getByRole('alert')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'পরবর্তী করণীয় দেখুন' })).toBeEnabled();
+import {test,expect} from '@playwright/test';
+// Run each project against a fresh process: nine cases remain within the real API rate limit.
+for (const width of [360,390,440,768,1360]) {
+ test(`climate workflow without symptoms at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});await page.goto('/');
+  await expect(page.locator('footer')).not.toContainText(/Odyssey|Congress/);
+  await expect(page.getByLabel('আপনার জেলা')).toHaveValue('');
+  await page.getByLabel('আপনার জেলা').selectOption(width===390?'rajshahi':'dhaka');
+  const responsePromise=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));
+  await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();
+  const response=await responsePromise;expect(response.status()).toBe(200);const body=await response.json();
+  expect(body.observations).toEqual([]);expect(body.advice.length).toBeGreaterThan(0);
+  expect(body.finding).toBeNull();expect(body.image.analyzed_by_model).toBe(false);
+  expect(body.ai.mode).toBe(process.env.EXPECT_AI==='1'?'ai_selection':'source_lookup');
+  await expect(page.locator('.advice-card').first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
+  await page.screenshot({path:`test-results/climate-${width}.png`,fullPage:true});
+ });
+}
+for(const kind of ['rain','dry','unavailable']){
+ test(`explicit forecast fixture ${kind}`,async({page})=>{
+  await page.route('**/api/v1/analyze',async route=>{
+   const response=await route.fetch();const body=await response.json();
+   body.weather=kind==='unavailable'?{status:'unavailable'}:{status:'available',provider:'MET Norway',precipitation_mm:kind==='rain'?5:0,temperature_min_c:21,temperature_max_c:29,humidity_min_pct:50,humidity_max_pct:90,forecast_start:'2026-11-16T00:00:00Z',forecast_end:'2026-11-17T00:00:00Z',updated_at:'2026-11-15T23:00:00Z',retrieved_at:'2026-11-15T23:30:00Z',note_bn:'পরীক্ষার পূর্বাভাস — সরাসরি আবহাওয়া নয়',source_url:'https://api.met.no/'};
+   await route.fulfill({response,json:body});
+  });
+  await page.goto('/');await page.getByLabel('আপনার জেলা').selectOption('rajshahi');
+  await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();
+  await expect(page.locator('.weather')).toContainText('রাজশাহী');
+  await expect(page.locator('.weather')).toContainText(kind==='unavailable'?'পূর্বাভাস পাওয়া যায়নি':'পরীক্ষার পূর্বাভাস');
+ });
+}
+test('network failure recovers',async({page})=>{
+ await page.goto('/');await page.getByLabel('আপনার জেলা').selectOption('dhaka');
+ await page.route('**/api/v1/analyze',r=>r.abort());
+ await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();
+ await expect(page.getByRole('alert')).toBeVisible();
+ await expect(page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'})).toBeEnabled();
 });
