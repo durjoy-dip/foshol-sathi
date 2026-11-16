@@ -222,3 +222,27 @@ The new model failed its deployment gate. Neither source folder labels nor local
 training establish validated symptom labels, diagnosis or agricultural efficacy.
 Full results, scope and control-access history: docs/PHASE86_DELIVERY.md and
 reports/phase86/. No reserved field image was inferred or used to tune thresholds.
+
+## Phase 9.1 — homepage photography and design methodology
+
+- Hero: Ashraful Haque Akash, farmer planting rice, publisher location Araihazar,
+  Narayanganj, Bangladesh:
+  https://unsplash.com/photos/man-in-blue-t-shirt-planting-rice-on-fields-MuiC_cZL80Q .
+- Secondary landscape: Tulsie Chandra Barman, Bangladesh rice fields; publisher
+  location Depression Road, PSTU:
+  https://unsplash.com/photos/vast-green-rice-fields-under-a-clear-sky-9on4UaUc4i8 .
+- Both source pages and https://unsplash.com/license were checked. The standard
+  Unsplash License permits downloaded use/modification, including commercially,
+  subject to its restrictions. No Unsplash+ content or API integration. Local WebP
+  derivatives have resize/crop/compression only, with author/source credits and
+  licence links in apps/web/public/licenses/PHOTOGRAPHY.txt. Download/derivative
+  hashes and dimensions: apps/web/src/assets/photography.json. Publisher geography
+  is not independent field verification or evidence of any rice growing season.
+  Photos are illustrations, not product endorsements or farmer-outcome evidence.
+- A Pexels source download returned HTTP 403 and was abandoned. No Pexels asset
+  is included. No generative image asset or fabricated agricultural scene is used.
+- Design reference https://innovation.brac.net/fif/innovationchallenge/ was viewed
+  for editorial quality only. No site images, branding, dates or copy were reused.
+- Method: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0:
+  https://heydamir.design/unslop . Attribution retained in delivery documentation,
+  the shared stylesheet and public credits. See docs/PHASE91_DELIVERY.md.

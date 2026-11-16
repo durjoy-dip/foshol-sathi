@@ -23,7 +23,7 @@ export default function Assistant({farm}:{farm:FarmProps}){
   }catch(e){setError(e instanceof Error&&e.name==='AbortError'?'সময় বেশি লাগছে। আবার চেষ্টা করুন।':e instanceof Error?e.message:'সংযোগ পাওয়া যায়নি।');}
   finally{clearTimeout(timer);setLoading(false);}
  }
- return <><header className="header"><a className="brand" href="#"><span className="brand-mark"><Sprout size={24}/></span>ফসলসাথী</a><a className="header-link" href="#"><ArrowLeft size={18}/>আবহাওয়া ও যত্ন</a></header><main className="assistant-page">
+ return <main id="main-content" className="app-main assistant-page" tabIndex={-1}><a className="page-return" href="#"><ArrowLeft size={18} aria-hidden="true"/>আবহাওয়া ও যত্ন</a>
  <h1>কৃষি সহায়ক</h1><p>কৃষি নিয়ে আপনার কোনো প্রশ্ন আছে? আবহাওয়া ও নির্ভরযোগ্য কৃষি তথ্যের ভিত্তিতে সহায়তা পাওয়ার জন্য বাংলায় প্রশ্ন করুন।</p>
  <FarmContext {...farm} prefix="chat-" disabled={loading}/> <p className="quiet">প্রশ্ন ও উত্তর এই পাতায় সাময়িক থাকে। সর্বশেষ ছয়টি প্রশ্নের প্রসঙ্গ রাখা হয়; নতুন আলাপ বা পাতা বন্ধ করলে মুছে যায়। কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।</p>
  <div className="suggestions">{(crop==='tomato'?suggestions:['আগামীকাল বৃষ্টি হলে কী করব?','সেচের আগে কী দেখব?','জমিতে পানি জমেছে কী করব?']).map(raw=>{const q=raw.replaceAll('টমেটো',farm.crops.find(c=>c.id===crop)?.label_bn||'ফসল');return <button type="button" disabled={loading} key={q} onClick={()=>setQuestion(q)}>{q}</button>;})}</div>
@@ -37,5 +37,5 @@ export default function Assistant({farm}:{farm:FarmProps}){
  {error&&<p className="error" role="alert">{error}</p>}
  <form onSubmit={send} className="chat-compose"><label htmlFor="chat-question">আপনার প্রশ্ন লিখুন</label><textarea id="chat-question" required minLength={2} maxLength={600} value={question} disabled={loading} onChange={e=>setQuestion(e.target.value)} rows={3}/><button className="submit" disabled={loading||!district||question.trim().length<2}>প্রশ্ন পাঠান <Send size={18}/></button></form>
  <button className="text-button" disabled={loading} onClick={()=>{setTurns([]);setContext(null);setQuestion('');setError('');}}>নতুন আলাপ শুরু করুন</button><p className="quiet">রোগ নিশ্চিত করা, কীটনাশকের ডোজ বা সব কৃষি প্রশ্নের উত্তর এখানে পাওয়া যায় না। সমস্যা বাড়লে স্থানীয় কৃষি কর্মকর্তার সাহায্য নিন।</p>
- </main></>;
+ </main>;
 }

@@ -1,0 +1,138 @@
+{
+  "milestone": "Phase 9.1",
+  "recorded_at_utc": "2026-11-15T18:39:51.275640+00:00",
+  "python_before": {
+    "passed": 215,
+    "seconds": 7.15
+  },
+  "python_after": {
+    "passed": 215,
+    "seconds": 6.18
+  },
+  "browser_full": {
+    "passed": 69,
+    "groups": [
+      {
+        "group": "auto-workflow-desktop",
+        "exit_code": 0,
+        "passed": 9
+      },
+      {
+        "group": "auto-workflow-mobile",
+        "exit_code": 0,
+        "passed": 9
+      },
+      {
+        "group": "auto-assistant-desktop",
+        "exit_code": 0,
+        "passed": 2
+      },
+      {
+        "group": "auto-assistant-mobile",
+        "exit_code": 0,
+        "passed": 2
+      },
+      {
+        "group": "auto-phase85-desktop",
+        "exit_code": 0,
+        "passed": 6
+      },
+      {
+        "group": "auto-phase85-mobile",
+        "exit_code": 0,
+        "passed": 6
+      },
+      {
+        "group": "auto-water-regressions-desktop",
+        "exit_code": 0,
+        "passed": 3
+      },
+      {
+        "group": "auto-water-regressions-mobile",
+        "exit_code": 0,
+        "passed": 3
+      },
+      {
+        "group": "auto-phase86-desktop",
+        "exit_code": 0,
+        "passed": 3
+      },
+      {
+        "group": "auto-phase86-mobile",
+        "exit_code": 0,
+        "passed": 3
+      },
+      {
+        "group": "auto-phase91-desktop",
+        "exit_code": 0,
+        "passed": 10
+      },
+      {
+        "group": "auto-phase91-mobile",
+        "exit_code": 0,
+        "passed": 10
+      },
+      {
+        "group": "lookup-water-regressions-desktop",
+        "exit_code": 0,
+        "passed": 3
+      }
+    ]
+  },
+  "homepage_capture_followup": {
+    "passed": 20,
+    "groups": [
+      {
+        "group": "auto-phase91-desktop",
+        "exit_code": 0,
+        "passed": 10
+      },
+      {
+        "group": "auto-phase91-mobile",
+        "exit_code": 0,
+        "passed": 10
+      }
+    ],
+    "reason": "Assert scroll loading before full-page capture of lazy image"
+  },
+  "responsive_widths": [
+    360,
+    390,
+    440,
+    768,
+    1024,
+    1440
+  ],
+  "frontend_build": "PASS: tsc -b and vite build",
+  "build_output_kb": {
+    "javascript": 265.97,
+    "javascript_gzip": 80.49,
+    "css": 32.38,
+    "css_gzip": 6.94
+  },
+  "ruff": "PASS: services ml tests reports/phase91/run_browser.py",
+  "git_diff_check": "PASS",
+  "protected_files_checked": 115,
+  "protected_files_unchanged": true,
+  "protected_file_receipt": "protected_files.json",
+  "photographic_derivative_total_bytes": 183236,
+  "photographic_hashes_verified": true,
+  "no_new_dependencies": true,
+  "backend_and_api_unchanged": true,
+  "classifier_not_executed_or_exposed": true,
+  "reserved_images_not_accessed": true,
+  "accessibility_checks": [
+    "four navigation entries visible with minimum 48px height",
+    "keyboard skip and feature focus",
+    "reduced motion",
+    "sampled primary text and action contrast >=4.5:1",
+    "no horizontal overflow on all routes at six widths",
+    "options retry and missing image recovery"
+  ],
+  "limitations": [
+    "Chromium desktop and mobile emulation, not all browser engines or physical devices",
+    "No full WCAG certification or farmer usability session",
+    "No new agricultural validation or outcome claims",
+    "Detailed feature redesign deferred to Phase 9.2"
+  ]
+}

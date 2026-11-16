@@ -1,0 +1,7 @@
+[
+  {
+    "group": "lookup-phase91-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1405519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase91.spec.ts:5:2 › editorial home and shared navigation at 360px (4.7s)\n  ✓  2 [desktop] › tests/phase91.spec.ts:5:2 › editorial home and shared navigation at 390px (2.3s)\n  ✓  3 [desktop] › tests/phase91.spec.ts:5:2 › editorial home and shared navigation at 440px (2.1s)\n  ✓  4 [desktop] › tests/phase91.spec.ts:5:2 › editorial home and shared navigation at 768px (2.3s)\n  ✓  5 [desktop] › tests/phase91.spec.ts:5:2 › editorial home and shared navigation at 1024px (1.8s)\n  ✓  6 [desktop] › tests/phase91.spec.ts:5:2 › editorial home and shared navigation at 1440px (1.8s)\n  ✓  7 [desktop] › tests/phase91.spec.ts:26:1 › keyboard skip link preserves the current feature route (388ms)\n  ✓  8 [desktop] › tests/phase91.spec.ts:30:1 › options failure keeps shared navigation and retry available (337ms)\n  ✓  9 [desktop] › tests/phase91.spec.ts:33:1 › missing photograph does not block the real advisory form (387ms)\n\n  9 passed (16.8s)\n"
+  }
+]

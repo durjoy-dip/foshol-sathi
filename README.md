@@ -1,5 +1,10 @@
 # ফসলসাথী — Foshol Sathi
 
+Phase 9.1 adds an editorial, climate-first homepage with licensed Bangladesh
+photography and shared navigation across all four features. Backend workflows and
+research evidence are preserved. [Delivery and manual verification](docs/PHASE91_DELIVERY.md)
+and [new browser evidence](reports/phase91/browser.json).
+
 Phase 8.6 completed a bounded tomato transfer-learning experiment. **The deployment
 gate failed; image assistance remains disabled.** The climate-first app is unchanged.
 [Measured results, methodology and manual checks](docs/PHASE86_DELIVERY.md).

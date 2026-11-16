@@ -1,0 +1,24 @@
+Foshol Sathi — Phase 9.1 photography
+
+Hero: Ashraful Haque Akash (@akash2500), Unsplash
+https://unsplash.com/photos/man-in-blue-t-shirt-planting-rice-on-fields-MuiC_cZL80Q
+Publisher identifies Araihazar, Narayanganj, Bangladesh; published May 19, 2019.
+
+Field landscape: Tulsie Chandra Barman, Unsplash
+https://unsplash.com/photos/vast-green-rice-fields-under-a-clear-sky-9on4UaUc4i8
+Publisher identifies Bangladesh / Depression Road, PSTU; published October 29, 2025.
+
+Unsplash License: https://unsplash.com/license
+Read for Phase 9.1: free commercial/noncommercial use and modification permitted.
+Do not sell unmodified images or compile a competing image service.
+Local derivatives: resized, WebP compressed; landscape crop focuses on the field.
+No generative editing. Source provenance, dimensions and hashes:
+apps/web/src/assets/photography.json.
+
+These photographs show agricultural context. People pictured are not presented
+as Foshol Sathi users or endorsers. No farm, crop season or outcome is inferred.
+No BRAC photography, branding, page copy or other restricted assets are reused.
+
+Design methodology: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+https://heydamir.design/unslop
+https://creativecommons.org/licenses/by/4.0/

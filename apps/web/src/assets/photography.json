@@ -1,0 +1,50 @@
+[
+  {
+    "subject": "Farmer planting rice in Araihazar, Narayanganj, Bangladesh",
+    "author": "Ashraful Haque Akash",
+    "source_page": "https://unsplash.com/photos/man-in-blue-t-shirt-planting-rice-on-fields-MuiC_cZL80Q",
+    "licence_url": "https://unsplash.com/license",
+    "download_sha256": "9d5ba312ad5b3b8ff7bf7999d38999f8eb51b36b4d5f3416da4705ab04df4832",
+    "modifications": "Resize and WebP compression; fields image cropped to lower field/horizon, no generative edits or color filters",
+    "derivatives": [
+      {
+        "file": "bangladesh-farmer-640.webp",
+        "bytes": 39976,
+        "sha256": "5099a51d147a0bc52eeb7cec31c844b2960c672242106fbe8cba135a688c105b",
+        "width": 640,
+        "height": 427
+      },
+      {
+        "file": "bangladesh-farmer-1280.webp",
+        "bytes": 104952,
+        "sha256": "ac4a30340c8491feb38f36d3643eda19a8d6e63c250e15098e4bfea82c28e72b",
+        "width": 1280,
+        "height": 853
+      }
+    ]
+  },
+  {
+    "subject": "Rice fields in Bangladesh; publisher location Depression Road, PSTU",
+    "author": "Tulsie Chandra Barman",
+    "source_page": "https://unsplash.com/photos/vast-green-rice-fields-under-a-clear-sky-9on4UaUc4i8",
+    "licence_url": "https://unsplash.com/license",
+    "download_sha256": "a9ec183bfca891f6c024ca4e649af289469e59ec02e7d4a0853c2d7f598e56eb",
+    "modifications": "Resize and WebP compression; fields image cropped to lower field/horizon, no generative edits or color filters",
+    "derivatives": [
+      {
+        "file": "bangladesh-fields-640.webp",
+        "bytes": 11276,
+        "sha256": "ca9437b085cce74689a33c3567cc74af6add2790523589e99c56a01363708bd4",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "file": "bangladesh-fields-960.webp",
+        "bytes": 27032,
+        "sha256": "d2f124f2c4237d7dff381e331ae0a40fab20a8f57586451fcad009ccbfb67b68",
+        "width": 960,
+        "height": 540
+      }
+    ]
+  }
+]
