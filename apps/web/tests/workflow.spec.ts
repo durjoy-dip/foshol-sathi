@@ -1,3 +1,4 @@
+import {selectDistrict} from './district-helper';
 import {test,expect} from '@playwright/test';
 // Run each project against a fresh process: nine cases remain within the real API rate limit.
 for (const width of [360,390,440,768,1360]) {
@@ -5,7 +6,7 @@ for (const width of [360,390,440,768,1360]) {
   await page.setViewportSize({width,height:900});await page.goto('/');
   await expect(page.locator('footer')).not.toContainText(/Odyssey|Congress/);
   await expect(page.getByLabel('আপনার জেলা')).toHaveValue('');
-  await page.getByLabel('আপনার জেলা').selectOption(width===390?'rajshahi':'dhaka');
+  await selectDistrict(page,'#district',width===390?'rajshahi':'dhaka');
   const responsePromise=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));
   await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();
   const response=await responsePromise;expect(response.status()).toBe(200);const body=await response.json();
@@ -24,14 +25,14 @@ for(const kind of ['rain','dry','unavailable']){
    body.weather=kind==='unavailable'?{status:'unavailable'}:{status:'available',provider:'MET Norway',precipitation_mm:kind==='rain'?5:0,temperature_min_c:21,temperature_max_c:29,humidity_min_pct:50,humidity_max_pct:90,forecast_start:'2026-11-16T00:00:00Z',forecast_end:'2026-11-17T00:00:00Z',updated_at:'2026-11-15T23:00:00Z',retrieved_at:'2026-11-15T23:30:00Z',note_bn:'পরীক্ষার পূর্বাভাস — সরাসরি আবহাওয়া নয়',source_url:'https://api.met.no/'};
    await route.fulfill({response,json:body});
   });
-  await page.goto('/');await page.getByLabel('আপনার জেলা').selectOption('rajshahi');
+  await page.goto('/');await selectDistrict(page,'#district','rajshahi');
   await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();
   await expect(page.locator('.weather')).toContainText('রাজশাহী');
   await expect(page.locator('.weather')).toContainText(kind==='unavailable'?'পূর্বাভাস পাওয়া যায়নি':'পরীক্ষার পূর্বাভাস');
  });
 }
 test('network failure recovers',async({page})=>{
- await page.goto('/');await page.getByLabel('আপনার জেলা').selectOption('dhaka');
+ await page.goto('/');await selectDistrict(page,'#district','dhaka');
  await page.route('**/api/v1/analyze',r=>r.abort());
  await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();
  await expect(page.getByRole('alert')).toBeVisible();

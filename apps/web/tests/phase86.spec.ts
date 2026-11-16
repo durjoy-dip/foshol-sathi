@@ -1,8 +1,9 @@
+import {selectDistrict} from './district-helper';
 import {test,expect} from '@playwright/test';
 
 for(const crop of ['tomato','aman','potato']){
  test(`failed vision gate keeps ${crop} manual health workflow usable`,async({page})=>{
-  await page.goto('/#/health');await page.locator('#district').selectOption('dhaka');await page.locator('#crop').selectOption(crop);
+  await page.goto('/#/health');await selectDistrict(page,'#district','dhaka');await page.locator('#crop').selectOption(crop);
   // Research weights must not create a photo-analysis entry point after a failed gate.
   await expect(page.locator('input[type=file]')).toHaveCount(0);
   const response=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));

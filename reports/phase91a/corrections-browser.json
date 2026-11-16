@@ -1,0 +1,12 @@
+[
+  {
+    "group": "auto-phase91a-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1347615) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase91a.spec.ts:4:1 › all 64 districts, Bengali variants, exact match, IME, Enter and no matches (6.4s)\n  ✓  2 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 360 (754ms)\n  ✓  3 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 390 (729ms)\n  ✓  4 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 768 (708ms)\n  ✓  5 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1024 (850ms)\n  ✓  6 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1280 (697ms)\n  ✓  7 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1440 (830ms)\n  ✓  8 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1920 (754ms)\n  ✓  9 [desktop] › tests/phase91a.spec.ts:25:1 › retained results, edits, error and late-response isolation (7.2s)\n\n  9 passed (19.7s)\n"
+  },
+  {
+    "group": "auto-phase91a-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1350586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/phase91a.spec.ts:4:1 › all 64 districts, Bengali variants, exact match, IME, Enter and no matches (6.7s)\n  ✓  2 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 360 (767ms)\n  ✓  3 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 390 (709ms)\n  ✓  4 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 768 (738ms)\n  ✓  5 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1024 (948ms)\n  ✓  6 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1280 (967ms)\n  ✓  7 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1440 (644ms)\n  ✓  8 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1920 (771ms)\n  ✓  9 [mobile] › tests/phase91a.spec.ts:25:1 › retained results, edits, error and late-response isolation (5.8s)\n\n  9 passed (18.7s)\n"
+  }
+]

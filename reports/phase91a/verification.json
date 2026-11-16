@@ -1,0 +1,34 @@
+{
+  "milestone": "9.1A",
+  "recorded_at_utc": "2026-11-16T17:33:45.122508+00:00",
+  "python_before": 215,
+  "python_final": 282,
+  "browser_full": 87,
+  "browser_targeted_repeat": 18,
+  "responsive_widths": [
+    360,
+    390,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "production_build": "passed: tsc -b and vite build",
+  "ruff": "passed",
+  "frontend_eslint": "not installed; TypeScript static checking used",
+  "git_diff_check": "passed",
+  "tracked_evidence_unchanged": 66,
+  "weather_checked": 64,
+  "weather_available": 41,
+  "weather_unavailable": 23,
+  "weather_caveat": "Nine restricted-network attempts created transport cooldowns; six older cooldowns lack diagnostics; eight permitted transport timeouts. Feni/Khagrachhari prior failures not independently explained. Not 64/64 live success.",
+  "weather_fixture_results_not_field_evidence": true,
+  "image_classifier": "disabled, not executed",
+  "new_dependencies": false,
+  "limitations": [
+    "IME synthetic event tests plus manual instructions, not physical keyboard validation",
+    "Chromium desktop/mobile emulation, not all devices",
+    "Agricultural human review pending"
+  ]
+}

@@ -1,5 +1,10 @@
 # ফসলসাথী — Foshol Sathi
 
+Phase 9.1A corrects fixed navigation, shared district search, retained advisory
+results and weather failure handling. [Delivery and manual checks](docs/PHASE91A_DELIVERY.md).
+[64-district weather audit](reports/phase91a/DISTRICT_WEATHER.md): 41 available,
+23 unavailable in the recorded run; nationwide live reliability is not claimed.
+
 Phase 9.1 adds an editorial, climate-first homepage with licensed Bangladesh
 photography and shared navigation across all four features. Backend workflows and
 research evidence are preserved. [Delivery and manual verification](docs/PHASE91_DELIVERY.md)

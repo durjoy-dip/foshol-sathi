@@ -116,3 +116,25 @@ svg{stroke-width:1.5;flex-shrink:0}
  .app-main.assistant-page{width:calc(100% - 32px);padding-top:16px}.app-footer{flex-wrap:wrap;justify-content:flex-start;gap:8px 24px}.app-footer p{width:100%;order:3}.app-footer>a:last-child{display:inline-flex;margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Phase 9.1A: measured fixed navigation; Unslop craft pass, existing identity. */
+:root{--header-height:196px}
+html{scroll-padding-top:calc(var(--header-height) + 20px)}
+.site-frame{padding-top:var(--header-height)}
+[id]{scroll-margin-top:20px}
+.app-header{position:fixed;top:0;left:0;right:0;width:100%;max-width:none;padding-inline:max(16px,calc((100% - 1280px)/2));z-index:50;background:var(--forest);border-color:#3f6451}
+.app-header .brand,.app-header .brand-mark{color:var(--lime)}
+.primary-nav a,.primary-nav a:hover,.primary-nav a[aria-current=page],.primary-nav a[aria-current=page] svg{color:var(--ivory)}
+.primary-nav a[aria-current=page]{border-color:var(--lime)}
+.app-header :focus-visible{outline-color:var(--lime)}
+.skip-link{z-index:60}
+.district-combobox{position:relative;min-width:0}
+.district-combobox input{width:100%}
+.district-combobox ul{position:absolute;top:100%;left:0;right:0;z-index:20;max-height:280px;overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--leaf);margin:4px 0;padding:0;list-style:none}
+.district-combobox li{padding:12px;min-height:48px;cursor:pointer;font-size:18px}
+.district-combobox li[aria-selected=true]{background:var(--forest);color:var(--ivory)}
+.district-combobox li span{font-size:14px;margin-left:8px}
+.pending-context{border-left:4px solid var(--leaf);padding:16px;background:var(--ivory)}
+.edit-context{display:inline-flex;align-items:center;gap:12px;min-height:52px;border:2px solid var(--forest);border-radius:4px;padding:12px 20px;background:var(--ivory);color:var(--forest);font:inherit;cursor:pointer}
+@media(min-width:768px){:root{--header-height:152px}}
+@media(min-width:901px){:root{--header-height:96px}}

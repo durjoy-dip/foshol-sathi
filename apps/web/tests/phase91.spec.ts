@@ -1,3 +1,4 @@
+import {selectDistrict} from './district-helper';
 import {test,expect} from '@playwright/test';
 
 const names=['আবহাওয়া ও ফসলের যত্ন','কৃষি সহায়ক','ফসলের স্বাস্থ্য','ফসলের ক্যালেন্ডার'];
@@ -12,15 +13,15 @@ for(const width of [360,390,440,768,1024,1440]){
   // Full-page capture does not trigger offscreen lazy images: verify real scroll loading first.
   const fields=page.locator('.feature-climate img');await fields.scrollIntoViewIfNeeded();await expect.poll(()=>fields.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:info.outputPath(`homepage-${width}.png`),fullPage:true});
-  await page.locator('#district').selectOption('dhaka');await page.locator('#crop').selectOption('aman');await page.locator('#stage').selectOption('flowering');
-  await nav.getByRole('link',{name:names[1],exact:true}).click();await expect(page.locator('#chat-district')).toHaveValue('dhaka');await expect(page.locator('#chat-crop')).toHaveValue('aman');await expect(page.locator('#chat-stage')).toHaveValue('flowering');
+  await selectDistrict(page,'#district','dhaka');await page.locator('#crop').selectOption('aman');await page.locator('#stage').selectOption('flowering');
+  await nav.getByRole('link',{name:names[1],exact:true}).click();await expect(page.locator('#chat-district')).toHaveValue('ঢাকা');await expect(page.locator('#chat-crop')).toHaveValue('aman');await expect(page.locator('#chat-stage')).toHaveValue('flowering');
   await expect(nav.locator('[aria-current=page]')).toHaveText(names[1]);
   await nav.getByRole('link',{name:names[2],exact:true}).click();await expect(page.locator('#crop')).toHaveValue('aman');await expect(page.locator('input[type=file]')).toHaveCount(0);
   await nav.getByRole('link',{name:names[3],exact:true}).click();await expect(page.locator('#crop')).toHaveValue('aman');await expect(page.locator('.form-card')).toContainText('ঢাকা অঞ্চলের');
   for(const route of ['#/assistant','#/health','#/calendar']){await page.goto('/'+route);await expect(nav).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);}
   // Full navigation above was deliberate; fresh direct routes reset ephemeral farm context.
   await nav.getByRole('link',{name:names[0],exact:true}).click();await page.getByRole('link',{name:'আবহাওয়াভিত্তিক যত্ন দেখুন'}).click();await expect(page.locator('#care')).toBeFocused();
-  await page.locator('#district').selectOption('dhaka');const response=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));
+  await selectDistrict(page,'#district','dhaka');const response=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));
   await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();const r=await response;expect(r.status()).toBe(200);const body=await r.json();expect(body.finding).toBeNull();expect(body.advice.length).toBeGreaterThan(0);expect(body.ai.mode).toBe(process.env.EXPECT_AI==='1'?'ai_selection':'source_lookup');
   await expect(page.locator('.advice-card').first()).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  });

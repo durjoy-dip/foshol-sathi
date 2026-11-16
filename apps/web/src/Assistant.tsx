@@ -12,7 +12,7 @@ export default function Assistant({farm}:{farm:FarmProps}){
  const [context,setContext]=useState<Answer["context"]>(null);
  useEffect(()=>{setTurns([]);setContext(null);setError('');},[district,crop,stage]);
  const [question,setQuestion]=useState('');const [turns,setTurns]=useState<Turn[]>([]);const [loading,setLoading]=useState(false);const [error,setError]=useState('');const bottom=useRef<HTMLDivElement>(null);
- useEffect(()=>{bottom.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},[turns,loading]);
+ useEffect(()=>{if(turns.length||loading)bottom.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},[turns,loading]);
  async function send(e:React.FormEvent){
   e.preventDefault();if(!question.trim()||!district)return;
   const q=question.trim();setLoading(true);setError('');const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);

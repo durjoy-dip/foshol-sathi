@@ -41,6 +41,8 @@ function App() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [result, setResult] = useState<Result | null>(null);
+    const [submitted,setSubmitted]=useState<{district:string;crop:CropId;stage:string;selected:string[]}|null>(null);
+    const pending=useRef<AbortController|null>(null);
     const resultRef = useRef<HTMLElement>(null);
     const contextVersion = useRef(0);
     const [retry, setRetry] = useState(0);
@@ -51,7 +53,8 @@ function App() {
         resultRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         resultRef.current?.focus({ preventScroll: true });
     } }, [result]);
-    function choose(id: string) { setError(''); setSelected(old => id === 'unsure' ? old.includes(id) ? [] : [id] : old.includes(id) ? old.filter(x => x !== id) : [...old.filter(x => x !== 'unsure'), id]); }
+    function invalidate(){contextVersion.current++;pending.current?.abort();setLoading(false);setError('');}
+    function choose(id: string) { invalidate(); setSelected(old => id === 'unsure' ? old.includes(id) ? [] : [id] : old.includes(id) ? old.filter(x => x !== id) : [...old.filter(x => x !== 'unsure'), id]); }
     async function submit(e: React.FormEvent) {
         e.preventDefault();
         setError('');
@@ -60,9 +63,11 @@ function App() {
             return;
         }
         setLoading(true);
-        const version=contextVersion.current;
-        setResult(null);
+        pending.current?.abort();
+        const version=++contextVersion.current;
+        const snapshot={district,crop,stage,selected:[...selected]};
         const controller = new AbortController();
+        pending.current=controller;
         const timer = setTimeout(() => controller.abort(), 30000);
         try {
             const data = new FormData();
@@ -75,17 +80,17 @@ function App() {
             const body = await response.json();
             if (!response.ok)
                 throw new ApiError(body.error?.message_bn || 'পরামর্শ পাওয়া যায়নি। আবার চেষ্টা করুন।');
-            if(version===contextVersion.current) setResult(body);
+            if(version===contextVersion.current){setResult(body);setSubmitted(snapshot);}
         }
         catch (err) {
-            setError(err instanceof Error ? (err.name === 'AbortError' ? 'সময় বেশি লাগছে। সংযোগ যাচাই করে আবার চেষ্টা করুন।' : err instanceof ApiError ? err.message : "সংযোগ বিচ্ছিন্ন হয়েছে। আবার চেষ্টা করুন।") : 'সংযোগ বিচ্ছিন্ন হয়েছে। আবার চেষ্টা করুন।');
+            if(version===contextVersion.current)setError(err instanceof Error ? (err.name === 'AbortError' ? 'সময় বেশি লাগছে। সংযোগ যাচাই করে আবার চেষ্টা করুন।' : err instanceof ApiError ? err.message : "সংযোগ বিচ্ছিন্ন হয়েছে। আবার চেষ্টা করুন।") : 'সংযোগ বিচ্ছিন্ন হয়েছে। আবার চেষ্টা করুন।');
         }
         finally {
             clearTimeout(timer);
-            setLoading(false);
+            if(version===contextVersion.current)setLoading(false);
         }
     }
-    const farm={district,onDistrict:(v:string)=>{contextVersion.current++;setDistrict(v);setResult(null);},crop,onCrop:(v:CropId)=>{contextVersion.current++;setCrop(v);setStage('unknown');setSelected([]);setResult(null);},stage,onStage:(v:string)=>{contextVersion.current++;setStage(v);setResult(null);},crops:options?.crops||[],districts:options?.districts||[]};
+    const farm={district,onDistrict:(v:string)=>{invalidate();setDistrict(v);},crop,onCrop:(v:CropId)=>{invalidate();setCrop(v);setStage('unknown');setSelected([]);},stage,onStage:(v:string)=>{invalidate();setStage(v);},crops:options?.crops||[],districts:options?.districts||[]};
     if(!options && error) return <ApplicationShell active={view === "#/assistant" ? "assistant" : view === "#/health" ? "health" : view === "#/calendar" ? "calendar" : "climate"}><main id="main-content" className="app-main" tabIndex={-1}><h1>ফসলসাথী</h1><p role="alert">{error}</p><button className="submit" onClick={()=>{setError('');setRetry(x=>x+1);}}>আবার সংযোগ করুন</button></main></ApplicationShell>;
     if(view === "#/assistant") return <ApplicationShell active="assistant"><Assistant farm={farm}/></ApplicationShell>;
     if(view === "#/calendar" || view === "#/health") return <ApplicationShell active={view === "#/calendar"?'calendar':'health'}><Supporting key={view} mode={view === "#/calendar"?'calendar':'health'} farm={farm} symptoms={options?.symptoms||[]}/></ApplicationShell>;
@@ -94,13 +99,13 @@ function App() {
   <section className="advisory-layout" aria-label="আবহাওয়াভিত্তিক যত্ন শুরু করুন">
   <aside className="advisory-introduction" id="how"><p className="section-kicker">আপনার জমির প্রসঙ্গ</p><h2>জেলা থেকে শুরু,<br/>যত্নে সঠিক প্রসঙ্গ</h2><p>ফসল ও বৃদ্ধির ধাপ মিলিয়ে করণীয় দেখুন। গাছের সমস্যা জানানো ঐচ্ছিক—লক্ষণ না দিলেও শুরু করতে পারবেন।</p><ol className="care-steps"><li><span>০১</span><div><strong>আপনার জেলা বেছে নিন</strong><p>পূর্বাভাস জেলার রেফারেন্স স্থানের, মাঠের সরাসরি মাপ নয়।</p></div></li><li><span>০২</span><div><strong>ফসল ও বৃদ্ধির ধাপ জানান</strong><p>নিশ্চিত না হলে ‘জানি না’ বেছে নিন।</p></div></li><li><span>০৩</span><div><strong>সূত্রসহ করণীয় পড়ুন</strong><p>পূর্বাভাস, প্রযোজ্যতা ও সীমাবদ্ধতা মিলিয়ে দেখুন।</p></div></li></ol></aside>
   <section id="care" tabIndex={-1} className="form-card" aria-labelledby="form-heading"><div className="card-heading"><div><span className="small-label">ফসলের আগাম যত্ন</span><h2 id="form-heading">চাষের তথ্য দিন</h2></div><span className="crop-pill"><Sprout size={16}/> {options?.crops.find(c=>c.id===crop)?.label_bn}</span></div>
-  <form onSubmit={submit}><FarmContext {...farm} disabled={loading}/><details className="observations"><summary>গাছ বা জমির সমস্যা জানাবেন? · ঐচ্ছিক</summary><fieldset disabled={loading || !options}><legend>যা দেখছেন বেছে নিন, অথবা বাদ দিন</legend><div className="symptoms">{options?.symptoms.filter(s=>options?.crops.find(c=>c.id===crop)?.symptom_ids.includes(s.id)).map(s => <label key={s.id} className={`symptom ${selected.includes(s.id) ? 'selected' : ''}`}><input type="checkbox" checked={selected.includes(s.id)} onChange={() => choose(s.id)}/><span className="check-box">{selected.includes(s.id) && <Check size={14}/>}</span>{s.label_bn}</label>)}</div></fieldset></details>
+  <form onSubmit={submit}><FarmContext {...farm}/><details className="observations"><summary>গাছ বা জমির সমস্যা জানাবেন? · ঐচ্ছিক</summary><fieldset disabled={loading || !options}><legend>যা দেখছেন বেছে নিন, অথবা বাদ দিন</legend><div className="symptoms">{options?.symptoms.filter(s=>options?.crops.find(c=>c.id===crop)?.symptom_ids.includes(s.id)).map(s => <label key={s.id} className={`symptom ${selected.includes(s.id) ? 'selected' : ''}`}><input type="checkbox" checked={selected.includes(s.id)} onChange={() => choose(s.id)}/><span className="check-box">{selected.includes(s.id) && <Check size={14}/>}</span>{s.label_bn}</label>)}</div></fieldset></details>
 
   {error && <div className="error" role="alert">{error}{!options && <button type="button" onClick={() => { setError(''); setRetry(x => x + 1); }}>আবার সংযোগ করুন</button>}</div>}
   <button className="submit" type="submit" disabled={loading || !options}>{loading ? <><LoaderCircle className="spinner" size={19}/> উৎসভিত্তিক নির্দেশনা সাজানো হচ্ছে…</> : <>আবহাওয়া ও কৃষি পরামর্শ দেখুন <ArrowRight size={19}/></>}</button><p className="submit-note">লক্ষণ না জানিয়েও পরামর্শ পাবেন। AI সেবা না থাকলে উৎসভিত্তিক তালিকা দেখানো হবে।</p></form></section></section>
   <div role="status" className="sr-only" aria-live="polite">{loading ? 'নির্দেশনা তৈরি হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।' : result ? 'আপনার নির্দেশনা প্রস্তুত।' : ''}</div>
-  {result && <section className="results" tabIndex={-1} ref={resultRef} aria-labelledby="result-title"><div className="result-top"><div><span className="eyebrow">আবহাওয়াভিত্তিক আগাম যত্ন</span><h2 id="result-title">আবহাওয়া ও জমির যত্নে করণীয়</h2></div><span className="mode-pill">{result.ai.mode === 'ai_selection' ? 'AI দিয়ে সাজানো' : 'উৎসভিত্তিক তালিকা'}</span></div><WeatherOutlook weather={result.weather} district={options?.districts.find(d=>d.id===result.district_id)?.label_bn}/><p className="quiet">{result.review_status_bn}</p><p className="result-context">সহায়ক পর্যবেক্ষণ: {result.observations.length ? result.observations.map(x => options?.symptoms.find(s => s.id === x)?.label_bn).join(' · ') : 'দেওয়া হয়নি'}</p><div className="notice"><CircleHelp size={18}/><div><strong>রোগ নির্ণয় করা হয়নি</strong><p className="mode-detail">{result.ai.message_bn}</p></div></div>{(['now','prepare','watch'] as const).map(group=>result.advice.some(a=>(a.group||'watch')===group)&&<section key={group}><h3>{group==='now'?'এখন যা করবেন':group==='prepare'?'আগামী দিনের প্রস্তুতি':'যে বিষয়গুলো খেয়াল রাখবেন'}</h3><div className="advice-grid">{result.advice.filter(a=>(a.group||'watch')===group).map((a,i)=><article className="advice-card" key={a.id}><span className="advice-number">{bangla(i + 1)}</span><h3>{a.title_bn}</h3><p>{a.text_bn}</p><p className="applicability">প্রযোজ্যতা: {a.applicability_bn}</p><div className="card-sources">{a.source_ids.map(id => <a key={id} href={'#source-' + id}>তথ্যসূত্র <ArrowRight size={12}/></a>)}</div></article>)}</div></section>)}
-  <div className="expert"><Sprout size={24}/><div><h3>সরাসরি পরামর্শ কখন নেবেন?</h3>{result.next_steps_bn.map(t => <p key={t}>{t}</p>)}</div></div><div className="sources"><h3><BookOpen size={18}/> যে তথ্যের ভিত্তিতে নির্দেশনা</h3>{result.sources.map(s => <a className="source" id={'source-' + s.id} href={s.url} target="_blank" rel="noreferrer" key={s.id}><div><strong>{s.title}</strong><span>উৎস দেখা হয়েছে: {s.checked_on}</span></div><ExternalLink size={17}/></a>)}</div><details className="limitations"><summary>এই সেবার সীমাবদ্ধতা</summary><ul>{result.limitations_bn.map(t => <li key={t}>{t}</li>)}</ul><p>এটি প্রাথমিক সহায়ক সেবা। ছবি থেকে রোগ নির্ণয় বা গাছ সুস্থ থাকার নিশ্চয়তা দেওয়া হয় না।</p></details><button className="text-button back" onClick={() => { setResult(null); document.getElementById('form-heading')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}><ArrowLeft size={16}/> নতুন করে তথ্য দিন</button></section>}
+  {result && <section className="results" tabIndex={-1} ref={resultRef} aria-labelledby="result-title"><div className="result-top"><div><span className="eyebrow">আবহাওয়াভিত্তিক আগাম যত্ন</span><h2 id="result-title">আবহাওয়া ও জমির যত্নে করণীয়</h2></div><span className="mode-pill">{result.ai.mode === 'ai_selection' ? 'AI দিয়ে সাজানো' : 'উৎসভিত্তিক তালিকা'}</span></div><p className="result-context">দেখানো ফলের প্রসঙ্গ: {options?.districts.find(d=>d.id===submitted?.district)?.label_bn} · {options?.crops.find(c=>c.id===submitted?.crop)?.label_bn} · {options?.crops.find(c=>c.id===submitted?.crop)?.stages[submitted?.stage||'unknown']}</p>{submitted && (district!==submitted.district||crop!==submitted.crop||stage!==submitted.stage||JSON.stringify(selected)!==JSON.stringify(submitted.selected))&&<p className="pending-context" role="status">তথ্য বদলেছে। আগের প্রসঙ্গের ফল দেখানো হচ্ছে; নতুন ফল পেতে আবার পরামর্শ দেখুন।</p>}<WeatherOutlook weather={result.weather} district={options?.districts.find(d=>d.id===result.district_id)?.label_bn}/><p className="quiet">{result.review_status_bn}</p><p className="result-context">সহায়ক পর্যবেক্ষণ: {result.observations.length ? result.observations.map(x => options?.symptoms.find(s => s.id === x)?.label_bn).join(' · ') : 'দেওয়া হয়নি'}</p><div className="notice"><CircleHelp size={18}/><div><strong>{result.observations.length?'রোগ নির্ণয় করা হয়নি':'প্রসঙ্গভিত্তিক প্রাথমিক নির্দেশনা'}</strong><p className="mode-detail">{result.ai.message_bn}</p></div></div>{(['now','prepare','watch'] as const).map(group=>result.advice.some(a=>(a.group||'watch')===group)&&<section key={group}><h3>{group==='now'?'এখন যা করবেন':group==='prepare'?'আগামী দিনের প্রস্তুতি':'যে বিষয়গুলো খেয়াল রাখবেন'}</h3><div className="advice-grid">{result.advice.filter(a=>(a.group||'watch')===group).map((a,i)=><article className="advice-card" key={a.id}><span className="advice-number">{bangla(i + 1)}</span><h3>{a.title_bn}</h3><p>{a.text_bn}</p><p className="applicability">প্রযোজ্যতা: {a.applicability_bn}</p><div className="card-sources">{a.source_ids.map(id => <a key={id} href={'#source-' + id}>তথ্যসূত্র <ArrowRight size={12}/></a>)}</div></article>)}</div></section>)}
+  <div className="expert"><Sprout size={24}/><div><h3>সরাসরি পরামর্শ কখন নেবেন?</h3>{result.next_steps_bn.map(t => <p key={t}>{t}</p>)}</div></div><div className="sources"><h3><BookOpen size={18}/> যে তথ্যের ভিত্তিতে নির্দেশনা</h3>{result.sources.map(s => <a className="source" id={'source-' + s.id} href={s.url} target="_blank" rel="noreferrer" key={s.id}><div><strong>{s.title}</strong><span>উৎস দেখা হয়েছে: {s.checked_on}</span></div><ExternalLink size={17}/></a>)}</div><details className="limitations"><summary>এই সেবার সীমাবদ্ধতা</summary><ul>{result.limitations_bn.map(t => <li key={t}>{t}</li>)}</ul><p>পূর্বাভাস নিশ্চিত নয়। আপনার জমির অবস্থা মিলিয়ে সিদ্ধান্ত নিন।</p></details><button type="button" className="edit-context" onClick={() => { const form=document.getElementById('care');form?.scrollIntoView({block:'start'});document.getElementById('district')?.focus({preventScroll:true}); }}><ArrowLeft size={18}/> নতুন করে তথ্য দিন</button></section>}
   <FeatureOverview/><section className="bottom-note"><ShieldCheck size={22}/><p>অতিরিক্ত দাবি নয়, তথ্যের ভিত্তিতে পাশে থাকা।<span>ফসলসাথী এখন পরীক্ষামূলক পরামর্শ সেবা। কৃষি বিশেষজ্ঞের বিকল্প নয়।</span></p></section></main></ApplicationShell>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

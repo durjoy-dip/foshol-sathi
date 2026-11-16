@@ -11,6 +11,8 @@ export const features = [
 
 export default function ApplicationShell({ active, children }: { active: FeatureId; children: ReactNode }) {
   const previous = useRef(active);
+  const header = useRef<HTMLElement>(null);
+  useEffect(()=>{const update=()=>document.documentElement.style.setProperty('--header-height',`${header.current?.getBoundingClientRect().height||96}px`);const observer=new ResizeObserver(update);if(header.current)observer.observe(header.current);update();return()=>observer.disconnect();},[]);
   useEffect(() => {
     document.title = `${features.find(f => f.id === active)?.label} · ফসলসাথী`;
     if (previous.current !== active) {
@@ -26,7 +28,7 @@ export default function ApplicationShell({ active, children }: { active: Feature
       main?.focus();
       main?.scrollIntoView({ block: 'start' });
     }}>মূল বিষয়বস্তুতে যান</a>
-    <header className="app-header">
+    <header className="app-header" ref={header}>
       <a href="#" className="brand" aria-label="ফসলসাথী হোম">
         <span className="brand-mark"><Sprout size={22} aria-hidden="true" /></span>
         <span>ফসলসাথী</span>
