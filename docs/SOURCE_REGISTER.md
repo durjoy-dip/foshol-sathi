@@ -246,3 +246,68 @@ reports/phase86/. No reserved field image was inferred or used to tune threshold
 - Method: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0:
   https://heydamir.design/unslop . Attribution retained in delivery documentation,
   the shared stylesheet and public credits. See docs/PHASE91_DELIVERY.md.
+
+## Phase 9.1B — agricultural references and licensed photographs
+
+Canonical evidence and locators: `content/health_guidance.json`,
+`content/regional_calendars.json`, `content/disease_library.json`.
+Full inventory, coverage and exact source links: `docs/PHASE91B_DELIVERY.md`.
+
+- BAMIS official crop catalogue pages for potato (52), tomato (13) and Aman (74)
+  were read. Five PDF headers/month/stage rows were extracted: potato Dhaka
+  `2019/11/14/8853.pdf`, Aman Dhaka `2019/08/04/4333.pdf`, Aman Rangpur
+  `2019/08/04/4323.pdf`, tomato Dhaka `2023/03/16/26455.pdf`, tomato Rajshahi
+  `2023/03/16/26465.pdf`, all under `https://www.bamis.gov.bd/res/public/calendars/`.
+  District lists are crop/document-specific; tomato includes Kishoreganj in Dhaka,
+  unlike the reviewed potato/Aman documents. Summary facts and source links only;
+  no blanket redistribution licence or full PDF/image republication is assumed.
+- UMN, UConn, Maryland Extension and UC IPM sources provide narrow descriptions
+  and precautions. RRDI/Sri Lanka Department of Agriculture provides brown-spot,
+  false-smut and holistic observation descriptions. Existing BAMIS water guidance
+  is preserved. Original short Bangla paraphrases exclude chemical/nutrient doses,
+  foreign planting dates and unverified diagnosis. Referral is a safety template.
+- IRRI's disease index was readable, but linked Drive chapters were not available
+  as readable text; no unread chapter advice was used. BRRI disease catalogue and
+  indexed false-smut publication titles verify terminology only. The BRRI brown
+  spot training PDF returned an access challenge and was excluded as substantive
+  evidence. Some BRRI direct pages failed; indexed title verification is not a
+  claim of reading their full management publications.
+- Nine Commons original photographs, three per crop, have source crop/disease
+  captions, author and CC BY 3.0/3.0 US, CC BY-SA 3.0 or CC0 declarations checked.
+  Resize/WebP derivatives retain original licence and required attribution.
+  Rice photographs do not establish Aman-specific variety or seasonal validation.
+  New calendar-panel image: © কুউ পুলক, Munshiganj potato field, CC BY-SA 4.0:
+  https://commons.wikimedia.org/wiki/File:Potato_field_bd.jpg .
+  Public credit/licence inventory: `apps/web/public/licenses/DISEASE-IMAGES.txt`.
+  Original download links/hashes and derivative dimensions/hashes are recorded
+  in `reports/phase91b/image-acquisition.json` and `image-derivatives.json`.
+- One download returned 429; acquisition paused and later resumed slowly with
+  stop-on-429 handling. All included assets were successfully downloaded and
+  visually inspected. No AI-generated or training/holdout images were used.
+  No agricultural expert approval, photo endorsement or farmer benefit is claimed.
+
+## Phase 9.1C — distinct full-width hero photograph
+
+Ibrahim Husain Meraj, “Clear sky with paddy field in Bangladesh Agricultural
+University, Mymensingh”, publisher date 8 August 2014:
+https://commons.wikimedia.org/wiki/File:Clear_sky_with_paddy_field_in_Bangladesh_Agricultural_University,_Mymensingh.JPG .
+Original author/caption and CC BY-SA 4.0 checked on the file page:
+https://creativecommons.org/licenses/by-sa/4.0/ . Original download: 3,258,025 bytes.
+Local 640/1280/1920 WebP derivatives retain this licence; resize/compression and
+CSS display crops only. No generated edits. Exact download/hash/dimension receipt:
+`reports/phase91c/hero-provenance.json`; public attribution in `/licenses/HERO.txt`
+and the photography credit file. The photograph is illustrative, not current
+weather, a measured outcome or a farmer endorsement. Existing feature photos and
+all agricultural sources remain unchanged. See `docs/PHASE91C_DELIVERY.md`.
+### Phase 9.1D homepage photography
+
+- Hero: Hasib Dinar, [Green Trees and Meadow](https://www.pexels.com/photo/green-trees-and-meadow-16408959/), publisher location Dhaka, Bangladesh; [Pexels licence](https://www.pexels.com/license/).
+- Health panel: Salauddin.hossain, [Farmer is picking up the tares from paddy field](https://commons.wikimedia.org/wiki/File:Farmer_is_picking_up_the_tares_from_paddy_field.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Calendar panel: Balaram Mahalder, [Farmer of Bangladesh](https://commons.wikimedia.org/wiki/File:Farmer_of_Bangladesh.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Original pages/licences were inspected during this milestone. Resized/compressed
+WebP derivatives and responsive crops; no generated editing or watermark removal.
+Complete current homepage attribution is accessible through the footer link at
+`/licenses/PHOTOGRAPHY.txt`; scientific-library image/source credits remain visible.
+Hashes, download URLs, dimensions and sizes: `reports/phase91d/photography.json`.
+These illustrate agriculture; no pictured farmer is claimed as a user or endorser.

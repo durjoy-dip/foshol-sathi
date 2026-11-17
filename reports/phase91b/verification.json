@@ -1,0 +1,56 @@
+{
+  "milestone": "9.1B",
+  "recorded_at_utc": "2026-11-16T18:23:26.400527+00:00",
+  "python_baseline": 282,
+  "python_final": 493,
+  "python_final_seconds": 6.14,
+  "browser_full": 109,
+  "browser_groups": 17,
+  "browser_targeted_repeat": 22,
+  "widths": [
+    360,
+    390,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "production_build": "passed: TypeScript and Vite",
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "frontend_eslint": "not installed; existing TypeScript static check used",
+  "crop_health_records": {
+    "tomato": 6,
+    "potato": 5,
+    "aman": 5
+  },
+  "calendar_document_count": 5,
+  "calendar_district_counts": {
+    "tomato": 12,
+    "aman": 12,
+    "potato": 7
+  },
+  "reference_photo_count": 9,
+  "reference_photo_counts": {
+    "aman": 3,
+    "potato": 3,
+    "tomato": 3
+  },
+  "new_webp_bytes": 901996,
+  "image_hashes_verified": true,
+  "protected_files_unchanged": 130,
+  "weather_module_unchanged": true,
+  "old_api_paths_and_schemas_unchanged": true,
+  "api_evolution": "three additive routes; canonical OpenAPI and generated TS updated",
+  "image_classification": "disabled, not executed",
+  "reserved_images": "not opened",
+  "new_dependencies": false,
+  "agronomic_human_validation": false,
+  "notes": [
+    "Whole browser suite before last small refinements, followed by 22 targeted checks on final frontend",
+    "One targeted first-page failure during concurrent Vite rebuild; sequential rerun passed",
+    "Synchronous TestClient hang replaced by asynchronous ASGI transport test",
+    "Calendar partial coverage, tomato Rabi only; rice photographs not Aman-specific field validation"
+  ]
+}

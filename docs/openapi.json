@@ -5,6 +5,145 @@
     "version": "0.4.0"
   },
   "paths": {
+    "/api/v1/crop-health/options": {
+      "get": {
+        "summary": "Field Options",
+        "operationId": "field_options_api_v1_crop_health_options_get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "tomato",
+                "aman",
+                "potato"
+              ],
+              "type": "string",
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "growth_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "unknown",
+              "title": "Growth Stage"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/crop-health": {
+      "post": {
+        "summary": "Field Health",
+        "operationId": "field_health_api_v1_crop_health_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regional-calendar/{crop}": {
+      "get": {
+        "summary": "Field Calendar",
+        "operationId": "field_calendar_api_v1_regional_calendar__crop__get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "tomato",
+                "aman",
+                "potato"
+              ],
+              "type": "string",
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "district_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "District Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "summary": "Health",
@@ -643,6 +782,41 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HealthRequest": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "growth_stage": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Growth Stage",
+            "default": "unknown"
+          },
+          "symptoms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Symptoms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "crop",
+          "symptoms"
+        ],
+        "title": "HealthRequest"
       },
       "ImageStatus": {
         "properties": {

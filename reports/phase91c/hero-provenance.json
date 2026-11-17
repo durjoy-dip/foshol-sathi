@@ -1,0 +1,32 @@
+{
+  "source_page": "https://commons.wikimedia.org/wiki/File:Clear_sky_with_paddy_field_in_Bangladesh_Agricultural_University,_Mymensingh.JPG",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Clear_sky_with_paddy_field_in_Bangladesh_Agricultural_University%2C_Mymensingh.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+  "original_sha256": "e87ddd1ed5bb650149ff76dfaf833e2752c489f3877e0c5015b130deb51269b9",
+  "author": "Ibrahim Husain Meraj",
+  "location": "Bangladesh Agricultural University, Mymensingh, Bangladesh (publisher caption)",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "modifications": "Resize/WebP compression; responsive CSS crops. No generated edits. Derivatives retain CC BY-SA 4.0.",
+  "derivatives": [
+    {
+      "file": "bangladesh-landscape-640.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 24836,
+      "sha256": "d43b62d282c9a9c285d0616efea233d9934bf86489b5d9b0fa9f282d7c441396"
+    },
+    {
+      "file": "bangladesh-landscape-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 69816,
+      "sha256": "701f80818252aba8eea7626be41b8f1b2f2c702d1a3049607f36ab1a26747ca3"
+    },
+    {
+      "file": "bangladesh-landscape-1920.webp",
+      "width": 1920,
+      "height": 1440,
+      "bytes": 132842,
+      "sha256": "2dcd94e473bbdba498b9b924019995641e53baf00346fe43e53060e12677d115"
+    }
+  ]
+}

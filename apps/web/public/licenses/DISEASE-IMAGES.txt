@@ -1,0 +1,70 @@
+Brown spot / aman
+Donald Groth, Louisiana State University AgCenter, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Cochliobolus_miyabeanus.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: rice-brown.webp SHA256: d4eb31addad7c147840da015d276236b68f2fcafc5a9e0054d9af4edec051f38
+
+Bacterial leaf blight / aman
+Donald Groth, Louisiana State University AgCenter, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Bacterial_blight_of_rice.jpeg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: rice-blight.webp SHA256: 637b8e09260f98e5bc4a294f34a36420fa8f35a0a54a496d4ac78622db58d1e0
+
+False smut / aman
+Aciculo
+Source: https://commons.wikimedia.org/wiki/File:Rice_false_smut.jpg
+Licence: https://creativecommons.org/licenses/by-sa/3.0/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: rice-smut.webp SHA256: acf0d4cea8eec2766b297bc8d2aa1b70ec4002b6fb2e0aee995afeb05d15bd71
+
+Common scab / potato
+Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Common_scab_on_potato.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: potato-scab.webp SHA256: 47d9d0a4f4c4832fce9848801a931280d1b86f3d38eaacf13873f32a179ce454
+
+Potato leafroll / potato
+William M. Brown Jr., Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Potato_Leaf_Roll_Virus_UGA5356842.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: potato-roll.webp SHA256: 19b7e5b5aa39279c68800fc895eed314f262c101b980dcabb322e131047a1f1d
+
+Late blight / potato
+Howard F. Schwartz, Colorado State University, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Late_blight_on_potato_leaf_2.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: potato-blight.webp SHA256: ce3cb83a84f3668b3f29fc130bcf02e69b6d29803dff3e25bcae151b6e5a9c1a
+
+Early blight / tomato
+Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: tomato-early.webp SHA256: fe28039f54d0943d54072dd800c004f65e6aa83ae7b35cf36160b164856178d7
+
+Late blight / tomato
+Scot Nelson
+Source: https://commons.wikimedia.org/wiki/File:Tomato_late_blight_epidemic_2_(5816739916).jpg
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: tomato-blight.webp SHA256: 7669dbcbfe5cd764d1160b56043ffa5be7288b56ebd829e70ad8ff7cb52ce79d
+
+Septoria leaf spot / tomato
+Wolan268
+Source: https://commons.wikimedia.org/wiki/File:Tomato_septoria_leaf_spot_3047.jpg
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
+Resized and WebP-compressed; no generative edits; same licence retained.
+File: tomato-septoria.webp SHA256: ddf84cb7218bb97083d565f1123abf0d61a376d46533e2a1fe453bc1b5a0867f
+
+Calendar panel: Potato field of Munshiganj, Bangladesh
+© কুউ পুলক, CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Potato_field_bd.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Resized and WebP-compressed; derivative retains CC BY-SA 4.0.
+
+Small -480 WebP variants of potato-roll, rice-brown and calendar-field retain the respective original licences and attribution above.

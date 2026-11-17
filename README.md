@@ -1,5 +1,16 @@
 # ফসলসাথী — Foshol Sathi
 
+Phase 9.1C separates the photographic homepage from the dedicated weather
+workflow at `/#/weather`, refines navigation and adds contextual crop-health
+questions and calendar-only district filtering. Legacy `/#care` remains supported.
+[Delivery, previews and manual checks](docs/PHASE91C_DELIVERY.md).
+
+Phase 9.1B adds district-free crop-health precautions, verified partial regional
+calendars and **nine educational disease photographs** across tomato, Aman rice
+and potato. [Coverage, sources, licences and manual checks](docs/PHASE91B_DELIVERY.md).
+Calendar coverage is crop-specific: tomato 12 districts, Aman 12, potato 7;
+unsupported regions have no Dhaka fallback. Image classification remains disabled.
+
 Phase 9.1A corrects fixed navigation, shared district search, retained advisory
 results and weather failure handling. [Delivery and manual checks](docs/PHASE91A_DELIVERY.md).
 [64-district weather audit](reports/phase91a/DISTRICT_WEATHER.md): 41 available,
@@ -143,3 +154,9 @@ following the requested access policy. No field comparison was run. See the
 [source-label review](docs/PHASE2_LABEL_AUDIT.md), and
 [structured access log](reports/phase2_access.json). Phase 3 supersedes that data
 access blocker with actual local evaluation; diagnostic release remains disabled.
+### Phase 9.1D
+
+Compact mobile navigation, refreshed licensed homepage photography, centralized
+credits, submitted-district emphasis, shared feature icons, exact route titles
+and Bengali copy refinements are documented in
+[the Phase 9.1D delivery report](docs/PHASE91D_DELIVERY.md).

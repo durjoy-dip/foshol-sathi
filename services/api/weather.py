@@ -150,7 +150,7 @@ def validate(payload, district_id, now, start_override=None):
         if start_override
         else None,
         source_url="https://api.met.no/weatherapi/locationforecast/2.0/",
-        note_bn="জেলার রেফারেন্স স্থানের আনুমানিক পূর্বাভাস; মাঠের মাপ নয়। অসম্পূর্ণ সময়কাল আলাদা দেখানো হয়েছে।",
+        note_bn="জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
     )
 
 

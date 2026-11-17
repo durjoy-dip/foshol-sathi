@@ -1,0 +1,112 @@
+[
+  {
+    "id": "rice-brown",
+    "page": "https://commons.wikimedia.org/wiki/File:Cochliobolus_miyabeanus.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cochliobolus_miyabeanus.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "061bbcd7054f14219b3e101a257032c124771a9e791fdcfd4bbc345333a395f3",
+    "file": "rice-brown.webp",
+    "bytes": 47958,
+    "sha256": "d4eb31addad7c147840da015d276236b68f2fcafc5a9e0054d9af4edec051f38",
+    "width": 960,
+    "height": 502
+  },
+  {
+    "id": "rice-blight",
+    "page": "https://commons.wikimedia.org/wiki/File:Bacterial_blight_of_rice.jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bacterial_blight_of_rice.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "882493d1f2097784abd947a377f4d1335e745f5f886082cdecef307e50918ac5",
+    "file": "rice-blight.webp",
+    "bytes": 109072,
+    "sha256": "637b8e09260f98e5bc4a294f34a36420fa8f35a0a54a496d4ac78622db58d1e0",
+    "width": 960,
+    "height": 668
+  },
+  {
+    "id": "rice-smut",
+    "page": "https://commons.wikimedia.org/wiki/File:Rice_false_smut.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Rice_false_smut.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "51d54a82685be8d73c5a66d69c90e6b2af46de7a08866ac6ac4e3bf6fb1c10a2",
+    "file": "rice-smut.webp",
+    "bytes": 31238,
+    "sha256": "acf0d4cea8eec2766b297bc8d2aa1b70ec4002b6fb2e0aee995afeb05d15bd71",
+    "width": 890,
+    "height": 720
+  },
+  {
+    "id": "potato-scab",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_scab_on_potato.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Common_scab_on_potato.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "8f80e6b8dfac20c1d7ae4d86067776f651039944d5d70fca3c635057060e5439",
+    "file": "potato-scab.webp",
+    "bytes": 70868,
+    "sha256": "47d9d0a4f4c4832fce9848801a931280d1b86f3d38eaacf13873f32a179ce454",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "id": "potato-roll",
+    "page": "https://commons.wikimedia.org/wiki/File:Potato_Leaf_Roll_Virus_UGA5356842.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Potato_Leaf_Roll_Virus_UGA5356842.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "5c7cbc185737e056164ff6354ddeb141bb3731699b4c13b2696128f59dee98fe",
+    "file": "potato-roll.webp",
+    "bytes": 86844,
+    "sha256": "19b7e5b5aa39279c68800fc895eed314f262c101b980dcabb322e131047a1f1d",
+    "width": 960,
+    "height": 635
+  },
+  {
+    "id": "potato-blight",
+    "page": "https://commons.wikimedia.org/wiki/File:Late_blight_on_potato_leaf_2.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Late_blight_on_potato_leaf_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "8f838fce7ea5b00f55a5ae2788e8e1c814ceba5624cd39692a79f98e40a4d560",
+    "file": "potato-blight.webp",
+    "bytes": 43176,
+    "sha256": "ce3cb83a84f3668b3f29fc130bcf02e69b6d29803dff3e25bcae151b6e5a9c1a",
+    "width": 960,
+    "height": 603
+  },
+  {
+    "id": "tomato-septoria",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_septoria_leaf_spot_3047.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tomato_septoria_leaf_spot_3047.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "2302abeb4142ebbddedd59f44fa724b415710bc68759d781789ab5bc8613a11e",
+    "file": "tomato-septoria.webp",
+    "bytes": 26988,
+    "sha256": "ddf84cb7218bb97083d565f1123abf0d61a376d46533e2a1fe453bc1b5a0867f",
+    "width": 960,
+    "height": 540
+  },
+  {
+    "id": "tomato-blight",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_epidemic_2_(5816739916).jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Tomato_late_blight_epidemic_2_%285816739916%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "8e919457090a519d5737c96839ee3d9b1e03d996d1582de2f01f458eccb92ba7",
+    "file": "tomato-blight.webp",
+    "bytes": 178818,
+    "sha256": "7669dbcbfe5cd764d1160b56043ffa5be7288b56ebd829e70ad8ff7cb52ce79d",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "id": "tomato-early",
+    "page": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Alternaria_solani_-_leaf_lesions.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "db66ba3bb1b19b14f766d9d29ad46ee7cb3feccbb3eab02aff36de32e856251f",
+    "file": "tomato-early.webp",
+    "bytes": 41852,
+    "sha256": "fe28039f54d0943d54072dd800c004f65e6aa83ae7b35cf36160b164856178d7",
+    "width": 720,
+    "height": 720
+  },
+  {
+    "id": "calendar-field",
+    "page": "https://commons.wikimedia.org/wiki/File:Potato_field_bd.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Potato_field_bd.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "3d755662938c5ad4d507fda8d55bfb9ba512333934adf72adff6350e2c91dc45",
+    "file": "calendar-field.webp",
+    "bytes": 178780,
+    "sha256": "7f2a932056b2ff6917a2c69ccc583a69b017a1c7e0175940613941202545291a",
+    "width": 960,
+    "height": 720
+  }
+]

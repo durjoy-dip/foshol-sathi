@@ -24,6 +24,12 @@ from starlette.formparsers import MultiPartException
 
 from ml.common import decode
 from services.api.advisory import advise, load_knowledge
+from services.api.field_reference import (
+    HealthRequest,
+    health_options,
+    health_response,
+    regional_calendar,
+)
 from services.api.registry import CROPS, CropId, CropRegistryEntry
 from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
 
@@ -224,6 +230,25 @@ def create_app(settings=None):
     async def validation_error(request, exc):
         return error(422, "invalid_input")
 
+
+    @app.get("/api/v1/crop-health/options")
+    async def field_options(crop: CropId, growth_stage: str = "unknown"):
+        try:
+            return {"symptoms": health_options(crop, growth_stage)}
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Unsupported growth stage")
+
+    @app.post("/api/v1/crop-health")
+    async def field_health(data: HealthRequest):
+        return health_response(data)
+
+    @app.get("/api/v1/regional-calendar/{crop}")
+    async def field_calendar(crop: CropId, district_id: str):
+        try:
+            return regional_calendar(crop, district_id)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Unsupported district")
+
     @app.get("/healthz")
     async def health():
         return {"status": "ok"}
@@ -387,8 +412,8 @@ def create_app(settings=None):
                     "পূর্বাভাস ও আপনার মাঠের অবস্থা না মিললে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।",
                 ],
                 limitations_bn=[
-                    "পূর্বাভাস জেলার রেফারেন্স স্থানের; আপনার মাঠের সরাসরি মাপ নয়।",
-                    "পূর্বাভাস অনিশ্চিত; তথ্য আংশিক বা অনুপলব্ধ হতে পারে।",
+                    "পূর্বাভাস জেলার নির্দিষ্ট স্থানের; আপনার জমিতে মাপা আবহাওয়া নয়।",
+                    "পূর্বাভাস অনিশ্চিত; সব সময়ের তথ্য নাও পাওয়া যেতে পারে।",
                     "করণীয় আপনার দেওয়া ফসল ও বৃদ্ধির ধাপের ভিত্তিতে; জমির অবস্থা মিলিয়ে দেখুন।",
                     "প্রাথমিক নির্দেশনা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
                 ] + (["লক্ষণ থেকে রোগ, পোকা বা পুষ্টির ঘাটতি নিশ্চিত করা হয় না।"] if data.symptoms else []),

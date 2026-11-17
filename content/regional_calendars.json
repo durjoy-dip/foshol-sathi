@@ -1,0 +1,126 @@
+[
+  {
+    "crop": "potato",
+    "region_bn": "ঢাকা",
+    "district_ids": [
+      "dhaka",
+      "tangail",
+      "gazipur",
+      "munshiganj",
+      "manikganj",
+      "narayanganj",
+      "narsingdi"
+    ],
+    "source_url": "https://www.bamis.gov.bd/res/public/calendars/2019/11/14/8853.pdf",
+    "source_title": "BAMIS / DAE আঞ্চলিক ফসল আবহাওয়া পঞ্জিকা",
+    "page": 1,
+    "period_bn": "অক্টোবর–জানুয়ারি",
+    "stages_bn": [
+      "অঙ্কুরোদগম",
+      "চারা",
+      "অঙ্গজ বৃদ্ধি",
+      "কন্দ গঠন ও বড় হওয়া",
+      "পরিপক্বতা ও সংগ্রহ"
+    ],
+    "evidence_locator": "Page header lists districts; month row and crop-stage row. Regional spans, not exact farm activity dates.",
+    "review_status": "উৎসের শিরোনাম, মাস ও ধাপ যাচাই; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  },
+  {
+    "crop": "aman",
+    "region_bn": "ঢাকা",
+    "district_ids": [
+      "dhaka",
+      "tangail",
+      "gazipur",
+      "munshiganj",
+      "manikganj",
+      "narayanganj",
+      "narsingdi"
+    ],
+    "source_url": "https://www.bamis.gov.bd/res/public/calendars/2019/08/04/4333.pdf",
+    "source_title": "BAMIS / DAE আঞ্চলিক ফসল আবহাওয়া পঞ্জিকা",
+    "page": 1,
+    "period_bn": "জুন–নভেম্বর",
+    "stages_bn": [
+      "চারা ও রোপণ",
+      "কুশি গজানো",
+      "শীষ বের হওয়া ও ফুল",
+      "দানা গঠন",
+      "পরিপক্বতা ও কর্তন"
+    ],
+    "evidence_locator": "Page header lists districts; month row and crop-stage row. Regional spans, not exact farm activity dates.",
+    "review_status": "উৎসের শিরোনাম, মাস ও ধাপ যাচাই; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  },
+  {
+    "crop": "aman",
+    "region_bn": "রংপুর",
+    "district_ids": [
+      "rangpur",
+      "kurigram",
+      "gaibandha",
+      "lalmonirhat",
+      "nilphamari"
+    ],
+    "source_url": "https://www.bamis.gov.bd/res/public/calendars/2019/08/04/4323.pdf",
+    "source_title": "BAMIS / DAE আঞ্চলিক ফসল আবহাওয়া পঞ্জিকা",
+    "page": 1,
+    "period_bn": "জুন–অক্টোবর",
+    "stages_bn": [
+      "চারা ও রোপণ",
+      "কুশি গজানো",
+      "শীষ বের হওয়া ও ফুল",
+      "দানা গঠন",
+      "পরিপক্বতা ও কর্তন"
+    ],
+    "evidence_locator": "Page header lists districts; month row and crop-stage row. Regional spans, not exact farm activity dates.",
+    "review_status": "উৎসের শিরোনাম, মাস ও ধাপ যাচাই; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  },
+  {
+    "crop": "tomato",
+    "region_bn": "ঢাকা",
+    "district_ids": [
+      "dhaka",
+      "tangail",
+      "gazipur",
+      "munshiganj",
+      "manikganj",
+      "narayanganj",
+      "narsingdi",
+      "kishoreganj"
+    ],
+    "source_url": "https://www.bamis.gov.bd/res/public/calendars/2023/03/16/26455.pdf",
+    "source_title": "BAMIS / DAE আঞ্চলিক ফসল আবহাওয়া পঞ্জিকা",
+    "page": 1,
+    "period_bn": "রবি মৌসুম: সেপ্টেম্বর–ফেব্রুয়ারি",
+    "stages_bn": [
+      "অঙ্কুরোদগম ও চারা রোপণ",
+      "অঙ্গজ বৃদ্ধি",
+      "ফুল ও ফল ধারণ",
+      "ফসল সংগ্রহ"
+    ],
+    "evidence_locator": "Page header lists districts; month row and crop-stage row. Regional spans, not exact farm activity dates.",
+    "review_status": "উৎসের শিরোনাম, মাস ও ধাপ যাচাই; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  },
+  {
+    "crop": "tomato",
+    "region_bn": "রাজশাহী",
+    "district_ids": [
+      "rajshahi",
+      "chapainababganj",
+      "naogaon",
+      "natore"
+    ],
+    "source_url": "https://www.bamis.gov.bd/res/public/calendars/2023/03/16/26465.pdf",
+    "source_title": "BAMIS / DAE আঞ্চলিক ফসল আবহাওয়া পঞ্জিকা",
+    "page": 1,
+    "period_bn": "রবি মৌসুম: নভেম্বর–এপ্রিল",
+    "stages_bn": [
+      "অঙ্কুরোদগম ও চারা রোপণ",
+      "অঙ্গজ বৃদ্ধি",
+      "ফুল ও ফল ধারণ",
+      "ফসল সংগ্রহ"
+    ],
+    "evidence_locator": "Page header lists districts; month row and crop-stage row. Regional spans, not exact farm activity dates.",
+    "review_status": "উৎসের শিরোনাম, মাস ও ধাপ যাচাই; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+  }
+]

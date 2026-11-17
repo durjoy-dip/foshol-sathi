@@ -1,8 +1,9 @@
+import {openNavigation} from './navigation-helper';
 import {selectDistrict} from './district-helper';
 import {test,expect} from '@playwright/test';
 test('assistant inherits district, answers Bangla and retains follow-up',async({page},info)=>{
- await page.goto('/');await selectDistrict(page,'#district','dhaka');
- await page.getByRole('banner').getByRole('link',{name:'কৃষি সহায়ক',exact:true}).click();
+ await page.goto('/#/weather');await selectDistrict(page,'#district','dhaka');
+ await openNavigation(page);await page.getByRole('banner').getByRole('link',{name:'কৃষি সহায়ক',exact:true}).click();
  await expect(page.getByRole('heading',{name:'কৃষি সহায়ক',exact:true})).toBeVisible();
  await expect(page.getByLabel('আপনার জেলা',{exact:true})).toHaveValue('ঢাকা');
  await page.getByLabel('আপনার প্রশ্ন লিখুন').fill('আগামীকাল বৃষ্টি হলে কী করব?');

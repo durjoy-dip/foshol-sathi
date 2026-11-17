@@ -1,3 +1,4 @@
+import {openNavigation} from './navigation-helper';
 import {test,expect} from '@playwright/test';
 import {selectDistrict} from './district-helper';
 
@@ -14,11 +15,11 @@ test('all 64 districts, Bengali variants, exact match, IME, Enter and no matches
 });
 
 for(const width of [360,390,768,1024,1280,1440,1920])test(`fixed navigation and feature top at ${width}`,async({page},info)=>{
- await page.setViewportSize({width,height:1000});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+ await page.setViewportSize({width,height:1000});await page.goto('/#/weather');await page.evaluate(()=>document.fonts.ready);
  const header=page.locator('.app-header');expect(await header.evaluate(e=>getComputedStyle(e).position)).toBe('fixed');
  for(const route of ['#/assistant','#/health','#/calendar']){await page.goto('/'+route);await expect(page.locator('h1')).toBeVisible();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);expect((await page.locator('h1').boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  await page.goBack();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);await page.goForward();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
- await page.getByRole('navigation').getByRole('link').first().click();await expect(page.locator('#care')).toBeFocused();expect((await page.locator('#care').boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height);
+ await openNavigation(page);await page.getByRole('navigation').getByRole('link').first().click();await expect(page.getByRole('heading',{name:'আবহাওয়া ও ফসলের যত্ন',exact:true})).toBeVisible();expect((await page.locator('#care').boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height);
  await page.screenshot({path:info.outputPath(`fixed-${width}.png`)});
 });
 
@@ -29,9 +30,9 @@ test('retained results, edits, error and late-response isolation',async({page})=
  let fail=false;let delayed=false;
  await page.route('**/api/v1/analyze',async route=>{const district=route.request().postData()?.includes('rajshahi')?'rajshahi':'dhaka';if(delayed)await new Promise(r=>setTimeout(r,900));if(fail)await route.fulfill({status:503,json:{error:{message_bn:'পরীক্ষার সংযোগ ব্যর্থ'}}});else await route.fulfill({json:{...base,district_id:district,weather:{status:'unavailable'}}});});
  const submit=page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'});await submit.click();await expect(page.locator('.results')).toBeVisible();
- await selectDistrict(page,'#district','rajshahi');await expect(page.locator('.pending-context')).toBeVisible();await expect(page.locator('.results .weather')).toContainText('ঢাকা');
- fail=true;await submit.click();await expect(page.getByRole('alert')).toContainText('পরীক্ষার');await expect(page.locator('.results .weather')).toContainText('ঢাকা');
- fail=false;delayed=true;await submit.click();await selectDistrict(page,'#district','feni');await page.waitForTimeout(1000);await expect(page.locator('.results .weather')).toContainText('ঢাকা');
+ await selectDistrict(page,'#district','rajshahi');await expect(page.locator('.pending-context')).toBeVisible();await expect(page.locator('.results .weather')).toContainText('ঢাকা');await expect(page.locator('.submitted-context strong')).toHaveText('জেলা: ঢাকা');
+ fail=true;await submit.click();await expect(page.getByRole('alert')).toContainText('পরীক্ষার');await expect(page.locator('.results .weather')).toContainText('ঢাকা');await expect(page.locator('.submitted-context strong')).toHaveText('জেলা: ঢাকা');
+ fail=false;delayed=true;await submit.click();await selectDistrict(page,'#district','feni');await page.waitForTimeout(1000);await expect(page.locator('.results .weather')).toContainText('ঢাকা');await expect(page.locator('.submitted-context strong')).toHaveText('জেলা: ঢাকা');
  delayed=false;await selectDistrict(page,'#district','rajshahi');await submit.click();await expect(page.locator('.results .weather')).toContainText('রাজশাহী');await expect(page.locator('.pending-context')).toHaveCount(0);
  await page.getByRole('button',{name:'নতুন করে তথ্য দিন'}).click();await expect(page.locator('#district')).toBeFocused();await expect(page.locator('#district')).toHaveValue('রাজশাহী');expect((await page.locator('#district').boundingBox())!.y).toBeGreaterThan((await page.locator('.app-header').boundingBox())!.height);
 });

@@ -1,0 +1,93 @@
+[
+  {
+    "file": "calendar-field-480.webp",
+    "bytes": 46058,
+    "sha256": "f6e1e3312286f3ac3bd978afa4ae4e486bfd6515cca28bdabf5914cc4d700a87",
+    "width": 480,
+    "height": 360
+  },
+  {
+    "file": "tomato-blight.webp",
+    "bytes": 178818,
+    "sha256": "7669dbcbfe5cd764d1160b56043ffa5be7288b56ebd829e70ad8ff7cb52ce79d",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "potato-blight.webp",
+    "bytes": 43176,
+    "sha256": "ce3cb83a84f3668b3f29fc130bcf02e69b6d29803dff3e25bcae151b6e5a9c1a",
+    "width": 960,
+    "height": 603
+  },
+  {
+    "file": "potato-roll.webp",
+    "bytes": 86844,
+    "sha256": "19b7e5b5aa39279c68800fc895eed314f262c101b980dcabb322e131047a1f1d",
+    "width": 960,
+    "height": 635
+  },
+  {
+    "file": "rice-brown-480.webp",
+    "bytes": 11048,
+    "sha256": "d142aa29b082af8ec45c75c76368bb851a4352b0d8549add90e0488d14cfee78",
+    "width": 480,
+    "height": 251
+  },
+  {
+    "file": "rice-brown.webp",
+    "bytes": 47958,
+    "sha256": "d4eb31addad7c147840da015d276236b68f2fcafc5a9e0054d9af4edec051f38",
+    "width": 960,
+    "height": 502
+  },
+  {
+    "file": "potato-roll-480.webp",
+    "bytes": 29296,
+    "sha256": "b090d0a1ad1373798a6a1d6930da4ae3e17f12e977cb844c5ab49bcaeaea0c83",
+    "width": 480,
+    "height": 318
+  },
+  {
+    "file": "calendar-field.webp",
+    "bytes": 178780,
+    "sha256": "7f2a932056b2ff6917a2c69ccc583a69b017a1c7e0175940613941202545291a",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "file": "potato-scab.webp",
+    "bytes": 70868,
+    "sha256": "47d9d0a4f4c4832fce9848801a931280d1b86f3d38eaacf13873f32a179ce454",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "tomato-septoria.webp",
+    "bytes": 26988,
+    "sha256": "ddf84cb7218bb97083d565f1123abf0d61a376d46533e2a1fe453bc1b5a0867f",
+    "width": 960,
+    "height": 540
+  },
+  {
+    "file": "rice-smut.webp",
+    "bytes": 31238,
+    "sha256": "acf0d4cea8eec2766b297bc8d2aa1b70ec4002b6fb2e0aee995afeb05d15bd71",
+    "width": 890,
+    "height": 720
+  },
+  {
+    "file": "rice-blight.webp",
+    "bytes": 109072,
+    "sha256": "637b8e09260f98e5bc4a294f34a36420fa8f35a0a54a496d4ac78622db58d1e0",
+    "width": 960,
+    "height": 668
+  },
+  {
+    "file": "tomato-early.webp",
+    "bytes": 41852,
+    "sha256": "fe28039f54d0943d54072dd800c004f65e6aa83ae7b35cf36160b164856178d7",
+    "width": 720,
+    "height": 720
+  }
+]

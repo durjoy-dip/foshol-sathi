@@ -138,3 +138,64 @@ html{scroll-padding-top:calc(var(--header-height) + 20px)}
 .edit-context{display:inline-flex;align-items:center;gap:12px;min-height:52px;border:2px solid var(--forest);border-radius:4px;padding:12px 20px;background:var(--ivory);color:var(--forest);font:inherit;cursor:pointer}
 @media(min-width:768px){:root{--header-height:152px}}
 @media(min-width:901px){:root{--header-height:96px}}
+/* Phase 9.1B: Unslop editorial directory; photographs carry the content. */
+.primary-feature{display:grid;grid-template-columns:1fr 1fr;margin-bottom:32px}
+.primary-feature .feature-climate-copy{align-content:center}
+.editorial-features{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px}
+.editorial-features article{border-top:1px solid var(--line);padding-top:24px}
+.editorial-features figure{margin:0 0 16px}.editorial-features img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;height:auto;border-radius:4px}
+.editorial-features figcaption{font-size:14px;line-height:1.8;margin-top:8px}.editorial-features figcaption a{display:inline-flex;align-items:center;min-height:48px;color:var(--secondary)}
+.editorial-features h3{margin:8px 0;font-size:26px}.editorial-features h3 a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;text-decoration:none;color:var(--forest)}
+.editorial-features p{margin:0;color:var(--secondary)}
+.reference-page{max-width:1100px!important}.reference-entry{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:32px 0;border-top:1px solid var(--line)}
+.reference-entry figure{margin:0}.reference-entry img{display:block;width:100%;height:auto;object-fit:contain}.reference-entry figcaption{font-size:14px;line-height:1.8;margin-top:12px;overflow-wrap:anywhere}.reference-entry figcaption span{display:block}
+.reference-entry h2{margin:0;font-size:26px}.reference-entry a{display:inline-flex;align-items:center;min-height:48px}.health-guidance{padding:24px 0;border-bottom:1px solid var(--line)}
+@media(min-width:768px) and (max-width:1200px){.app-header{flex-wrap:wrap;padding-top:12px;gap:0}.primary-nav{width:100%;justify-content:space-between;gap:12px}.primary-nav a{font-size:15px}}
+@media(max-width:767px){.primary-nav a:last-child{grid-column:1/-1}.primary-feature,.editorial-features,.reference-entry{grid-template-columns:1fr}.primary-feature{gap:0}.editorial-features{gap:32px}.reference-entry{gap:20px}.editorial-features h3{font-size:24px}}
+
+@media(max-width:767px){:root{--header-height:252px}}
+/* Phase 9.1C — Unslop: retain the field/bulletin identity, quiet rectangular chrome. */
+html{overflow-y:scroll;scrollbar-gutter:stable}
+:root{--header-height:72px}
+.app-header{height:72px;min-height:72px;flex-wrap:nowrap;padding-block:0;gap:20px}
+.app-header .brand{font-size:25px;min-height:48px}.app-header .brand-mark{width:32px;height:32px}
+.primary-nav{width:auto;display:flex;gap:6px;margin:0;justify-content:flex-start}
+.primary-nav a{border:1px solid transparent;border-radius:2px;padding:8px 10px;min-height:48px;font-size:15px;font-weight:400;line-height:1.5}
+.primary-nav a[aria-current=page]{border:1px solid var(--lime);font-weight:400}
+.primary-nav a:hover{border-color:#779a78;background:#204e38}
+.app-main.landing-page{width:100%;max-width:none}
+.landing-page .feature-overview{width:min(1280px,calc(100% - 64px));margin:auto;border-top:0}
+.landscape-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:560px;padding:48px max(32px,calc((100% - 1280px)/2));overflow:hidden}
+.landscape-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 55%;z-index:-1}
+.landscape-copy{max-width:570px;padding:28px;background:rgba(10,38,27,.88);color:#fffef8}
+.landscape-copy h1{font-size:clamp(36px,3.8vw,56px);line-height:1.5;margin:0 0 16px;color:inherit;font-weight:500}
+.landscape-copy p{font-size:18px;line-height:1.9;margin:0;color:inherit}
+.photo-credit{position:absolute!important;bottom:12px;left:12px;right:auto;max-width:calc(100% - 24px);padding:4px 12px!important;background:rgba(10,38,27,.94);color:#fffef8!important;font-size:13px!important;line-height:1.7;z-index:1;overflow-wrap:anywhere}
+.photo-credit a{color:#fffef8!important;font-size:13px!important;min-height:44px!important;display:inline-flex!important;align-items:center}
+.landscape-hero>.photo-credit{left:max(16px,calc((100% - 1280px)/2));bottom:12px}
+.feature-overview figure{position:relative;margin:0}
+.editorial-features article{background:var(--forest);border:0;border-radius:4px;overflow:hidden;padding:0;color:var(--ivory)}
+.editorial-features figure{margin:0}.editorial-features img{border-radius:0}
+.editorial-features article>div{padding:24px}
+.editorial-features h3 a{color:var(--ivory)}.editorial-features h3 svg{color:var(--lime)}
+.editorial-features p{color:#e0e7d9}
+.editorial-features :focus-visible{outline-color:var(--lime)}
+.weather-page{padding-top:24px}.weather-page>h1{font-size:32px;margin:0 0 20px}
+.weather-page .advisory-layout{display:block;border-top:0;padding-top:0;max-width:800px;margin:auto}
+.weather-page .advisory-introduction{display:none}
+.health-context{border-left:3px solid var(--leaf);padding:16px;margin:24px 0;background:#edf1df}
+.health-context label{display:block;margin-bottom:8px}.health-context select{width:100%;min-height:52px;padding:12px;font:inherit;border:1px solid #7a8c7c;border-radius:4px;background:var(--surface)}
+.calendar-period{padding:20px;border-left:4px solid var(--leaf);background:#edf1df;margin:24px 0}
+.calendar-period span,.calendar-period strong{display:block}.calendar-period strong{font-size:26px;font-weight:500;color:var(--forest);margin-top:8px}
+.health-disclosure{border-left:3px solid var(--leaf);padding:12px 16px}.health-escalation{padding:16px 0}
+@media(max-width:1200px) and (min-width:768px){:root{--header-height:128px}.app-header{height:128px;min-height:128px;flex-wrap:wrap;align-content:center;gap:4px;padding-block:8px}.primary-nav{width:100%;justify-content:space-between}.primary-nav a{padding:8px;font-size:15px}.app-header .brand{min-height:40px}}
+@media(max-width:767px){:root{--header-height:236px}.app-header{height:236px;min-height:236px;flex-wrap:wrap;align-content:center;gap:0;padding-top:8px;padding-bottom:8px}.app-header .brand{min-height:48px}.primary-nav{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:4px}.primary-nav a{font-size:15px;padding:6px 8px;min-height:48px}.primary-nav a:last-child{grid-column:1/-1}.landing-page .feature-overview{width:calc(100% - 32px)}.landscape-hero{min-height:520px;padding:24px 16px 104px;align-items:center}.landscape-copy{padding:20px}.landscape-copy h1{font-size:36px}.landscape-copy p{font-size:17px}.landscape-hero>img{object-position:62% 50%}.photo-credit{font-size:12px!important;bottom:8px;left:8px;max-width:calc(100% - 16px);padding:0 8px!important}.photo-credit a{font-size:12px!important}.editorial-features article>div{padding:20px}.weather-page>h1{font-size:28px}.calendar-period strong{font-size:23px}}
+
+.primary-nav a[aria-current=page]:hover{border-color:var(--lime)}
+
+/* Phase 9.1D: compact disclosure navigation and shared title hierarchy. */
+.menu-toggle{display:none}.feature-icon{flex:none;vertical-align:middle;margin-right:12px;stroke-width:1.5}
+.app-main h1{display:flex;align-items:center;gap:0}.feature-climate h3{display:flex;align-items:center}.editorial-features h3 a{justify-content:flex-start}.editorial-features h3 a>svg:last-child{margin-left:auto}.editorial-features .feature-icon{margin-right:0}
+.submitted-context{display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 24px;margin:24px 0;background:#edf1dc;border-left:4px solid #357a45;color:#123d2d}.submitted-context strong{font-size:26px;font-weight:500;flex-basis:100%}.submitted-context span{font-size:18px}
+.landscape-hero>img{object-position:50% 52%}.landscape-copy{max-width:560px}.landscape-copy p{line-height:1.9}
+@media(max-width:767px){.app-header{height:64px;min-height:64px;padding:8px 16px;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:16px}.app-header .brand{margin:0}.menu-toggle{display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;background:transparent;border:1px solid transparent;color:#d5e85b;border-radius:2px;padding:0}.menu-toggle:focus-visible{outline:2px solid #d5e85b;outline-offset:2px}.app-header .primary-nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;margin:0;padding:8px 16px 16px;background:#123d2d;max-height:calc(100dvh - 64px);overflow-y:auto;border-top:1px solid #496957}.app-header .primary-nav.is-open{display:grid;grid-template-columns:1fr;gap:4px}.app-header .primary-nav a{min-height:48px;width:100%;font-size:17px;padding:8px 12px}.landscape-hero{min-height:520px}.landscape-copy{margin:32px 16px;padding:24px;max-width:calc(100% - 32px)}.submitted-context{padding:16px}.submitted-context strong{font-size:24px}}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "hero",
+    "source": "https://www.pexels.com/photo/green-trees-and-meadow-16408959/",
+    "author": "Hasib Dinar",
+    "licence": "https://www.pexels.com/license/",
+    "download": "https://images.pexels.com/photos/16408959/pexels-photo-16408959.jpeg?cs=srgb&dl=pexels-hasibshantw07-16408959.jpg&fm=jpg",
+    "original_sha256": "384b15b444a91982b8505fcef5024d49871e92cdb1375c63c7ac63c394391568",
+    "original_dimensions": [
+      4000,
+      2250
+    ],
+    "modifications": "Resize/WebP compression and responsive CSS cropping; no generative editing or watermark removal",
+    "files": [
+      {
+        "file": "phase91d-hero-640.webp",
+        "bytes": 73486,
+        "sha256": "df1c3e56e692ed5c2790afb79108571bdc677bb1dc44d5c146cea2f59ac106f9"
+      },
+      {
+        "file": "phase91d-hero-1280.webp",
+        "bytes": 305520,
+        "sha256": "926e9336e397ef457903aad933a135cbae12ebdeec73d38cf4379fb04f76441b"
+      },
+      {
+        "file": "phase91d-hero-1920.webp",
+        "bytes": 712544,
+        "sha256": "f74a5c646375a3d4a999c7e591a69d8f66932e14e27eb59ae806be0289b9cbb1"
+      }
+    ]
+  },
+  {
+    "id": "health",
+    "source": "https://commons.wikimedia.org/wiki/File:Farmer_is_picking_up_the_tares_from_paddy_field.jpg",
+    "author": "Salauddin.hossain",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/20/Farmer_is_picking_up_the_tares_from_paddy_field.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "e7cdfeca14a3a041caa148c794e5fd06929e25ed91c7ae55ebcb05774808597a",
+    "original_dimensions": [
+      6000,
+      4000
+    ],
+    "modifications": "Resize/WebP compression and responsive CSS cropping; no generative editing or watermark removal",
+    "files": [
+      {
+        "file": "phase91d-health-480.webp",
+        "bytes": 41688,
+        "sha256": "0fafe519a1241ee59334e21bb01a53b9d5cef06c4501983559e3f8eaf6e148ca"
+      },
+      {
+        "file": "phase91d-health-960.webp",
+        "bytes": 167008,
+        "sha256": "c15e6fb1ad8bef07a8b335e5bbd67919a1cac9e228e2f9d60517d3c3d7ea67ee"
+      }
+    ]
+  },
+  {
+    "id": "calendar",
+    "source": "https://commons.wikimedia.org/wiki/File:Farmer_of_Bangladesh.jpg",
+    "author": "Balaram Mahalder",
+    "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/65/Farmer_of_Bangladesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+    "original_sha256": "87a380038c4e6d926ade7b6547b446c7614c155eba42990d76203716c3b1899e",
+    "original_dimensions": [
+      3000,
+      1993
+    ],
+    "modifications": "Resize/WebP compression and responsive CSS cropping; no generative editing or watermark removal",
+    "files": [
+      {
+        "file": "phase91d-calendar-480.webp",
+        "bytes": 37548,
+        "sha256": "3bc8ae64fd13566f873fef3776385d971ba30813d89b7928b8497e818aaf55f1"
+      },
+      {
+        "file": "phase91d-calendar-960.webp",
+        "bytes": 140694,
+        "sha256": "f5d7f5af9f98b4c353774a3da9cef1f5d4ef1a3c5005cd1863e0480ede38c309"
+      }
+    ]
+  }
+]

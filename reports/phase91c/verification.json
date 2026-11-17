@@ -1,0 +1,63 @@
+{
+  "milestone": "Phase 9.1C",
+  "date": "2026-11-17",
+  "python_baseline": {
+    "passed": 493,
+    "seconds": 5.55
+  },
+  "python_final": {
+    "passed": 493,
+    "seconds": 6.91
+  },
+  "browser_final": {
+    "passed": 127,
+    "groups": 19,
+    "failed_groups": 0,
+    "evidence": "browser.json"
+  },
+  "responsive_widths_px": [
+    360,
+    390,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "production_build": {
+    "passed": true,
+    "javascript_kb": 309.19,
+    "javascript_gzip_kb": 91.18,
+    "css_kb": 40.48,
+    "css_gzip_kb": 8.37
+  },
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "protected_files_unchanged": 189,
+  "hero_derivatives_total_bytes": 227494,
+  "visual_review": [
+    "homepage desktop/mobile",
+    "weather desktop",
+    "health result mobile",
+    "calendar mobile"
+  ],
+  "captures": [
+    "before-desktop.png",
+    "before-mobile.png",
+    "after-desktop.png",
+    "after-mobile.png",
+    "weather-390.png",
+    "weather-1440.png",
+    "health-result-390.png",
+    "health-result-1440.png",
+    "calendar-390.png",
+    "calendar-1440.png"
+  ],
+  "limitations": [
+    "Before images are preserved verified Phase 9.1B captures.",
+    "corrections-browser.json preserves an initial failed draft test run; browser.json is the final complete passing run.",
+    "Chromium emulation and synthetic IME checks do not establish physical-device or screen-reader usability.",
+    "No new nationwide live-weather audit or agricultural expert review claimed.",
+    "No classifiers or reserved-image inference executed."
+  ]
+}

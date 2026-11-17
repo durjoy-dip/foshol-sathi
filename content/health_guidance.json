@@ -1,0 +1,381 @@
+{
+  "version": "phase91b-v1",
+  "sources": [
+    {
+      "id": "bamis-tomato",
+      "title": "টমেটো — BAMIS / DAE",
+      "url": "https://www.bamis.gov.bd/crops/view/13",
+      "locator": "সেচ: জলাবদ্ধতা ও নিষ্কাশন",
+      "evidence": "Tomato cannot tolerate waterlogging; remove excess rainwater through channels.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "bamis-aman",
+      "title": "আমন — BAMIS / DAE",
+      "url": "https://www.bamis.gov.bd/crops/view/74",
+      "locator": "Crop water requirements",
+      "evidence": "Water requirements depend on variety, soil, season; heading and flowering are sensitive to water deficiency. Standing water can be useful.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "potato-drainage",
+      "title": "Growing potatoes — University of Minnesota Extension",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes",
+      "locator": "Soil and potato scab sections",
+      "evidence": "Potatoes need well-drained soil. Common scab causes rough corky spots on tubers.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "early",
+      "title": "Early blight in tomato and potato — UMN Extension",
+      "url": "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato",
+      "locator": "Symptoms and cultural controls",
+      "evidence": "Brown leaf lesions can have concentric rings; foliage may yellow. Keep foliage dry and avoid working in wet plants.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "late",
+      "title": "Late blight of tomato and potato — UMN Extension",
+      "url": "https://extension.umn.edu/disease-management/late-blight",
+      "locator": "Identification; monitoring; cultural controls",
+      "evidence": "Large brown leaf blotches; keep leaves dry; scout and seek extension advice on suspected late blight.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "septoria",
+      "title": "Tomato Septoria Leaf Spot — UConn Extension",
+      "url": "https://ipm.cahnr.uconn.edu/tomato-septoria/",
+      "locator": "Symptoms",
+      "evidence": "Small round lesions with pale centers and dark margins; tiny dark bodies may be visible. Other leaf spots can look similar.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "leafroll",
+      "title": "Potato leafroll — UC IPM",
+      "url": "https://ipm.ucanr.edu/agriculture/potato/leafroll/",
+      "locator": "Symptoms and signs",
+      "evidence": "Lower leaves can roll upward with leathery texture; severity varies by variety, environment and infection time.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "rice-smut",
+      "title": "False smut — Rice Research and Development Institute, Sri Lanka Department of Agriculture",
+      "url": "https://doa.gov.lk/rrdi_ricediseases_flashsmut/",
+      "locator": "Symptoms and affected stages",
+      "evidence": "Mature panicles and grains; orange to brown-green structures later expose greenish-black spores.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "rice-irri",
+      "title": "Rice Diseases Online Resource — IRRI",
+      "url": "https://rice-diseases.irri.org/contents",
+      "locator": "Foliar fungal/bacterial diseases and grain diseases chapters",
+      "evidence": "Separate entries include Brown Spot, Bacterial Blight and False Smut; visual patterns are not sufficient to diagnose a farmer crop.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "rice-blight",
+      "title": "Bacterial leaf blight warning signs — Government of India PIB",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2305956&lang=2&reg=48",
+      "locator": "Warning signs",
+      "evidence": "Yellowing from leaf margins, water-soaked streaks, straw-coloured leaves and wilting require attention.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "umd",
+      "title": "Bacterial Diseases of Tomato — Maryland Extension",
+      "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato",
+      "locator": "Management",
+      "evidence": "Avoid overhead watering and working when foliage is wet; do not crowd plants.",
+      "checked_on": "2026-11-16",
+      "usage": "Original concise Bangla paraphrase; no chemical instructions or copied source imagery."
+    },
+    {
+      "id": "rice-observe",
+      "title": "Plant symptoms — RRDI, Sri Lanka Department of Agriculture",
+      "url": "https://doa.gov.lk/rrdi_ricediseases_diagnose_plantsymptoms/",
+      "locator": "Plant symptoms and crop-growth stage",
+      "evidence": "Observe lesion patterns, colours, sizes and margins; growth stage and expert opinions contribute to diagnosis. Similar symptoms may have different causes.",
+      "checked_on": "2026-11-16",
+      "usage": "Original Bangla observation/referral template; no treatment claims."
+    },
+    {
+      "id": "brri-smut-name",
+      "title": "ধানের লক্ষ্মীর গু (False smut) — BRRI",
+      "url": "https://brri.gov.bd/pages/news/6922d99d933eb65569dff428",
+      "locator": "Publication title",
+      "evidence": "ধানের লক্ষ্মীর গু (False smut)",
+      "checked_on": "2026-11-16",
+      "usage": "Bengali disease-name verification only."
+    },
+    {
+      "id": "rice-brown-rrdi",
+      "title": "Brown spot — RRDI, Sri Lanka Department of Agriculture",
+      "url": "https://doa.gov.lk/rrdi_ricediseases_brownspot/",
+      "locator": "Symptoms: variation in lesion shapes and colours",
+      "evidence": "Brown lesions range from small dark spots to oval or circular spots with darker edges and lighter centers.",
+      "checked_on": "2026-11-16",
+      "usage": "Short original Bangla description only; no Sri Lankan chemical, varietal or nutrient schedules transferred."
+    }
+  ],
+  "records": [
+    {
+      "id": "unsure",
+      "crop": "tomato",
+      "label_bn": "ঠিক বুঝতে পারছি না",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "কখন শুরু, কতটি গাছ এবং পাতার কোন অংশে পরিবর্তন তা নোট করুন।",
+      "action_bn": "অনিশ্চিত লক্ষণ থেকে রোগ বা সেচের প্রয়োজন ধরে নেবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "umd"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "waterlogged",
+      "crop": "tomato",
+      "label_bn": "জমিতে পানি জমেছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "পানি কোথায় জমেছে, কতক্ষণ থাকছে এবং গাছের অবস্থার পরিবর্তন দেখুন।",
+      "action_bn": "জমে থাকা পানি বের হওয়ার পথ ও নিষ্কাশন পরীক্ষা করুন; পানি থেকে গেলে কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "spots",
+      "crop": "tomato",
+      "label_bn": "পাতায় দাগ",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "দাগ গোল না অনিয়মিত, পুরোনো না নতুন পাতায় এবং ছড়াচ্ছে কি না দেখুন।",
+      "action_bn": "পাতা ভেজা থাকলে গাছের মধ্যে কাজ করা এড়িয়ে চলুন। শুধু দাগ দেখে রোগ নিশ্চিত করবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "early",
+        "late"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "curling",
+      "crop": "tomato",
+      "label_bn": "পাতা মোড়াচ্ছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "কোন বয়সের পাতার কিনারা মোড়াচ্ছে এবং রং বদলেছে কি না দেখুন।",
+      "action_bn": "পাতা মোড়ানোর একাধিক কারণ থাকতে পারে। পরিবর্তনের ছবি ও সময় নোট করে স্থানীয় কৃষি কর্মকর্তাকে দেখান।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "umd"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "yellowing",
+      "crop": "tomato",
+      "label_bn": "পাতা হলুদ হচ্ছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "পুরোনো না নতুন পাতা হলুদ, দাগ বা ঢলে পড়া আছে কি না দেখুন।",
+      "action_bn": "শুধু হলুদ পাতা দেখে রোগ বা পুষ্টির ঘাটতি ধরে সার বা ওষুধ দেবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "early",
+        "umd"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "wilting",
+      "crop": "tomato",
+      "label_bn": "গাছ ঢলে পড়ছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "মাটি ভেজা না শুকনো এবং ঢলে পড়া স্থায়ী কি না দেখুন।",
+      "action_bn": "মাটির অবস্থা ও নিষ্কাশন দেখে স্থানীয় পরামর্শ নিন; ঢলে পড়া মানেই সেচের প্রয়োজন নয়।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "bamis-tomato"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "unsure",
+      "crop": "potato",
+      "label_bn": "ঠিক বুঝতে পারছি না",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "কখন শুরু, কতটি গাছ এবং পাতার কোন অংশে পরিবর্তন তা নোট করুন।",
+      "action_bn": "অনিশ্চিত লক্ষণ থেকে রোগ বা সেচের প্রয়োজন ধরে নেবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "potato-drainage"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "waterlogged",
+      "crop": "potato",
+      "label_bn": "জমিতে পানি জমেছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "পানি কোথায় জমেছে, কতক্ষণ থাকছে এবং গাছের অবস্থার পরিবর্তন দেখুন।",
+      "action_bn": "জমে থাকা পানি বের হওয়ার পথ ও নিষ্কাশন পরীক্ষা করুন; পানি থেকে গেলে কৃষি কর্মকর্তার পরামর্শ নিন।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "potato-drainage"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "spots",
+      "crop": "potato",
+      "label_bn": "পাতায় দাগ",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "দাগ গোল না অনিয়মিত, পুরোনো না নতুন পাতায় এবং ছড়াচ্ছে কি না দেখুন।",
+      "action_bn": "পাতা ভেজা থাকলে গাছের মধ্যে কাজ করা এড়িয়ে চলুন। শুধু দাগ দেখে রোগ নিশ্চিত করবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "early",
+        "late"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "curling",
+      "crop": "potato",
+      "label_bn": "পাতা মোড়াচ্ছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "কোন বয়সের পাতার কিনারা মোড়াচ্ছে এবং রং বদলেছে কি না দেখুন।",
+      "action_bn": "পাতা মোড়ানোর একাধিক কারণ থাকতে পারে। পরিবর্তনের ছবি ও সময় নোট করে স্থানীয় কৃষি কর্মকর্তাকে দেখান।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "leafroll"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "rough-tuber",
+      "crop": "potato",
+      "label_bn": "তোলা আলুর গায়ে খসখসে দাগ",
+      "stages": [
+        "unknown",
+        "harvest"
+      ],
+      "observe_bn": "তোলা কন্দের গায়ে শুকনো খসখসে দাগ, ক্ষত বা পচন আলাদা করে দেখুন।",
+      "action_bn": "খসখসে দাগের সঙ্গে অন্য সমস্যার মিল থাকতে পারে। নমুনা দেখিয়ে কারণ যাচাই করুন; দাগ থেকে রোগ নিশ্চিত নয়।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "potato-drainage"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "unsure",
+      "crop": "aman",
+      "label_bn": "ঠিক বুঝতে পারছি না",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "কখন শুরু, কতটি গাছ এবং পাতার কোন অংশে পরিবর্তন তা নোট করুন।",
+      "action_bn": "অনিশ্চিত লক্ষণ থেকে রোগ বা সেচের প্রয়োজন ধরে নেবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "rice-observe"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "waterlogged",
+      "crop": "aman",
+      "label_bn": "জমিতে পানি জমেছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "পানি কোথায় জমেছে, কতক্ষণ থাকছে এবং গাছের অবস্থার পরিবর্তন দেখুন।",
+      "action_bn": "আমন ধানের জমিতে দাঁড়ানো পানি সবসময় ক্ষতির লক্ষণ নয়। জাত, মাটি ও বৃদ্ধির ধাপ মিলিয়ে স্থানীয় পরামর্শ নিন; নিজে থেকে সব পানি বের করবেন না।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "bamis-aman"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "spots",
+      "crop": "aman",
+      "label_bn": "পাতায় বাদামি দাগ",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "দাগের আকৃতি, বিস্তার ও পাতার বয়স নোট করুন।",
+      "action_bn": "একই ধরনের দাগের একাধিক কারণ থাকতে পারে। রোগ ধরে ওষুধ না দিয়ে কৃষি কর্মকর্তার সাহায্যে কারণ যাচাই করুন।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "rice-brown-rrdi",
+        "rice-observe"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "yellowing",
+      "crop": "aman",
+      "label_bn": "পাতা হলুদ বা শুকাচ্ছে",
+      "stages": [
+        "*"
+      ],
+      "observe_bn": "পাতার কিনারা থেকে পরিবর্তন হচ্ছে কি না ও অন্য গাছে ছড়াচ্ছে কি না দেখুন।",
+      "action_bn": "হলুদ পাতা মানেই সংক্রমণ নয়। মাঠের পানি, ধাপ ও লক্ষণের ছবি নিয়ে স্থানীয় পরামর্শ নিন।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "rice-blight",
+        "bamis-aman"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    },
+    {
+      "id": "grain-balls",
+      "crop": "aman",
+      "label_bn": "শীষে রঙিন গুটির মতো অংশ",
+      "stages": [
+        "unknown",
+        "grain",
+        "harvest"
+      ],
+      "observe_bn": "শীষের দানায় কমলা বা সবুজ-কালো গুটির মতো পরিবর্তন আছে কি না দেখুন।",
+      "action_bn": "এটি পর্যবেক্ষণ, রোগ নির্ণয় নয়। ক্ষতিগ্রস্ত শীষের ছবি ও বিস্তারের তথ্য কৃষি কর্মকর্তাকে দেখান।",
+      "escalation_bn": "সমস্যা বাড়লে, একাধিক গাছে ছড়ালে বা কারণ বুঝতে না পারলে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে দেখান।",
+      "source_ids": [
+        "rice-smut"
+      ],
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+    }
+  ]
+}

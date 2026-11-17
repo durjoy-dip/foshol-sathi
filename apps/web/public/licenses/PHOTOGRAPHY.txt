@@ -22,3 +22,37 @@ No BRAC photography, branding, page copy or other restricted assets are reused.
 Design methodology: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
 https://heydamir.design/unslop
 https://creativecommons.org/licenses/by/4.0/
+
+
+Phase 9.1C hero: Bangladesh Agricultural University, Mymensingh (publisher caption)
+Ibrahim Husain Meraj
+https://commons.wikimedia.org/wiki/File:Clear_sky_with_paddy_field_in_Bangladesh_Agricultural_University,_Mymensingh.JPG
+https://creativecommons.org/licenses/by-sa/4.0/
+Resize/WebP compression; responsive CSS crops. No generated edits. Derivatives retain CC BY-SA 4.0.
+
+PHASE 9.1D — CURRENT HOMEPAGE IMAGE INVENTORY
+Previous hero credits above are historical. Current hero is phase91d-hero.
+
+Identifier / use: phase91d-hero — Homepage hero
+Photographer: Hasib Dinar
+Source: https://www.pexels.com/photo/green-trees-and-meadow-16408959/
+Licence: https://www.pexels.com/license/
+Modifications: Resize/WebP compression and responsive CSS cropping; no generative editing or watermark removal
+Attribution: credit, source and licence retained here via the visible footer link. CC BY-SA derivatives retain their original licence. Pexels attribution is voluntary. No endorsement implied.
+
+Identifier / use: phase91d-health — Crop-health homepage panel (farmer tending/weeding rice, not a diagnosis)
+Photographer: Salauddin.hossain
+Source: https://commons.wikimedia.org/wiki/File:Farmer_is_picking_up_the_tares_from_paddy_field.jpg
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Modifications: Resize/WebP compression and responsive CSS cropping; no generative editing or watermark removal
+Attribution: credit, source and licence retained here via the visible footer link. CC BY-SA derivatives retain their original licence. Pexels attribution is voluntary. No endorsement implied.
+
+Identifier / use: phase91d-calendar — Crop-calendar homepage panel (rice harvest)
+Photographer: Balaram Mahalder
+Source: https://commons.wikimedia.org/wiki/File:Farmer_of_Bangladesh.jpg
+Licence: https://creativecommons.org/licenses/by-sa/3.0/
+Modifications: Resize/WebP compression and responsive CSS cropping; no generative editing or watermark removal
+Attribution: credit, source and licence retained here via the visible footer link. CC BY-SA derivatives retain their original licence. Pexels attribution is voluntary. No endorsement implied.
+
+Other current panels: weather = bangladesh-fields by Tulsie Chandra Barman; assistant = bangladesh-farmer by Ashraful Haque Akash (source URLs and Unsplash licence above).
+Disease examples panel = reference/rice-brown.webp, Donald Groth / Bugwood.org, https://commons.wikimedia.org/wiki/File:Cochliobolus_miyabeanus.jpg ; CC BY 3.0 US https://creativecommons.org/licenses/by/3.0/us/ ; resize/WebP compression, responsive crop, no watermark removal. Credit supplied here through the visible footer link. Full scientific-library credits remain in /licenses/DISEASE-IMAGES.txt and alongside library entries.

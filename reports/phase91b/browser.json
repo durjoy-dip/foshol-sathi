@@ -1,0 +1,87 @@
+[
+  {
+    "group": "auto-workflow-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1622318) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 360px (4.4s)\n  ✓  2 [desktop] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 390px (1.1s)\n  ✓  3 [desktop] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 440px (1.3s)\n  ✓  4 [desktop] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 768px (1.3s)\n  ✓  5 [desktop] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 1360px (1.5s)\n  ✓  6 [desktop] › tests/workflow.spec.ts:22:2 › explicit forecast fixture rain (753ms)\n  ✓  7 [desktop] › tests/workflow.spec.ts:22:2 › explicit forecast fixture dry (775ms)\n  ✓  8 [desktop] › tests/workflow.spec.ts:22:2 › explicit forecast fixture unavailable (1.3s)\n  ✓  9 [desktop] › tests/workflow.spec.ts:34:1 › network failure recovers (530ms)\n\n  9 passed (13.6s)\n"
+  },
+  {
+    "group": "auto-workflow-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1624817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 360px (4.4s)\n  ✓  2 [mobile] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 390px (967ms)\n  ✓  3 [mobile] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 440px (1.5s)\n  ✓  4 [mobile] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 768px (1.4s)\n  ✓  5 [mobile] › tests/workflow.spec.ts:5:2 › climate workflow without symptoms at 1360px (1.7s)\n  ✓  6 [mobile] › tests/workflow.spec.ts:22:2 › explicit forecast fixture rain (870ms)\n  ✓  7 [mobile] › tests/workflow.spec.ts:22:2 › explicit forecast fixture dry (1.3s)\n  ✓  8 [mobile] › tests/workflow.spec.ts:22:2 › explicit forecast fixture unavailable (1.3s)\n  ✓  9 [mobile] › tests/workflow.spec.ts:34:1 › network failure recovers (432ms)\n\n  9 passed (14.7s)\n"
+  },
+  {
+    "group": "auto-assistant-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 2 tests using 1 worker\n\n(node:1627342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/assistant.spec.ts:3:1 › assistant inherits district, answers Bangla and retains follow-up (6.1s)\n  ✓  2 [desktop] › tests/assistant.spec.ts:23:1 › unsupported question is honestly rejected (447ms)\n\n  2 passed (7.1s)\n"
+  },
+  {
+    "group": "auto-assistant-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 2 tests using 1 worker\n\n(node:1628630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/assistant.spec.ts:3:1 › assistant inherits district, answers Bangla and retains follow-up (5.3s)\n  ✓  2 [mobile] › tests/assistant.spec.ts:23:1 › unsupported question is honestly rejected (540ms)\n\n  2 passed (6.4s)\n"
+  },
+  {
+    "group": "auto-phase85-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 6 tests using 1 worker\n\n(node:1629794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase85.spec.ts:4:2 › multi-crop tomato (5.8s)\n  ✓  2 [desktop] › tests/phase85.spec.ts:4:2 › multi-crop aman (1.8s)\n  ✓  3 [desktop] › tests/phase85.spec.ts:4:2 › multi-crop potato (1.8s)\n  ✓  4 [desktop] › tests/phase85.spec.ts:17:1 › soil clarification answered and crop switch clears chat (2.2s)\n  ✓  5 [desktop] › tests/phase85.spec.ts:29:1 › health guidance is optional and non-diagnostic (426ms)\n  ✓  6 [desktop] › tests/phase85.spec.ts:34:1 › late response cannot leak a previous crop into a new context (1.5s)\n\n  6 passed (14.3s)\n"
+  },
+  {
+    "group": "auto-phase85-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 6 tests using 1 worker\n\n(node:1632183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/phase85.spec.ts:4:2 › multi-crop tomato (4.7s)\n  ✓  2 [mobile] › tests/phase85.spec.ts:4:2 › multi-crop aman (1.6s)\n  ✓  3 [mobile] › tests/phase85.spec.ts:4:2 › multi-crop potato (1.4s)\n  ✓  4 [mobile] › tests/phase85.spec.ts:17:1 › soil clarification answered and crop switch clears chat (1.7s)\n  ✓  5 [mobile] › tests/phase85.spec.ts:29:1 › health guidance is optional and non-diagnostic (420ms)\n  ✓  6 [mobile] › tests/phase85.spec.ts:34:1 › late response cannot leak a previous crop into a new context (1.2s)\n\n  6 passed (11.6s)\n"
+  },
+  {
+    "group": "auto-water-regressions-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 3 tests using 1 worker\n\n(node:1634118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/water-regressions.spec.ts:10:1 › exact dry and wet replies answer the moisture clarification (5.9s)\n  ✓  2 [desktop] › tests/water-regressions.spec.ts:18:1 › potato standing water directly receives the drainage source (1.0s)\n  ✓  3 [desktop] › tests/water-regressions.spec.ts:24:1 › crop changes clear observation and preserve separate water advice (2.6s)\n\n  3 passed (10.0s)\n"
+  },
+  {
+    "group": "auto-water-regressions-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 3 tests using 1 worker\n\n(node:1635742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/water-regressions.spec.ts:10:1 › exact dry and wet replies answer the moisture clarification (5.9s)\n  ✓  2 [mobile] › tests/water-regressions.spec.ts:18:1 › potato standing water directly receives the drainage source (727ms)\n  ✓  3 [mobile] › tests/water-regressions.spec.ts:24:1 › crop changes clear observation and preserve separate water advice (1.7s)\n\n  3 passed (9.0s)\n"
+  },
+  {
+    "group": "auto-phase86-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 3 tests using 1 worker\n\n(node:1637210) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase86.spec.ts:4:2 › failed vision gate keeps tomato manual health workflow usable (693ms)\n  ✓  2 [desktop] › tests/phase86.spec.ts:4:2 › failed vision gate keeps aman manual health workflow usable (431ms)\n  ✓  3 [desktop] › tests/phase86.spec.ts:4:2 › failed vision gate keeps potato manual health workflow usable (499ms)\n\n  3 passed (2.4s)\n"
+  },
+  {
+    "group": "auto-phase86-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 3 tests using 1 worker\n\n(node:1637901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/phase86.spec.ts:4:2 › failed vision gate keeps tomato manual health workflow usable (627ms)\n  ✓  2 [mobile] › tests/phase86.spec.ts:4:2 › failed vision gate keeps aman manual health workflow usable (496ms)\n  ✓  3 [mobile] › tests/phase86.spec.ts:4:2 › failed vision gate keeps potato manual health workflow usable (422ms)\n\n  3 passed (2.2s)\n"
+  },
+  {
+    "group": "auto-phase91-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 10 tests using 1 worker\n\n(node:1638563) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓   1 [desktop] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 360px (5.4s)\n  ✓   2 [desktop] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 390px (2.0s)\n  ✓   3 [desktop] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 440px (1.9s)\n  ✓   4 [desktop] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 768px (2.0s)\n  ✓   5 [desktop] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 1024px (2.1s)\n  ✓   6 [desktop] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 1440px (2.6s)\n  ✓   7 [desktop] › tests/phase91.spec.ts:29:1 › keyboard skip link preserves the current feature route (375ms)\n  ✓   8 [desktop] › tests/phase91.spec.ts:34:1 › options failure keeps shared navigation and retry available (297ms)\n  ✓   9 [desktop] › tests/phase91.spec.ts:37:1 › missing photograph does not block the real advisory form (378ms)\n  ✓  10 [desktop] › tests/phase91.spec.ts:40:1 › main text and action color pairs meet readable contrast (274ms)\n\n  10 passed (18.2s)\n"
+  },
+  {
+    "group": "auto-phase91-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 10 tests using 1 worker\n\n(node:1641551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓   1 [mobile] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 360px (5.6s)\n  ✓   2 [mobile] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 390px (2.2s)\n  ✓   3 [mobile] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 440px (2.9s)\n  ✓   4 [mobile] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 768px (2.3s)\n  ✓   5 [mobile] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 1024px (2.4s)\n  ✓   6 [mobile] › tests/phase91.spec.ts:6:2 › editorial home and shared navigation at 1440px (3.1s)\n  ✓   7 [mobile] › tests/phase91.spec.ts:29:1 › keyboard skip link preserves the current feature route (454ms)\n  ✓   8 [mobile] › tests/phase91.spec.ts:34:1 › options failure keeps shared navigation and retry available (322ms)\n  ✓   9 [mobile] › tests/phase91.spec.ts:37:1 › missing photograph does not block the real advisory form (456ms)\n  ✓  10 [mobile] › tests/phase91.spec.ts:40:1 › main text and action color pairs meet readable contrast (309ms)\n\n  10 passed (20.8s)\n"
+  },
+  {
+    "group": "auto-phase91a-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1644635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/phase91a.spec.ts:4:1 › all 64 districts, Bengali variants, exact match, IME, Enter and no matches (6.7s)\n  ✓  2 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 360 (756ms)\n  ✓  3 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 390 (738ms)\n  ✓  4 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 768 (701ms)\n  ✓  5 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1024 (800ms)\n  ✓  6 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1280 (683ms)\n  ✓  7 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1440 (886ms)\n  ✓  8 [desktop] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1920 (824ms)\n  ✓  9 [desktop] › tests/phase91a.spec.ts:25:1 › retained results, edits, error and late-response isolation (7.1s)\n\n  9 passed (19.9s)\n"
+  },
+  {
+    "group": "auto-phase91a-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 9 tests using 1 worker\n\n(node:1647737) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/phase91a.spec.ts:4:1 › all 64 districts, Bengali variants, exact match, IME, Enter and no matches (6.5s)\n  ✓  2 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 360 (738ms)\n  ✓  3 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 390 (723ms)\n  ✓  4 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 768 (883ms)\n  ✓  5 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1024 (780ms)\n  ✓  6 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1280 (698ms)\n  ✓  7 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1440 (884ms)\n  ✓  8 [mobile] › tests/phase91a.spec.ts:16:54 › fixed navigation and feature top at 1920 (664ms)\n  ✓  9 [mobile] › tests/phase91a.spec.ts:25:1 › retained results, edits, error and late-response isolation (6.3s)\n\n  9 passed (18.9s)\n"
+  },
+  {
+    "group": "auto-phase91b-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 11 tests using 1 worker\n\n(node:1650571) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓   1 [desktop] › tests/phase91b.spec.ts:3:46 › health tomato: stages, real options, multiselect and linked actions (687ms)\n  ✓   2 [desktop] › tests/phase91b.spec.ts:3:46 › health aman: stages, real options, multiselect and linked actions (554ms)\n  ✓   3 [desktop] › tests/phase91b.spec.ts:3:46 › health potato: stages, real options, multiselect and linked actions (656ms)\n  ✓   4 [desktop] › tests/phase91b.spec.ts:11:1 › five verified calendars, crop-specific district boundaries and explicit unsupported state (898ms)\n  ✓   5 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 360px (1.9s)\n  ✓   6 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 390px (1.9s)\n  ✓   7 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 768px (1.7s)\n  ✓   8 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1024px (1.7s)\n  ✓   9 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1280px (1.5s)\n  ✓  10 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1440px (1.7s)\n  ✓  11 [desktop] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1920px (1.5s)\n\n  11 passed (15.5s)\n"
+  },
+  {
+    "group": "auto-phase91b-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 11 tests using 1 worker\n\n(node:1653095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓   1 [mobile] › tests/phase91b.spec.ts:3:46 › health tomato: stages, real options, multiselect and linked actions (830ms)\n  ✓   2 [mobile] › tests/phase91b.spec.ts:3:46 › health aman: stages, real options, multiselect and linked actions (600ms)\n  ✓   3 [mobile] › tests/phase91b.spec.ts:3:46 › health potato: stages, real options, multiselect and linked actions (587ms)\n  ✓   4 [mobile] › tests/phase91b.spec.ts:11:1 › five verified calendars, crop-specific district boundaries and explicit unsupported state (977ms)\n  ✓   5 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 360px (2.0s)\n  ✓   6 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 390px (1.9s)\n  ✓   7 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 768px (1.7s)\n  ✓   8 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1024px (1.8s)\n  ✓   9 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1280px (1.7s)\n  ✓  10 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1440px (1.6s)\n  ✓  11 [mobile] › tests/phase91b.spec.ts:16:54 › photo library and feature navigation at 1920px (1.7s)\n\n  11 passed (16.2s)\n"
+  },
+  {
+    "group": "lookup-water-regressions-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 3 tests using 1 worker\n\n(node:1655602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/water-regressions.spec.ts:10:1 › exact dry and wet replies answer the moisture clarification (741ms)\n  ✓  2 [desktop] › tests/water-regressions.spec.ts:18:1 › potato standing water directly receives the drainage source (527ms)\n  ✓  3 [desktop] › tests/water-regressions.spec.ts:24:1 › crop changes clear observation and preserve separate water advice (612ms)\n\n  3 passed (2.5s)\n"
+  }
+]

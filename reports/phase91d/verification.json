@@ -1,0 +1,56 @@
+{
+  "phase": "9.1D",
+  "python_tests": {
+    "passed": 493,
+    "seconds": 7.21
+  },
+  "browser_final": {
+    "passed": 145,
+    "groups": 21,
+    "failed_groups": 0
+  },
+  "browser_evidence": [
+    "browser-initial.json",
+    "browser.json",
+    "failed-groups-rerun.json"
+  ],
+  "note": "Final per-group verdict uses successful reruns of failed groups; earlier failures remain in the original receipts.",
+  "build": {
+    "status": "passed",
+    "javascript_kb": 309.67,
+    "javascript_gzip_kb": 91.85,
+    "css_kb": 42.24,
+    "css_gzip_kb": 8.7
+  },
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "viewports_px": [
+    360,
+    390,
+    440,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "live_capture": {
+    "district": "gaibandha",
+    "crop": "potato",
+    "weather_status": "available",
+    "ai_mode": "ai_selection",
+    "evidence": "result-1440.json"
+  },
+  "preservation": {
+    "unchanged": 184,
+    "compared": 189,
+    "expected_copy_only_changes": 5,
+    "evidence": "preservation.json"
+  },
+  "limitations": [
+    "Chromium emulation, not real-device or farmer validation",
+    "No independent agricultural review",
+    "Live verification is limited to the recorded request",
+    "Image classifiers remain disabled"
+  ]
+}

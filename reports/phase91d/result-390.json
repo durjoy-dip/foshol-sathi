@@ -1,0 +1,55 @@
+{
+  "district_id": "gaibandha",
+  "crop": "potato",
+  "weather": {
+    "periods": [
+      {
+        "start": "2026-11-17T05:00:00+00:00",
+        "end": "2026-11-18T05:00:00+00:00",
+        "complete": true,
+        "precipitation_mm": 0,
+        "temperature_min_c": 18.7,
+        "temperature_max_c": 27.1,
+        "humidity_min_pct": 45,
+        "humidity_max_pct": 96
+      },
+      {
+        "start": "2026-11-18T05:00:00+00:00",
+        "end": "2026-11-19T05:00:00+00:00",
+        "complete": true,
+        "precipitation_mm": 0,
+        "temperature_min_c": 17,
+        "temperature_max_c": 27.1,
+        "humidity_min_pct": 54.7,
+        "humidity_max_pct": 99.8
+      },
+      {
+        "start": "2026-11-19T05:00:00+00:00",
+        "end": "2026-11-20T00:00:00+00:00",
+        "complete": false,
+        "precipitation_mm": 0,
+        "temperature_min_c": 16.9,
+        "temperature_max_c": 28.5,
+        "humidity_min_pct": 43.1,
+        "humidity_max_pct": 99.4
+      }
+    ],
+    "calendar_day": null,
+    "provider": "MET Norway",
+    "updated_at": "2026-11-17T01:16:32+00:00",
+    "expires_at": "2026-11-17T05:10:02+00:00",
+    "temperature_min_c": 18.7,
+    "temperature_max_c": 27.1,
+    "humidity_min_pct": 45,
+    "humidity_max_pct": 96,
+    "status": "available",
+    "retrieved_at": "2026-11-17T04:39:17.595649+00:00",
+    "forecast_start": "2026-11-17T05:00:00+00:00",
+    "forecast_end": "2026-11-18T05:00:00+00:00",
+    "precipitation_mm": 0,
+    "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+    "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+    "advice_source_ids": []
+  },
+  "ai_mode": "ai_selection"
+}

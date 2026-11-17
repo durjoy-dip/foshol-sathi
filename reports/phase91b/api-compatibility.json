@@ -1,0 +1,9 @@
+{
+  "existing_paths_unchanged": true,
+  "existing_schema_components_unchanged": true,
+  "added_paths": [
+    "/api/v1/crop-health",
+    "/api/v1/crop-health/options",
+    "/api/v1/regional-calendar/{crop}"
+  ]
+}

@@ -1,0 +1,30 @@
+import {openNavigation} from './navigation-helper';
+import {test,expect} from '@playwright/test';
+import {selectDistrict} from './district-helper';
+import {readFileSync} from 'node:fs';
+const calendars:{crop:string;district_ids:string[]}[]=JSON.parse(readFileSync(new URL('../../../content/regional_calendars.json',import.meta.url),'utf8'));
+for(const width of [360,390,768,1024,1280,1440,1920])test(`homepage, fixed navigation, feature layout and stable health at ${width}`,async({page},info)=>{
+ await page.setViewportSize({width,height:1000});await page.goto('/');await page.evaluate(()=>document.fonts.ready);await expect(page.locator('#district')).toHaveCount(0);await expect(page.locator('.hero-cta')).toHaveCount(0);await expect(page.locator('.landscape-hero>img')).toBeVisible();
+ for(const image of await page.locator('.landing-page img').all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBe(true);}
+ const heroSrc=await page.locator('.landscape-hero>img').getAttribute('src');for(const image of await page.locator('.feature-overview img').all())expect(await image.getAttribute('src')).not.toBe(heroSrc);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);const header=page.locator('.app-header');if(width>=1280)expect((await header.boundingBox())!.height).toBeLessThanOrEqual(72);
+ await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:info.outputPath(`homepage-${width}.png`),fullPage:true});
+ await page.getByRole('link',{name:'ফসলের যত্ন শুরু করুন'}).click();await expect(page).toHaveURL(/#\/weather$/);await expect(page.locator('#district')).toBeVisible();await selectDistrict(page,'#district','dhaka');
+ await page.reload();await expect(page.locator('#district')).toBeVisible();await expect(page.locator('.landscape-hero')).toHaveCount(0);
+ const nav=page.getByRole('navigation');for(const route of ['#/assistant','#/health','#/calendar','#/reference','#/weather']){await page.goto('/'+route);await expect(page.locator('main h1')).toBeVisible();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);await openNavigation(page);const active=nav.locator('[aria-current=page]');expect(await active.evaluate(e=>getComputedStyle(e).borderTopWidth)).toBe('1px');if(width<768)await page.keyboard.press('Escape');expect((await page.locator('main h1').boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+ await page.goto('/#/health');const original=await page.locator('main').boundingBox();for(const crop of ['aman','potato','tomato']){await page.locator('#crop').selectOption(crop);await expect(page.locator('#stage')).toHaveCount(0);await expect(page.locator('#health-context-stage')).toHaveCount(0);expect((await page.locator('main').boundingBox())!.x).toBe(original!.x);expect((await page.locator('main').boundingBox())!.width).toBe(original!.width);}
+ await page.screenshot({path:info.outputPath(`health-${width}.png`),fullPage:true});
+ await page.getByRole('link',{name:'ফসলসাথী হোম'}).click();await expect(page.locator('.landscape-hero')).toBeVisible();await page.goBack();await expect(page.locator('#crop')).toBeVisible();await page.goForward();await expect(page.locator('.landscape-hero')).toBeVisible();
+ await page.goto('/#care');await expect(page.locator('#care')).toBeFocused();expect((await page.locator('#district').boundingBox())!.y).toBeGreaterThan((await header.boundingBox())!.height);
+});
+
+test('calendar registry filter selects every supported district and clears only incompatible selections',async({page})=>{
+ await page.goto('/#/calendar');const fields=page.locator('.farm-field label');expect(await fields.allTextContents()).toEqual(['ফসল','আপনার জেলা']);await expect(page.locator('.farm-location')).not.toContainText('পূর্বাভাস');
+ for(const crop of ['tomato','aman','potato']){await page.locator('#crop').selectOption(crop);const ids=[...new Set(calendars.filter(r=>r.crop===crop).flatMap(r=>r.district_ids))];for(const district of ids){await selectDistrict(page,'#district',district);await expect(page.locator('.calendar-period strong')).toBeVisible();}await page.locator('#district').fill('ফেনী');await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(0);await page.locator('#district').press('Escape');}
+ await selectDistrict(page,'#district','dhaka');await page.locator('#crop').selectOption('aman');await expect(page.locator('#district')).toHaveValue('ঢাকা');await page.locator('#crop').selectOption('tomato');await selectDistrict(page,'#district','kishoreganj');await page.locator('#crop').selectOption('potato');await expect(page.locator('#district')).toHaveValue('');await expect(page.locator('.form-card')).toContainText('আপনার জেলা বেছে নিন');
+});
+
+test('health keeps initial steps uniform and requests meaningful stage context only for selected observations',async({page})=>{
+ await page.goto('/#/health');await page.locator('#crop').selectOption('aman');await page.getByLabel('শীষে রঙিন গুটির মতো অংশ',{exact:true}).check();await expect(page.getByRole('button',{name:'সতর্কতা দেখুন'})).toBeDisabled();await page.locator('#health-context-stage').selectOption('seedling');await expect(page.getByRole('alert')).toContainText('প্রযোজ্য নয়');await page.locator('#health-context-stage').selectOption('grain');await page.getByRole('button',{name:'সতর্কতা দেখুন'}).click();await expect(page.getByRole('heading',{name:'আপনার করণীয় ও সতর্কতা'})).toBeVisible();await expect(page.locator('.health-disclosure')).toHaveCount(1);await expect(page.locator('.health-escalation')).toHaveCount(1);
+ await page.locator('#crop').selectOption('potato');await expect(page.locator('#health-context-stage')).toHaveCount(0);await page.getByLabel('তোলা আলুর গায়ে খসখসে দাগ',{exact:true}).check();await page.locator('#health-context-stage').selectOption('unknown');await page.getByRole('button',{name:'সতর্কতা দেখুন'}).click();await expect(page.locator('.health-guidance')).toHaveCount(1);
+});
