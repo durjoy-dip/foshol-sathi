@@ -1,6 +1,6 @@
 # ফসলসাথী · Foshol Sathi
 
-**Bangla crop-care guidance for Bangladesh, grounded in weather and agricultural sources.**
+**Weather-aware, AI-assisted crop care for Bangladeshi farmers.**
 
 Foshol Sathi helps growers decide what to check in the field when weather or crop conditions change. Rainfall, heat, and standing water can call for different precautions depending on the crop and growth stage. The app brings district forecasts and source-backed guidance together for **tomato, Aman rice, and potato**.
 
