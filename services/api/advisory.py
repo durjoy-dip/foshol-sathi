@@ -28,6 +28,7 @@ async def bounded_rank(observations, cards, context):
                 job.set_exception(exc)
 
         threading.Thread(target=work, daemon=True, name="advisory-inference").start()
+    # A request deadline ends the wait. The worker owns the slot until rank returns.
     return await asyncio.wait_for(asyncio.shield(asyncio.wrap_future(job)), INFERENCE_DEADLINE)
 
 

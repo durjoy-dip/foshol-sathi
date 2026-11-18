@@ -1,24 +1,27 @@
 import asyncio
 import json
-import math
 import os
-import time
 import uuid
-from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from time import monotonic
 from urllib.parse import urlparse
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from starlette.formparsers import MultiPartException
 
+from services.api.admission import (
+    BODY_LIMIT,
+    AdvisoryAdmission,
+    azure_ingress_enabled,
+    request_error,
+)
 from services.api.advisory import advise, load_knowledge
 from services.api.field_reference import (
     HealthRequest,
@@ -36,7 +39,8 @@ for line in (ROOT / ".env").read_text().splitlines() if (ROOT / ".env").is_file(
     key, sep, value = line.strip().partition("=")
     if sep and key in {"MET_CONTACT", "MET_TERMS_ACCEPTED", "WEATHER_ENABLED", "ADVISORY_AI_MODE"}:
         os.environ.setdefault(key, value.strip().strip('"').strip("'"))
-BODY_LIMIT = 6 * 1024**2
+ANALYZE_TIMEOUT = 22
+READY_CHECK_TTL = 5
 
 
 @dataclass
@@ -46,6 +50,7 @@ class Settings:
     origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
     weather_enabled: bool = False
     local_ai: bool = False
+    azure_ingress: bool = False
 
     @classmethod
     def from_env(cls):
@@ -86,56 +91,8 @@ class Settings:
             and os.getenv("MET_TERMS_ACCEPTED") == "true"
             and bool(os.getenv("MET_CONTACT", "").strip()),
             mode == "auto" and not model,
+            azure_ingress_enabled(),
         )
-
-
-class BodyTooLarge(MultiPartException):
-    pass
-
-
-class RequestBodyLimit:
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        if scope["type"] != "http":
-            return await self.app(scope, receive, send)
-        headers = dict(scope["headers"])
-        try:
-            length = int(headers.get(b"content-length", b"0"))
-            if length < 0:
-                raise ValueError()
-        except ValueError:
-            return await JSONResponse(
-                {
-                    "request_id": str(uuid.uuid4()),
-                    "error": {"code": "invalid_length", "message_bn": "অনুরোধটি সঠিক নয়।"},
-                },
-                400,
-            )(scope, receive, send)
-        if length > BODY_LIMIT:
-            return await JSONResponse(
-                {
-                    "request_id": str(uuid.uuid4()),
-                    "error": {
-                        "code": "too_large",
-                        "message_bn": "অনুরোধটি আকারের সীমা ছাড়িয়েছে।",
-                    },
-                },
-                413,
-            )(scope, receive, send)
-        count = 0
-
-        async def bounded_receive():
-            nonlocal count
-            message = await receive()
-            count += len(message.get("body", b""))
-            if count > BODY_LIMIT:
-                # MultiPartParser closes its temporary files on this exception.
-                raise BodyTooLarge("too_large")
-            return message
-
-        return await self.app(scope, bounded_receive, send)
 
 
 def create_app(settings=None):
@@ -152,7 +109,7 @@ def create_app(settings=None):
         yield
 
     app = FastAPI(title="Foshol Sathi advisory", version="0.4.0", lifespan=lifespan)
-    app.add_middleware(RequestBodyLimit)
+    app.add_middleware(AdvisoryAdmission, azure_ingress=settings.azure_ingress)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.origins),
@@ -160,65 +117,20 @@ def create_app(settings=None):
         allow_headers=["Content-Type"],
         allow_credentials=False,
     )
-    app.state.slots = asyncio.Semaphore(2)
-    rates = defaultdict(deque)
-
-    def admit(request):
-        ip = request.client.host if request.client else "unknown"
-        now = time.monotonic()
-        for key in list(rates):
-            while rates[key] and rates[key][0] <= now - 60:
-                rates[key].popleft()
-            if not rates[key]:
-                del rates[key]
-        if len(rates) >= 1000 and ip not in rates:
-            raise HTTPException(429, "busy", headers={"Retry-After": "60"})
-        if len(rates.get(ip, ())) >= 10:
-            delay = max(1, math.ceil(rates[ip][0] + 60 - now))
-            raise HTTPException(429, "busy", headers={"Retry-After": str(delay)})
-        if app.state.slots.locked():
-            raise HTTPException(429, "busy", headers={"Retry-After": "1"})
-        rates[ip].append(now)
-
-    @app.exception_handler(BodyTooLarge)
-    async def oversized(request, exc):
-        return error(413, "too_large")
-
-    def error(status, code, headers=None):
-        messages = {
-            "too_large": "অনুরোধটি আকারের সীমা ছাড়িয়েছে।",
-            "uploads_disabled": "এই সেবায় ফাইল বা ছবি আপলোড করা যায় না।",
-            "busy": "এখন সেবা ব্যস্ত। একটু পরে আবার চেষ্টা করুন।",
-            "unavailable": "পরামর্শ সেবা পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।",
-        }
-        return JSONResponse(
-            {
-                "request_id": str(uuid.uuid4()),
-                "error": {
-                    "code": code,
-                    "message_bn": messages.get(
-                        code, "তথ্যগুলো যাচাই করুন। সমর্থিত ফসল, জেলা ও বৃদ্ধির ধাপ বেছে নিন; পর্যবেক্ষণ ঐচ্ছিক।"
-                    ),
-                },
-            },
-            status,
-            headers=headers,
-        )
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request, exc):
         if exc.detail == "Too many files. Maximum number of files is 0.":
-            return error(415, "uploads_disabled")
-        if exc.detail == "too_large":
-            return error(413, "too_large")
-        return error(
-            exc.status_code, exc.detail if isinstance(exc.detail, str) else "invalid_input", exc.headers
+            return request_error(415, "uploads_disabled")
+        return request_error(
+            exc.status_code,
+            exc.detail if isinstance(exc.detail, str) else "invalid_input",
+            exc.headers,
         )
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
-        return error(422, "invalid_input")
-
+        return request_error(422, "invalid_input")
 
     @app.get("/api/v1/crop-health/options")
     async def field_options(crop: CropId, growth_stage: str = "unknown"):
@@ -242,20 +154,27 @@ def create_app(settings=None):
     async def health():
         return {"status": "ok"}
 
+    ready_body = None
+    ready_checked_until = 0.0
+
     @app.get("/readyz", responses={503: {"description": "Required release artifacts unavailable"}})
     async def ready():
-        try:
-            load_knowledge()
-            if not assets_mounted or not licenses_mounted:
-                return error(503, "unavailable")
-            verify_frontend(dist)
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
-            return error(503, "unavailable")
-        return {
-            "status": "ready",
-            "fallback": "source_lookup",
-            "ai_configured": ai_configured(),
-        }
+        nonlocal ready_body, ready_checked_until
+        if not settings.azure_ingress or monotonic() >= ready_checked_until:
+            try:
+                load_knowledge()
+                if not assets_mounted or not licenses_mounted:
+                    raise OSError("Frontend mount unavailable")
+                verify_frontend(dist)
+                ready_body = {
+                    "status": "ready",
+                    "fallback": "source_lookup",
+                    "ai_configured": ai_configured(),
+                }
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                ready_body = None
+            ready_checked_until = monotonic() + READY_CHECK_TTL
+        return ready_body if ready_body is not None else request_error(503, "unavailable")
 
     @app.get("/api/v1/crops", response_model=list[CropRegistryEntry])
     async def crops():
@@ -281,14 +200,12 @@ def create_app(settings=None):
     from services.api.assistant import ChatInput, ChatResult, answer
 
     @app.post("/api/v1/assistant", response_model=ChatResult)
-    async def assistant(request: Request, data: ChatInput):
-        admit(request)
-        async with app.state.slots:
-            try:
-                async with asyncio.timeout(18):
-                    return await answer(data, settings)
-            except (TimeoutError, OSError, ValueError, KeyError):
-                raise HTTPException(503, "unavailable") from None
+    async def assistant(data: ChatInput):
+        try:
+            async with asyncio.timeout(18):
+                return await answer(data, settings)
+        except (TimeoutError, OSError, ValueError, KeyError):
+            raise HTTPException(503, "unavailable") from None
 
     @app.post(
         "/api/v1/analyze",
@@ -319,67 +236,67 @@ def create_app(settings=None):
         },
     )
     async def analyze(request: Request):
-        admit(request)
-        async with app.state.slots:
-            try:
-                async with request.form(
-                    max_files=0, max_fields=8, max_part_size=BODY_LIMIT
-                ) as form:
-                    if "image" in form:
-                        raise HTTPException(415, "uploads_disabled")
-                    if set(form) - {"crop", "symptoms", "district_id", "growth_stage"}:
-                        raise HTTPException(422, "invalid_input")
-                    if any(len(form.getlist(k)) > 1 for k in form):
-                        raise HTTPException(422, "invalid_input")
-                    raw_symptoms = form.get("symptoms", "[]")
-                    if not isinstance(raw_symptoms, str) or len(raw_symptoms) > 512:
-                        raise HTTPException(422, "invalid_input")
-                    data = Input(
-                        crop=form.get("crop"),
-                        growth_stage=form.get("growth_stage", "unknown"),
-                        symptoms=json.loads(raw_symptoms),
-                        district_id=form.get("district_id") or None,
-                    )
-            except (ValidationError, ValueError, TypeError):
-                raise HTTPException(422, "invalid_input") from None
-            weather = Weather(status="disabled")
-            if settings.weather_enabled:
-                from services.api.weather import forecast
+        try:
+            async with request.form(max_files=0, max_fields=8, max_part_size=BODY_LIMIT) as form:
+                if "image" in form:
+                    raise HTTPException(415, "uploads_disabled")
+                if set(form) - {"crop", "symptoms", "district_id", "growth_stage"}:
+                    raise HTTPException(422, "invalid_input")
+                if any(len(form.getlist(k)) > 1 for k in form):
+                    raise HTTPException(422, "invalid_input")
+                raw_symptoms = form.get("symptoms", "[]")
+                if not isinstance(raw_symptoms, str) or len(raw_symptoms) > 512:
+                    raise HTTPException(422, "invalid_input")
+                data = Input(
+                    crop=form.get("crop"),
+                    growth_stage=form.get("growth_stage", "unknown"),
+                    symptoms=json.loads(raw_symptoms),
+                    district_id=form.get("district_id") or None,
+                )
+        except (ValidationError, ValueError, TypeError):
+            raise HTTPException(422, "invalid_input") from None
+        try:
+            async with asyncio.timeout(ANALYZE_TIMEOUT):
+                weather = Weather(status="disabled")
+                if settings.weather_enabled:
+                    from services.api.weather import forecast
 
-                weather = await forecast(data.district_id)
-            try:
+                    weather = await forecast(data.district_id)
                 knowledge, cards, sources, ai = await advise(data, settings, weather)
-            except (OSError, ValueError, KeyError):
-                raise HTTPException(503, "unavailable") from None
-            return Result(
-                crop=data.crop,
-                growth_stage=data.growth_stage,
-                request_id=str(uuid.uuid4()),
-                message_bn="পূর্বাভাস ও জমির তথ্য থেকে শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।",
-                observations=data.symptoms,
-                district_id=data.district_id,
-                image=ImageStatus(
-                    status="not_provided",
-                    message_bn="এই সেবায় ছবি আপলোড করা যায় না। ফসল ও জমির তথ্য থেকে নির্দেশনা সাজানো হয়েছে।",
-                ),
-                ai=ai,
-                advice=cards,
-                sources=sources,
-                weather=weather,
-                next_steps_bn=[
-                    "লক্ষণ বাড়লে বা একাধিক গাছে ছড়ালে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে জানান।",
-                    "দিনের আলোতে পাতার দুই পাশ ও পুরো গাছের ছবি রাখুন, যাতে বিশেষজ্ঞকে দেখাতে পারেন।",
-                ] if data.symptoms else [
-                    "পূর্বাভাস ও আপনার মাঠের অবস্থা না মিললে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।",
-                ],
-                limitations_bn=[
-                    "পূর্বাভাস জেলার নির্দিষ্ট স্থানের; আপনার জমিতে মাপা আবহাওয়া নয়।",
-                    "পূর্বাভাস অনিশ্চিত; সব সময়ের তথ্য নাও পাওয়া যেতে পারে।",
-                    "করণীয় আপনার দেওয়া ফসল ও বৃদ্ধির ধাপের ভিত্তিতে; জমির অবস্থা মিলিয়ে দেখুন।",
-                    "প্রাথমিক নির্দেশনা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-                ] + (["লক্ষণ থেকে রোগ, পোকা বা পুষ্টির ঘাটতি নিশ্চিত করা হয় না।"] if data.symptoms else []),
-                knowledge_version=knowledge["version"],
-            )
+        except (TimeoutError, OSError, ValueError, KeyError):
+            raise HTTPException(503, "unavailable") from None
+        return Result(
+            crop=data.crop,
+            growth_stage=data.growth_stage,
+            request_id=str(uuid.uuid4()),
+            message_bn="পূর্বাভাস ও জমির তথ্য থেকে শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।",
+            observations=data.symptoms,
+            district_id=data.district_id,
+            image=ImageStatus(
+                status="not_provided",
+                message_bn="এই সেবায় ছবি আপলোড করা যায় না। ফসল ও জমির তথ্য থেকে নির্দেশনা সাজানো হয়েছে।",
+            ),
+            ai=ai,
+            advice=cards,
+            sources=sources,
+            weather=weather,
+            next_steps_bn=[
+                "লক্ষণ বাড়লে বা একাধিক গাছে ছড়ালে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে জানান।",
+                "দিনের আলোতে পাতার দুই পাশ ও পুরো গাছের ছবি রাখুন, যাতে বিশেষজ্ঞকে দেখাতে পারেন।",
+            ]
+            if data.symptoms
+            else [
+                "পূর্বাভাস ও আপনার মাঠের অবস্থা না মিললে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।",
+            ],
+            limitations_bn=[
+                "পূর্বাভাস জেলার নির্দিষ্ট স্থানের; আপনার জমিতে মাপা আবহাওয়া নয়।",
+                "পূর্বাভাস অনিশ্চিত; সব সময়ের তথ্য নাও পাওয়া যেতে পারে।",
+                "করণীয় আপনার দেওয়া ফসল ও বৃদ্ধির ধাপের ভিত্তিতে; জমির অবস্থা মিলিয়ে দেখুন।",
+                "প্রাথমিক নির্দেশনা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+            ]
+            + (["লক্ষণ থেকে রোগ, পোকা বা পুষ্টির ঘাটতি নিশ্চিত করা হয় না।"] if data.symptoms else []),
+            knowledge_version=knowledge["version"],
+        )
 
     dist = ROOT / "apps" / "web" / "dist"
     assets_mounted = (dist / "assets").is_dir()
@@ -393,7 +310,7 @@ def create_app(settings=None):
     async def index():
         if (dist / "index.html").is_file():
             return FileResponse(dist / "index.html")
-        return error(503, "unavailable")
+        return request_error(503, "unavailable")
 
     return app
 

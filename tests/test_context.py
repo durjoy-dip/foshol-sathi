@@ -25,26 +25,47 @@ def test_context_changes_applicability(rain):
     assert asyncio.run(advisory.advise(data, Settings(), w))[1][0]["id"] == "drainage"
 
 
-def test_timeout_retains_single_job_until_completion(monkeypatch):
+@pytest.mark.parametrize("end_wait", ["timeout", "cancel"])
+def test_inference_wait_ends_without_releasing_background_job(monkeypatch, end_wait):
     entered = threading.Event()
     release = threading.Event()
+    calls = []
 
-    def slow(*args):
-        entered.set()
-        release.wait(2)
-        return []
+    def rank(observations, cards, context):
+        calls.append(cards)
+        if len(calls) == 1:
+            entered.set()
+            assert release.wait(5)
+        return cards
 
     async def scenario():
-        monkeypatch.setattr(advisory, "INFERENCE_DEADLINE", 0.03)
-        monkeypatch.setattr(local_model, "rank", slow)
-        with pytest.raises(TimeoutError):
-            await advisory.bounded_rank([], [], {})
-        assert entered.is_set()
-        with pytest.raises(RuntimeError, match="busy"):
-            await advisory.bounded_rank([], [], {})
-        release.set()
-        await asyncio.sleep(0.05)
-        assert advisory._job.done()
+        monkeypatch.setattr(advisory, "_job", None)
+        monkeypatch.setattr(advisory, "INFERENCE_DEADLINE", 0.1 if end_wait == "timeout" else 5)
+        monkeypatch.setattr(local_model, "available", lambda: True)
+        monkeypatch.setattr(local_model, "rank", rank)
+        data = Input(crop="tomato", district_id="dhaka", symptoms=["spots"])
+        settings = Settings(local_ai=True)
+        task = asyncio.create_task(advisory.advise(data, settings))
+        try:
+            assert await asyncio.to_thread(entered.wait, 1)
+            if end_wait == "cancel":
+                task.cancel()
+                with pytest.raises(asyncio.CancelledError):
+                    await task
+            else:
+                assert (await task)[-1].mode == "source_lookup"
+            job = advisory._job
+            assert not job.done()
+            for _ in range(2):
+                assert (await advisory.advise(data, settings))[-1].mode == "source_lookup"
+            assert advisory._job is job
+            assert len(calls) == 1
+        finally:
+            release.set()
+            if advisory._job is not None:
+                await asyncio.wrap_future(advisory._job)
+        assert (await advisory.advise(data, settings))[-1].mode == "ai_selection"
+        assert len(calls) == 2
 
     asyncio.run(scenario())
 

@@ -89,7 +89,7 @@ def test_chunked_request_limit_without_content_length(client):
     chunks = [
         b'--FOSHOL\r\nContent-Disposition: form-data; name="symptoms"\r\n\r\n'
     ]
-    chunks += [b"x" * (1024**2)] * 7
+    chunks += [b"x" * (BODY_LIMIT // 2)] * 2
     chunks += [b"\r\n--FOSHOL--\r\n"]
     r = client.post(
         "/api/v1/analyze",
