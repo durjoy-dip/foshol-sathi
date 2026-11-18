@@ -97,6 +97,9 @@ def validate(payload, district_id, now, start_override=None):
         temps = []
         humidity = []
         while cursor in lookup:
+            if start_override is not None and cursor == limit:
+                # This midnight belongs to the next Bangladesh calendar day.
+                break
             details = lookup[cursor]["data"].get("instant", {}).get("details", {})
             for key, values, low, high in [
                 ("air_temperature", temps, -90, 65),

@@ -36,9 +36,10 @@ test('guided recovery clears uncertain soil and confirms the selected crop', asy
   await selectDistrict(page, '#chat-district', 'dhaka');
   const latest = page.locator('.chat-answer').last();
   await question(page, 'মাটি এখন শুকনো');
-  await question(page, 'মাটির অবস্থা অজানা। সেচ দেব?');
+  await question(page, 'মাটি শুকনো কিনা জানি না। সেচ দেব?');
   await expect(latest.locator('.chat-action')).toHaveCount(0);
   await expect(latest).toContainText('মাটি দেখে');
+  await expect(page.getByRole('button', {name:'টমেটো নিশ্চিত করুন'})).toHaveCount(0);
   await page.getByRole('button', {name:'টমেটো · মাটি এখন ভেজা'}).click();
   await expect(latest).toContainText('ভেজা বলেছেন');
   await question(page, 'কাঁচামরিচের মাটি শুকনো। সেচ দেব?');

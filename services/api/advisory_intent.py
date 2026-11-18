@@ -9,7 +9,14 @@ from dataclasses import dataclass
 from datetime import date
 from itertools import pairwise
 
-from services.api.observations import ACTION, canonical, grammar, soil_observation, words
+from services.api.observations import (
+    ACTION,
+    UNCERTAIN_SOIL,
+    canonical,
+    grammar,
+    soil_observation,
+    words,
+)
 from services.api.registry import CROPS
 
 NAMES = {
@@ -183,6 +190,8 @@ def interpret(text, crop, *, short_soil=False):
     soil = soil_observation(body, allow_short=short_soil and not named)
     if soil:
         return Intent("irrigation", named, soil)
+    if UNCERTAIN_SOIL.fullmatch(body):
+        return Intent("soil_confirmation", named)
     # Keep internal punctuation intact. Only the final terminator is optional.
     body = body.removesuffix("?").removesuffix("।").removesuffix("!")
     for topic, pattern in QUESTIONS.items():

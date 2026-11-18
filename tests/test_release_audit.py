@@ -154,6 +154,42 @@ def test_soil_conflict_with_no_prior_context(question):
         assert reply["status"] == "clarify" and not reply["advice"]
 
 
+@pytest.mark.parametrize("prior_soil", [None, "শুকনো"])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "মাটি শুকনো কিনা জানি না। সেচ দেব?",
+        "মাটি শুকনো, নাকি ভেজা বুঝতে পারছি না। সেচ দেব?",
+        "মাটির অবস্থা অজানা। সেচ দেব?",
+    ],
+)
+def test_uncertain_soil_requests_moisture_confirmation_for_known_crop(prior_soil, question):
+    with TestClient(create_app(Settings())) as client:
+        prior = ask(client, f"মাটি এখন {prior_soil}")["context"] if prior_soil else None
+        uncertain = ask(client, question, context=prior)
+        followup = ask(client, "সেচ দেব?", context=uncertain["context"])
+        for reply in (uncertain, followup):
+            assert reply["status"] == "clarify"
+            assert reply["context"]["topic"] == "soil_confirmation"
+            assert reply["context"]["soil_moisture"] == "unknown"
+            assert not reply["context"]["requires_crop_confirmation"]
+            assert "ফসল নিশ্চিত" not in reply["answer_bn"]
+            assert reply["clarification_bn"] == "মাটি দেখে এখন ভেজা নাকি শুকনো নিশ্চিত করুন।"
+            assert not reply["advice"] and not reply["sources"] and not reply["weather"]["periods"]
+        resolved = ask(client, "মাটি এখন ভেজা", context=followup["context"])
+        assert resolved["context"]["soil_moisture"] == "wet"
+        assert resolved["advice"][0]["id"] == "soil-moisture"
+
+
+def test_uncertain_soil_keeps_an_unresolved_crop_confirmation():
+    with TestClient(create_app(Settings())) as client:
+        mismatch = ask(client, "কাঁচামরিচের মাটি শুকনো। সেচ দেব?")
+        reply = ask(client, "মাটি শুকনো কিনা জানি না। সেচ দেব?", context=mismatch["context"])
+        assert reply["context"]["requires_crop_confirmation"]
+        assert reply["context"]["soil_moisture"] == "unknown"
+        assert not reply["advice"]
+
+
 @pytest.mark.parametrize(
     "question,state",
     [

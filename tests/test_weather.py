@@ -64,6 +64,31 @@ def test_met_validation(kind):
             weather.validate(p, "dhaka", now)
 
 
+def test_calendar_extrema_exclude_the_next_midnight_sample():
+    now = datetime(2026, 11, 18, 17, tzinfo=UTC)
+    start = now + timedelta(hours=1)
+    forecast = payload(now)
+    rows = forecast["properties"]["timeseries"]
+    rows[25]["data"]["instant"]["details"] = {"air_temperature": 15, "relative_humidity": 99}
+    rows[26]["data"]["instant"]["details"] = {"air_temperature": 20, "relative_humidity": 75}
+    del rows[26]["data"]["next_1_hours"]
+
+    result = weather.validate(forecast, "dhaka", now, start_override=start)
+
+    assert result.calendar_day == "2026-11-19"
+    day, partial = result.periods
+    assert day.complete
+    assert (day.start, day.end) == (start.isoformat(), rows[25]["time"])
+    assert day.precipitation_mm == 24
+    assert (result.temperature_min_c, result.temperature_max_c) == (25, 25)
+    assert (result.humidity_min_pct, result.humidity_max_pct) == (80, 80)
+    assert not partial.complete
+    assert (partial.start, partial.end) == (rows[25]["time"], rows[26]["time"])
+    assert partial.precipitation_mm == 1
+    assert (partial.temperature_min_c, partial.temperature_max_c) == (15, 20)
+    assert (partial.humidity_min_pct, partial.humidity_max_pct) == (75, 99)
+
+
 def test_consent_placeholder_and_cache(monkeypatch, tmp_path):
     monkeypatch.setenv("MET_TERMS_ACCEPTED", "true")
     monkeypatch.setenv("MET_CONTACT", "YOUR_EMAIL_ADDRESS")

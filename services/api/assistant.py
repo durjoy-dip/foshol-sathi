@@ -209,10 +209,21 @@ async def answer(data, settings, weather_override=None):
     )
     if legacy:
         crop_pending = any(
-            interpret(q, data.crop).topic in {"mismatch", "unparsed"} for q in data.history
+            interpret(q, data.crop).topic in {"mismatch", "unparsed", "soil_confirmation"}
+            for q in data.history
         )
+    needs_crop = (
+        crop_pending or ("crop" not in data.model_fields_set and prior is None)
+    ) and not intent.named_crop
     period_topic = PERIOD_TOPICS.get(previous, previous)
     had_weather = period_topic in FORECAST_TOPICS
+    if topic == "soil_confirmation":
+        return stop(
+            crop_prompt if needs_crop else "মাটির আর্দ্রতা এখনও নিশ্চিত হয়নি।",
+            topic,
+            prompt=soil_prompt,
+            confirm_crop=needs_crop,
+        )
     if topic in {"unparsed", "invalid_period"}:
         if hint in FORECAST_TOPICS or had_weather or topic == "invalid_period":
             target = hint if hint in FORECAST_TOPICS else period_topic if had_weather else "rain"
@@ -226,14 +237,15 @@ async def answer(data, settings, weather_override=None):
             prompt=soil_prompt if moisture_hint else None,
             confirm_crop=True,
         )
-    if (
-        crop_pending or ("crop" not in data.model_fields_set and prior is None)
-    ) and not intent.named_crop:
+    if needs_crop:
         if previous in PERIOD_TOPICS:
             return stop(PERIOD_PROMPT, previous, prompt=crop_prompt, confirm_crop=True)
         if previous == "soil_confirmation":
             return stop(crop_prompt, previous, prompt=soil_prompt, confirm_crop=True)
         return stop(crop_prompt, "clarify", confirm_crop=True)
+
+    if previous == "soil_confirmation" and topic in {"irrigation", "followup"} and not intent.soil:
+        return stop("মাটির আর্দ্রতা এখনও নিশ্চিত হয়নি।", previous, prompt=soil_prompt)
 
     period = intent.period
     used = bool(prior and (intent.soil or topic in {"followup", "period_choice"}))

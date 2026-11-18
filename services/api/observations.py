@@ -31,12 +31,21 @@ def grammar(pattern):
 
 SOIL = r"(?:মাটি|মাটিটা|মাটিটি|মাটিখানা) "
 MODIFIER = r"(?:(?:এখন|এখনও|এখনো|একদম|বেশ|খুব|একটু|পুরোপুরি) )*"
-STATE = r"(?:(?P<dry>শুকনো|শুকনা|শুষ্ক|শুস্ক|শুকিয়েছে|শুকিয়ে গেছে)|ভেজা|ভিজা|ভিজে আছে)"
+DRY = r"শুকনো|শুকনা|শুষ্ক|শুস্ক|শুকিয়েছে|শুকিয়ে গেছে"
+WET = r"ভেজা|ভিজা|ভিজে আছে"
+STATE = rf"(?:(?P<dry>{DRY})|{WET})"
 ACTION = r"(?:(?:কি|কী) কর(?:ব|বো)|(?:সেচ|পানি|জল) (?:দেব|দেবো|দিব|দিবো)(?: কি(?: না)?)?)"
 # A question mark is permitted on the action, never on the observation.
 ENDING = rf"(?:[।.!;,]? +{ACTION}[?।.!]?|[।.!]?)"
 STATEMENT = grammar(SOIL + MODIFIER + STATE + ENDING)
 SHORT_REPLY = grammar(MODIFIER + STATE + ENDING)
+UNCERTAIN_SOIL = grammar(
+    rf"(?:{SOIL}{MODIFIER}{STATE}"
+    r"(?: (?:হবে )?(?:কিনা|কি না) (?:জানি না|বুঝতে পারছি না)"
+    rf"|,? নাকি (?:{DRY}|{WET}) (?:জানি না|বুঝতে পারছি না)"
+    r"|[।,] (?:ভুলও হতে পারে|(?:তবে |কিন্তু )?(?:নিশ্চিত নই|এটা শুধু অনুমান)))"
+    r"|মাটির অবস্থা (?:অজানা|বুঝতে পারছি না))" + ENDING
+)
 
 
 def soil_observation(text, allow_short=False):
