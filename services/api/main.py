@@ -1,8 +1,7 @@
 import asyncio
-import io
 import json
+import math
 import os
-import tempfile
 import time
 import uuid
 from collections import defaultdict, deque
@@ -16,13 +15,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from PIL import Image, UnidentifiedImageError
 from pydantic import ValidationError
-from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.formparsers import MultiPartException
 
-from ml.common import decode
 from services.api.advisory import advise, load_knowledge
 from services.api.field_reference import (
     HealthRequest,
@@ -30,6 +26,7 @@ from services.api.field_reference import (
     health_response,
     regional_calendar,
 )
+from services.api.frontend import verify_frontend
 from services.api.registry import CROPS, CropId, CropRegistryEntry
 from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
 
@@ -96,7 +93,7 @@ class BodyTooLarge(MultiPartException):
     pass
 
 
-class UploadLimit:
+class RequestBodyLimit:
     def __init__(self, app):
         self.app = app
 
@@ -122,7 +119,7 @@ class UploadLimit:
                     "request_id": str(uuid.uuid4()),
                     "error": {
                         "code": "too_large",
-                        "message_bn": "ছবিটি বড়। ৫ MB-এর মধ্যে একটি ছবি দিন।",
+                        "message_bn": "অনুরোধটি আকারের সীমা ছাড়িয়েছে।",
                     },
                 },
                 413,
@@ -141,33 +138,6 @@ class UploadLimit:
         return await self.app(scope, bounded_receive, send)
 
 
-def validate_photo(payload):
-    if not payload:
-        raise HTTPException(422, "empty_photo")
-    if len(payload) > 5 * 1024**2:
-        raise HTTPException(413, "too_large")
-    try:
-        # Detect the actual type, never trust the filename or browser MIME.
-        with Image.open(io.BytesIO(payload)) as header:
-            if header.format not in {"JPEG", "PNG", "WEBP"} or getattr(header, "n_frames", 1) != 1:
-                raise HTTPException(415, "unsupported_image")
-        with tempfile.NamedTemporaryFile(prefix="foshol-", suffix=".image") as tmp:
-            tmp.write(payload)
-            tmp.flush()
-            with decode(Path(tmp.name)):
-                pass
-    except HTTPException:
-        raise
-    except (
-        UnidentifiedImageError,
-        OSError,
-        ValueError,
-        Image.DecompressionBombError,
-        Image.DecompressionBombWarning,
-    ):
-        raise HTTPException(422, "invalid_image") from None
-
-
 def create_app(settings=None):
     settings = settings or Settings.from_env()
     kb = load_knowledge()
@@ -182,7 +152,7 @@ def create_app(settings=None):
         yield
 
     app = FastAPI(title="Foshol Sathi advisory", version="0.4.0", lifespan=lifespan)
-    app.add_middleware(UploadLimit)
+    app.add_middleware(RequestBodyLimit)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.origins),
@@ -193,15 +163,31 @@ def create_app(settings=None):
     app.state.slots = asyncio.Semaphore(2)
     rates = defaultdict(deque)
 
+    def admit(request):
+        ip = request.client.host if request.client else "unknown"
+        now = time.monotonic()
+        for key in list(rates):
+            while rates[key] and rates[key][0] <= now - 60:
+                rates[key].popleft()
+            if not rates[key]:
+                del rates[key]
+        if len(rates) >= 1000 and ip not in rates:
+            raise HTTPException(429, "busy", headers={"Retry-After": "60"})
+        if len(rates.get(ip, ())) >= 10:
+            delay = max(1, math.ceil(rates[ip][0] + 60 - now))
+            raise HTTPException(429, "busy", headers={"Retry-After": str(delay)})
+        if app.state.slots.locked():
+            raise HTTPException(429, "busy", headers={"Retry-After": "1"})
+        rates[ip].append(now)
+
     @app.exception_handler(BodyTooLarge)
     async def oversized(request, exc):
         return error(413, "too_large")
 
-    def error(status, code):
+    def error(status, code, headers=None):
         messages = {
-            "too_large": "ছবিটি বড়। ৫ MB-এর মধ্যে একটি ছবি দিন।",
-            "unsupported_image": "JPG, PNG বা এক ফ্রেমের WebP ছবি দিন।",
-            "invalid_image": "ছবিটি পড়া যায়নি বা মাপ গ্রহণযোগ্য নয়। অন্য একটি ছবি দিন।",
+            "too_large": "অনুরোধটি আকারের সীমা ছাড়িয়েছে।",
+            "uploads_disabled": "এই সেবায় ফাইল বা ছবি আপলোড করা যায় না।",
             "busy": "এখন সেবা ব্যস্ত। একটু পরে আবার চেষ্টা করুন।",
             "unavailable": "পরামর্শ সেবা পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।",
         }
@@ -216,14 +202,17 @@ def create_app(settings=None):
                 },
             },
             status,
+            headers=headers,
         )
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request, exc):
+        if exc.detail == "Too many files. Maximum number of files is 0.":
+            return error(415, "uploads_disabled")
         if exc.detail == "too_large":
             return error(413, "too_large")
         return error(
-            exc.status_code, exc.detail if isinstance(exc.detail, str) else "invalid_input"
+            exc.status_code, exc.detail if isinstance(exc.detail, str) else "invalid_input", exc.headers
         )
 
     @app.exception_handler(RequestValidationError)
@@ -253,11 +242,14 @@ def create_app(settings=None):
     async def health():
         return {"status": "ok"}
 
-    @app.get("/readyz")
+    @app.get("/readyz", responses={503: {"description": "Required release artifacts unavailable"}})
     async def ready():
         try:
             load_knowledge()
-        except (OSError, ValueError, KeyError):
+            if not assets_mounted or not licenses_mounted:
+                return error(503, "unavailable")
+            verify_frontend(dist)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             return error(503, "unavailable")
         return {
             "status": "ready",
@@ -280,7 +272,7 @@ def create_app(settings=None):
             "crops": list(CROPS.values()),
             "symptoms": [{"id": k, "label_bn": v} for k, v in SYMPTOMS.items()],
             "districts": [{"id": k, "label_bn": v[0]} for k, v in DISTRICTS.items()],
-            "photo_analysis": "validation_only",
+            "photo_analysis": "disabled",
             "ai_configured": ai_configured(),
             "weather_enabled": settings.weather_enabled,
             "knowledge_review": kb["review_status"],
@@ -290,20 +282,7 @@ def create_app(settings=None):
 
     @app.post("/api/v1/assistant", response_model=ChatResult)
     async def assistant(request: Request, data: ChatInput):
-        ip = request.client.host if request.client else "unknown"
-        now = time.monotonic()
-        for key in list(rates):
-            while rates[key] and rates[key][0] < now - 60:
-                rates[key].popleft()
-            if not rates[key]:
-                del rates[key]
-        if (
-            (len(rates) >= 1000 and ip not in rates)
-            or len(rates[ip]) >= 10
-            or app.state.slots.locked()
-        ):
-            raise HTTPException(429, "busy")
-        rates[ip].append(now)
+        admit(request)
         async with app.state.slots:
             try:
                 async with asyncio.timeout(18):
@@ -314,6 +293,7 @@ def create_app(settings=None):
     @app.post(
         "/api/v1/analyze",
         response_model=Result,
+        responses={415: {"description": "File and photo uploads are disabled"}},
         openapi_extra={
             "requestBody": {
                 "required": True,
@@ -330,7 +310,6 @@ def create_app(settings=None):
                                 },
                                 "district_id": {"type": "string"},
                                 "growth_stage": {"type": "string", "default": "unknown"},
-                                "image": {"type": "string", "format": "binary"},
                             },
                             "additionalProperties": False,
                         }
@@ -340,24 +319,15 @@ def create_app(settings=None):
         },
     )
     async def analyze(request: Request):
-        ip = request.client.host if request.client else "unknown"
-        now = time.monotonic()
-        for key in list(rates):
-            while rates[key] and rates[key][0] < now - 60:
-                rates[key].popleft()
-            if not rates[key]:
-                del rates[key]
-        if len(rates) >= 1000 and ip not in rates:
-            raise HTTPException(429, "busy")
-        if len(rates[ip]) >= 10 or app.state.slots.locked():
-            raise HTTPException(429, "busy")
-        rates[ip].append(now)
+        admit(request)
         async with app.state.slots:
             try:
                 async with request.form(
-                    max_files=1, max_fields=8, max_part_size=BODY_LIMIT
+                    max_files=0, max_fields=8, max_part_size=BODY_LIMIT
                 ) as form:
-                    if set(form) - {"crop", "symptoms", "district_id", "image", "growth_stage"}:
+                    if "image" in form:
+                        raise HTTPException(415, "uploads_disabled")
+                    if set(form) - {"crop", "symptoms", "district_id", "growth_stage"}:
                         raise HTTPException(422, "invalid_input")
                     if any(len(form.getlist(k)) > 1 for k in form):
                         raise HTTPException(422, "invalid_input")
@@ -370,13 +340,6 @@ def create_app(settings=None):
                         symptoms=json.loads(raw_symptoms),
                         district_id=form.get("district_id") or None,
                     )
-                    photo = form.get("image")
-                    if photo is not None:
-                        if not isinstance(photo, UploadFile):
-                            raise HTTPException(422, "invalid_image")
-                        payload = await photo.read(5 * 1024**2 + 1)
-                        await asyncio.to_thread(validate_photo, payload)
-                        del payload
             except (ValidationError, ValueError, TypeError):
                 raise HTTPException(422, "invalid_input") from None
             weather = Weather(status="disabled")
@@ -396,10 +359,8 @@ def create_app(settings=None):
                 observations=data.symptoms,
                 district_id=data.district_id,
                 image=ImageStatus(
-                    status="validated_not_analyzed" if photo else "not_provided",
-                    message_bn="ছবিটি গ্রহণ ও যাচাই করা হয়েছে। কোনো মডেল দিয়ে ছবি বিশ্লেষণ বা রোগ শনাক্ত করা হয়নি।"
-                    if photo
-                    else "ছবি দেওয়া হয়নি; আপনার দেওয়া ফসল ও জমির তথ্য থেকে নির্দেশনা সাজানো হয়েছে।",
+                    status="not_provided",
+                    message_bn="এই সেবায় ছবি আপলোড করা যায় না। ফসল ও জমির তথ্য থেকে নির্দেশনা সাজানো হয়েছে।",
                 ),
                 ai=ai,
                 advice=cards,
@@ -421,16 +382,18 @@ def create_app(settings=None):
             )
 
     dist = ROOT / "apps" / "web" / "dist"
-    if (dist / "assets").is_dir():
+    assets_mounted = (dist / "assets").is_dir()
+    licenses_mounted = (dist / "licenses").is_dir()
+    if assets_mounted:
         app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
-    if (dist / "licenses").is_dir():
+    if licenses_mounted:
         app.mount("/licenses", StaticFiles(directory=dist / "licenses"), name="licenses")
 
     @app.get("/", include_in_schema=False)
     async def index():
         if (dist / "index.html").is_file():
             return FileResponse(dist / "index.html")
-        return JSONResponse({"message": "Build apps/web first, or use Vite on port 5173."})
+        return error(503, "unavailable")
 
     return app
 

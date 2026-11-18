@@ -10,6 +10,7 @@ import re
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -19,7 +20,12 @@ from services.api.schemas import DISTRICTS, ForecastPeriod, Weather
 log = logging.getLogger(__name__)
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data/private/met-cache"
 _lock = asyncio.Lock()
-_cache = {}  # retained for test compatibility; disk cache survives app restarts
+_pending_writes = {}  # preserve cooldowns across transient storage failures
+DHAKA = ZoneInfo("Asia/Dhaka")
+
+
+def tomorrow_date(now=None):
+    return (now or datetime.now(UTC)).astimezone(DHAKA).date() + timedelta(days=1)
 
 
 def configured():
@@ -146,125 +152,191 @@ def validate(payload, district_id, now, start_override=None):
         temperature_max_c=first.temperature_max_c,
         humidity_min_pct=first.humidity_min_pct,
         humidity_max_pct=first.humidity_max_pct,
-        calendar_day=start.astimezone(ZoneInfo("Asia/Dhaka")).date().isoformat()
-        if start_override
-        else None,
+        calendar_day=start.astimezone(DHAKA).date().isoformat() if start_override else None,
         source_url="https://api.met.no/weatherapi/locationforecast/2.0/",
         note_bn="জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
     )
 
 
+def read_cache(path):
+    if path in _pending_writes:
+        cached = _pending_writes[path]
+        try:
+            write_cache(path, cached)
+        except OSError:
+            log.warning("met_cache_write_still_unavailable")
+        return cached
+    try:
+        record = json.loads(path.read_text())
+    except FileNotFoundError:
+        return {}
+    if not isinstance(record, dict):
+        raise TypeError("Invalid weather cache record")
+    for key in ("next_request", "until"):
+        if key in record and (
+            not isinstance(record[key], (int, float)) or not math.isfinite(record[key])
+        ):
+            raise ValueError("Invalid weather cache cooldown")
+    return record
+
+
+def write_cache(path, record):
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as file:
+            temporary = Path(file.name)
+            json.dump(record, file)
+        temporary.replace(path)
+    except OSError:
+        _pending_writes[path] = record
+        raise
+    else:
+        _pending_writes.pop(path, None)
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                log.warning("met_cache_cleanup_failed")
+
+
+def cached_forecast(cached, district_id, now, start_override):
+    try:
+        retrieved = timestamp(cached["retrieved_at"])
+        if retrieved > now:
+            raise ValueError("Future cache retrieval")
+        result = validate(cached["payload"], district_id, now, start_override)
+        result.retrieved_at = retrieved.isoformat()
+        result.expires_at = cached.get("expires_at")
+        return result
+    except (KeyError, ValueError, TypeError, AttributeError, OverflowError):
+        return Weather(status="unavailable")
+
+
 async def forecast(district_id, calendar_day=None):
     if not configured():
         return Weather(status="disabled")
-    if district_id not in DISTRICTS:
+    if district_id not in DISTRICTS or calendar_day not in {None, "tomorrow"}:
         return Weather(status="unavailable")
     async with _lock:
         now = datetime.now(UTC)
         start_override = None
         if calendar_day == "tomorrow":
-            local = now.astimezone(ZoneInfo("Asia/Dhaka"))
-            start_override = (
-                local.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+            start_override = datetime.combine(
+                tomorrow_date(now), datetime.min.time(), tzinfo=DHAKA
             ).astimezone(UTC)
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        backoff_path = CACHE_DIR / "provider-backoff.json"
-        try:
-            backoff = json.loads(backoff_path.read_text())
-        except (OSError, ValueError):
-            backoff = {}
-        if backoff.get("blocked") or now.timestamp() < backoff.get("until", 0):
-            return Weather(status="unavailable")
         path = CACHE_DIR / (district_id + ".json")
+        backoff_path = CACHE_DIR / "provider-backoff.json"
+        fallback = Weather(status="unavailable")
         try:
-            cached = json.loads(path.read_text())
-        except (OSError, ValueError):
-            cached = {}
-        if cached.get("blocked"):
-            return Weather(status="unavailable")
-        if now.timestamp() < cached.get("next_request", 0):
-            try:
-                result = validate(cached["payload"], district_id, now, start_override)
-                result.retrieved_at = cached["retrieved_at"]
-                result.expires_at = cached.get("expires_at")
-                return result
-            except (KeyError, ValueError, TypeError):
-                return Weather(status="unavailable")
-        # Persist a cooldown BEFORE networking, including failures/restarts.
-        cached["next_request"] = now.timestamp() + 10800
-        path.write_text(json.dumps(cached))
-        headers = {
-            "User-Agent": "FosholSathi/0.7 (" + os.environ["MET_CONTACT"].strip() + ")",
-            "Accept-Encoding": "gzip, deflate",
-        }
-        if cached.get("last_modified"):
-            headers["If-Modified-Since"] = cached["last_modified"]
-        try:
-            async with asyncio.timeout(12):
-                async with (
-                    httpx.AsyncClient(timeout=8, trust_env=False, follow_redirects=True) as client,
-                    client.stream(
-                        "GET",
-                        "https://api.met.no/weatherapi/locationforecast/2.0/compact",
-                        params={
-                            "lat": f"{DISTRICTS[district_id][1]:.4f}",
-                            "lon": f"{DISTRICTS[district_id][2]:.4f}",
-                        },
-                        headers=headers,
-                    ) as response,
-                ):
-                    cached["http_status"] = response.status_code
-                    if response.status_code == 403:
-                        cached["blocked"] = True
-                        backoff_path.write_text(json.dumps({"blocked": True}))
-                    if response.status_code == 429:
-                        retry = response.headers.get("Retry-After", "")
-                        try:
-                            until = (
-                                now.timestamp() + int(retry)
-                                if retry.isdigit()
-                                else parsedate_to_datetime(retry).timestamp()
-                            )
-                            cached["next_request"] = max(cached["next_request"], until)
-                        except (ValueError, TypeError, OverflowError):
-                            pass
-                        backoff_path.write_text(json.dumps({"until": cached["next_request"]}))
-                    if response.status_code not in {200, 203, 304}:
-                        response.raise_for_status()
-                        raise ValueError("status")
-                    raw = bytearray()
-                    async for chunk in response.aiter_bytes():
-                        raw.extend(chunk)
-                        if len(raw) > 524288:
-                            raise ValueError("size")
-                    expiry = response.headers.get("Expires")
-                    if expiry:
-                        expires = parsedate_to_datetime(expiry)
-                        if expires.tzinfo is None:
-                            raise ValueError("expiry")
-                        cached["next_request"] = max(cached["next_request"], expires.timestamp())
-                        cached["expires_at"] = expires.isoformat()
-                    if response.status_code != 304:
-                        cached["payload"] = json.loads(raw)
-                        cached["last_modified"] = response.headers.get("Last-Modified")
-                    if response.status_code == 203:
-                        log.warning("weather_provider_deprecated")
-            result = validate(cached["payload"], district_id, now, start_override)
-            cached.pop("last_error", None)
-            cached["retrieved_at"] = now.isoformat()
-            path.write_text(json.dumps(cached))
-            result.expires_at = cached.get("expires_at")
-            return result
-        except (httpx.HTTPError, TimeoutError, ValueError, KeyError, TypeError, OSError) as exc:
-            cached["last_error"] = type(exc).__name__
-            # A transport failure did not yield a usable HTTP forecast. Avoid the
-            # previous three-hour outage, but never override provider Expires or
-            # HTTP refusal cooldowns. No immediate automatic retry is scheduled.
-            if isinstance(exc, (httpx.TransportError, TimeoutError)):
-                provider_expiry = 0
-                if cached.get("expires_at"):
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            cached = read_cache(path)
+            fallback = cached_forecast(cached, district_id, now, start_override)
+            backoff = read_cache(backoff_path)
+            if (
+                backoff.get("blocked")
+                or now.timestamp() < backoff.get("until", 0)
+                or cached.get("blocked")
+                or now.timestamp() < cached.get("next_request", 0)
+            ):
+                return fallback
+            return await refresh_forecast(
+                path, backoff_path, cached, district_id, now, start_override
+            )
+        except (OSError, ValueError, TypeError, OverflowError) as exc:
+            log.warning("met_cache_unavailable code=%s", type(exc).__name__)
+            return fallback
+
+
+async def refresh_forecast(path, backoff_path, cached, district_id, now, start_override):
+    # Persist a cooldown BEFORE networking, including failures/restarts.
+    cached["next_request"] = now.timestamp() + 10800
+    write_cache(path, cached)
+    headers = {
+        "User-Agent": "FosholSathi/0.7 (" + os.environ["MET_CONTACT"].strip() + ")",
+        "Accept-Encoding": "gzip, deflate",
+    }
+    if cached.get("last_modified"):
+        headers["If-Modified-Since"] = cached["last_modified"]
+    try:
+        async with asyncio.timeout(12):
+            async with (
+                httpx.AsyncClient(timeout=8, trust_env=False, follow_redirects=True) as client,
+                client.stream(
+                    "GET",
+                    "https://api.met.no/weatherapi/locationforecast/2.0/compact",
+                    params={
+                        "lat": f"{DISTRICTS[district_id][1]:.4f}",
+                        "lon": f"{DISTRICTS[district_id][2]:.4f}",
+                    },
+                    headers=headers,
+                ) as response,
+            ):
+                cached["http_status"] = response.status_code
+                if response.status_code == 403:
+                    cached["blocked"] = True
+                    write_cache(backoff_path, {"blocked": True})
+                if response.status_code == 429:
+                    retry = response.headers.get("Retry-After", "")
+                    try:
+                        until = (
+                            now.timestamp() + int(retry)
+                            if retry.isdigit()
+                            else parsedate_to_datetime(retry).timestamp()
+                        )
+                        cached["next_request"] = max(cached["next_request"], until)
+                    except (ValueError, TypeError, OverflowError):
+                        pass
+                    write_cache(backoff_path, {"until": cached["next_request"]})
+                if response.status_code not in {200, 203, 304}:
+                    response.raise_for_status()
+                    raise ValueError("status")
+                raw = bytearray()
+                async for chunk in response.aiter_bytes():
+                    raw.extend(chunk)
+                    if len(raw) > 524288:
+                        raise ValueError("size")
+                expiry = response.headers.get("Expires")
+                if expiry:
+                    expires = parsedate_to_datetime(expiry)
+                    if expires.tzinfo is None:
+                        raise ValueError("expiry")
+                    cached["next_request"] = max(cached["next_request"], expires.timestamp())
+                    cached["expires_at"] = expires.isoformat()
+                if response.status_code != 304:
+                    payload = json.loads(raw)
+                    validate(payload, district_id, now)
+                    cached["payload"] = payload
+                    cached["last_modified"] = response.headers.get("Last-Modified")
+                if response.status_code == 203:
+                    log.warning("weather_provider_deprecated")
+        if response.status_code == 304:
+            validate(cached["payload"], district_id, now)
+        cached.pop("last_error", None)
+        cached["retrieved_at"] = now.isoformat()
+        write_cache(path, cached)
+        return cached_forecast(cached, district_id, now, start_override)
+    except (
+        httpx.HTTPError,
+        TimeoutError,
+        ValueError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        OverflowError,
+    ) as exc:
+        cached["last_error"] = type(exc).__name__
+        # A transport failure did not yield a usable HTTP forecast. Avoid the
+        # previous three-hour outage, but never override provider Expires or
+        # HTTP refusal cooldowns. No immediate automatic retry is scheduled.
+        if isinstance(exc, (httpx.TransportError, TimeoutError)):
+            provider_expiry = 0
+            if cached.get("expires_at"):
+                try:
                     provider_expiry = datetime.fromisoformat(cached["expires_at"]).timestamp()
-                cached["next_request"] = max(now.timestamp() + 60, provider_expiry)
-            path.write_text(json.dumps(cached))
-            log.warning("met_forecast_unavailable code=%s", type(exc).__name__)
-            return Weather(status="unavailable")
+                except (ValueError, TypeError, OverflowError):
+                    pass
+            cached["next_request"] = max(now.timestamp() + 60, provider_expiry)
+        write_cache(path, cached)
+        log.warning("met_forecast_unavailable code=%s", type(exc).__name__)
+        return cached_forecast(cached, district_id, now, start_override)

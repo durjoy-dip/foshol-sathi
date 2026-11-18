@@ -1,0 +1,758 @@
+[
+  {
+    "path": "services/__init__.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/observations.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/local_model.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/field_reference.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/weather.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/advisory.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/schemas.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/main.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/__init__.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/crop_advisory.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/assistant.py",
+    "unchanged": true
+  },
+  {
+    "path": "services/api/registry.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/common.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/field_splits.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/transfer.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/class_map.json",
+    "unchanged": true
+  },
+  {
+    "path": "ml/models.lock.json",
+    "unchanged": true
+  },
+  {
+    "path": "ml/field_report.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/evaluate.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/__init__.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/metrics.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/ingest.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/inference.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/audit_data.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/policy.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/fetch_models.py",
+    "unchanged": true
+  },
+  {
+    "path": "ml/field_data.py",
+    "unchanged": true
+  },
+  {
+    "path": "content/advisory-model.lock.json",
+    "unchanged": true
+  },
+  {
+    "path": "content/regional_calendars.json",
+    "unchanged": true
+  },
+  {
+    "path": "content/disease_library.json",
+    "unchanged": true
+  },
+  {
+    "path": "content/knowledge.json",
+    "unchanged": true
+  },
+  {
+    "path": "content/locations.json",
+    "unchanged": true
+  },
+  {
+    "path": "content/locations-LICENSE.txt",
+    "unchanged": true
+  },
+  {
+    "path": "content/health_guidance.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase2_access.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/DISTRICT_WEATHER.md",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-lookup-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase91-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase91-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase86-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/verify_weather.py",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-assistant-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/corrections-browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/fixed-desktop.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/district-weather.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/run_browser.py",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase86-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase85-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/fixed-mobile.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase91a-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-workflow-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-assistant-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/preserved-evidence.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-workflow-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-water-regressions-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91a/browser-auto-phase91a-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-lookup-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase91-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/image-acquisition.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase91b-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase91-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/image-derivatives.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase86-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/library-mobile.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-assistant-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/corrections-browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/homepage-desktop.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/run_browser.py",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase86-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase85-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase91a-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-workflow-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/homepage-mobile.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase91b-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-assistant-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/preserved-evidence.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-workflow-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-water-regressions-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/browser-auto-phase91a-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91b/api-compatibility.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/evaluation-opened.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-lookup-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/dataset_audit.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-phase86-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-assistant-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/evaluation.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/training.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/run_browser.py",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-phase86-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/environment.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/analysis.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-phase85-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/frozen-policy.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-workflow-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/control_sources.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/predictions.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/source_test_per_class.csv",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-assistant-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/source_test_confusion.csv",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-workflow-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/browser-auto-water-regressions-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/external_screen_per_class.csv",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/protocol.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase86/external_screen_confusion.csv",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/browser-lookup-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/cases.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/browser-auto-assistant-both.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/browser-auto-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/browser-auto-phase85-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/browser-auto-workflow-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/tests.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85/browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase8/cases.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase8/comparison.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase8/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase4/local-ai-verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase4/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-lookup-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-assistant-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/run_browser.py",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-phase85-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-workflow-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-assistant-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-workflow-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase85-corrective/browser-auto-water-regressions-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/protected_files.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-lookup-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/homepage-browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-phase91-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-lookup-phase91-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-phase91-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-phase86-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-assistant-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/homepage-desktop.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/run_browser.py",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-phase86-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-phase85-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-phase85-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-workflow-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/homepage-mobile.png",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-assistant-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-water-regressions-desktop.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-workflow-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/browser-auto-water-regressions-mobile.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase91/visual-browser.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/resnet-calibrate-calibration.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/resnet-research-policy.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/convnext-research-policy.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/convnext-evaluate-smoke.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/resnet-evaluate-smoke.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/commands.txt",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/convnext-calibrate-calibration.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase3/summary.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase7/live-weather.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase7/matrix.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase7/comparison.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase7/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase6/matrix.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase6/comparison.json",
+    "unchanged": true
+  },
+  {
+    "path": "reports/phase6/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase86/source_test.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase86/train.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase86/validation.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase86/calibration.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase86/external_screen.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase3/calibration.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase3/final.jsonl",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase3/split-summary.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/manifests/phase3/smoke.jsonl",
+    "unchanged": true
+  }
+]

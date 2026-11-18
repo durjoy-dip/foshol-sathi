@@ -1,14 +1,11 @@
-"""API checks use synthetic image fixtures only for upload security, never model accuracy."""
+"""Public advisory API checks."""
 
-import io
 import json
-import tempfile
 from pathlib import Path
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from PIL import Image
 
 from services.api.advisory import load_knowledge
 from services.api.main import BODY_LIMIT, Settings, create_app
@@ -26,15 +23,9 @@ def submit(client, symptoms=None, **kw):
     return client.post("/api/v1/analyze", data=data, **kw)
 
 
-def photo(size=(640, 640), fmt="JPEG"):
-    b = io.BytesIO()
-    Image.new("RGB", size, "green").save(b, format=fmt)
-    return b.getvalue()
-
-
 def test_health_options_and_real_fallback(client):
     assert client.get("/healthz").status_code == 200
-    assert client.get("/readyz").json()["ai_configured"] is False
+    assert client.get("/api/v1/options").json()["photo_analysis"] == "disabled"
     assert len(client.get("/api/v1/options").json()["symptoms"]) == 6
     r = submit(client).json()
     assert r["ai"]["mode"] == "source_lookup" and r["ai"]["model"] is None
@@ -73,71 +64,30 @@ def test_citations_are_subset_of_reviewed_knowledge(client):
     assert all(s["url"].startswith("https://") for s in r["sources"])
 
 
-def test_valid_photo_never_runs_disease_classifier_or_saves_upload(client, monkeypatch):
-    import ml.inference
+@pytest.mark.parametrize("field", ["image", "another_file"])
+def test_upload_rejected_before_file_storage_or_decoding(client, monkeypatch, field):
+    from PIL import Image
+    from starlette import formparsers
 
-    monkeypatch.setattr(
-        ml.inference, "Classifier", lambda *a: pytest.fail("Disease classifier used")
-    )
-    before = set(Path(tempfile.gettempdir()).glob("foshol-*.image"))
-    r = submit(client, files={"image": ("../../bad.jpg", photo(), "image/jpeg")})
-    assert r.status_code == 200
-    body = r.json()
-    assert body["image"]["status"] == "validated_not_analyzed"
-    assert not body["image"]["analyzed_by_model"]
-    assert body["finding"] is None
-    assert not any(
-        k in json.dumps(body)
-        for k in ["confidence", "logits", "scores", "healthy_appearance", "bacterial_spot"]
-    )
-    assert set(Path(tempfile.gettempdir()).glob("foshol-*.image")) == before
+    def forbidden(*args, **kwargs):
+        pytest.fail("Public upload reached file storage or decoding")
+
+    monkeypatch.setattr(formparsers, "SpooledTemporaryFile", forbidden)
+    monkeypatch.setattr(Image, "open", forbidden)
+    r = submit(client, files={field: ("example.jpg", b"test file", "image/jpeg")})
+    assert r.status_code == 415
+    assert r.json()["error"]["code"] == "uploads_disabled"
+    assert submit(client, data={"image": "image text"}).status_code == 415
 
 
-@pytest.mark.parametrize(
-    "payload,expected",
-    [
-        (b"<svg/>", 422),
-        (photo(fmt="GIF"), 415),
-        (photo((64, 64)), 422),
-        (b"", 422),
-        (b"x" * (5 * 1024**2 + 1), 413),
-    ],
-)
-def test_upload_rejections(client, payload, expected):
-    before = set(Path(tempfile.gettempdir()).glob("foshol-*.image"))
-    r = submit(client, files={"image": ("leaf.jpg", payload, "image/jpeg")})
-    assert r.status_code == expected
-    assert set(Path(tempfile.gettempdir()).glob("foshol-*.image")) == before
-
-
-def test_animated_upload_rejected(client):
-    b = io.BytesIO()
-    Image.new("RGB", (300, 300), "red").save(
-        b,
-        format="WEBP",
-        save_all=True,
-        append_images=[Image.new("RGB", (300, 300), "blue")],
-        duration=100,
-    )
-    assert (
-        submit(client, files={"image": ("a.webp", b.getvalue(), "image/webp")}).status_code == 415
-    )
-
-
-def test_total_request_limit_and_multiple_files(client):
+def test_total_request_limit(client):
     assert client.post("/api/v1/analyze", content=b"x" * (BODY_LIMIT + 1)).status_code == 413
-    assert (
-        submit(
-            client, files=[("image", ("a.jpg", photo())), ("image", ("b.jpg", photo()))]
-        ).status_code
-        == 400
-    )
 
 
 def test_chunked_request_limit_without_content_length(client):
     boundary = b"FOSHOL"
     chunks = [
-        b'--FOSHOL\r\nContent-Disposition: form-data; name="image"; filename="leaf.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'
+        b'--FOSHOL\r\nContent-Disposition: form-data; name="symptoms"\r\n\r\n'
     ]
     chunks += [b"x" * (1024**2)] * 7
     chunks += [b"\r\n--FOSHOL--\r\n"]
@@ -223,3 +173,35 @@ def test_local_only_provider_configuration(monkeypatch):
     monkeypatch.setenv("OLLAMA_URL", "https://outside.invalid")
     with pytest.raises(ValueError, match="local"):
         Settings.from_env()
+
+
+def test_server_trusts_only_configured_proxy_peers(monkeypatch):
+    from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+
+    from services.api.serve import server_config
+
+    monkeypatch.delenv("TRUSTED_PROXY_IPS", raising=False)
+    monkeypatch.setenv("FORWARDED_ALLOW_IPS", "*")
+    config = server_config()
+    assert not config.proxy_headers and config.forwarded_allow_ips == []
+    monkeypatch.setenv("TRUSTED_PROXY_IPS", "192.0.2.1, ::1")
+    config = server_config()
+    assert config.proxy_headers and config.workers == 1
+    app = ProxyHeadersMiddleware(create_app(Settings()), trusted_hosts=config.forwarded_allow_ips)
+    # Exercise the same ASGI peer/header boundary as the selected server config.
+    def post(c, address):
+        return c.post("/api/v1/assistant", headers={"X-Forwarded-For": address},
+                      json={"district_id": "dhaka", "crop": "potato", "question": "সেচ দেব?"})
+
+    with TestClient(app, client=("192.0.2.2", 12000)) as direct:
+        for i in range(10):
+            assert post(direct, f"198.51.100.{i+1}").status_code == 200
+        limited = post(direct, "198.51.100.11")
+        assert limited.status_code == 429 and 1 <= int(limited.headers["Retry-After"]) <= 60
+    with TestClient(app, client=("192.0.2.1", 12001)) as proxy:
+        assert post(proxy, "192.0.2.2").status_code == 429
+        assert post(proxy, "192.0.2.3").status_code == 200
+    for invalid in ["*", "0.0.0.0/0", "not-an-address"]:
+        monkeypatch.setenv("TRUSTED_PROXY_IPS", invalid)
+        with pytest.raises(ValueError):
+            server_config()

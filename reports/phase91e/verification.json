@@ -1,0 +1,48 @@
+{
+  "phase": "9.1E",
+  "python": {
+    "passed": 493,
+    "seconds": 12.58
+  },
+  "browser": {
+    "passed": 167,
+    "groups": 23,
+    "failed_groups": 0
+  },
+  "viewports_px": [
+    360,
+    390,
+    440,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "build": {
+    "passed": true,
+    "js_kb": 311.64,
+    "js_gzip_kb": 92.47,
+    "css_kb": 44.83,
+    "css_gzip_kb": 9.18
+  },
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "protected_files_unchanged": 189,
+  "phase91d_photo_assets_unchanged": 7,
+  "district_comparison": "Identical tomato/seedling requests: Dhaka and Sylhet both had available rain/temperature forecasts; irrigation did not request weather. Original discrepancy not reproduced.",
+  "evidence": [
+    "browser.json",
+    "failed-groups-rerun.json",
+    "corrections-browser.json",
+    "browser-final.json",
+    "district-comparison.json",
+    "preservation.json"
+  ],
+  "limits": [
+    "No new attachment/screencast available in this turn",
+    "Chromium emulation, not farmer or physical-device validation",
+    "No independent agricultural review",
+    "No classifiers executed or reserved images opened"
+  ]
+}

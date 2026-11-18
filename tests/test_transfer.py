@@ -1,13 +1,11 @@
 """Synthetic engineering fixtures only; never field-accuracy evidence."""
 
-import io
 import json
 import time
 
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
-from PIL import Image
 
 from ml import transfer
 from ml.common import digest
@@ -142,14 +140,11 @@ def test_app_stays_advisory_only_when_vision_model_unavailable(monkeypatch):
         pytest.fail("Research image classifier must never be loaded by farmer API")
 
     monkeypatch.setattr(ml.inference, "Classifier", unavailable)
-    output = io.BytesIO()
-    Image.new("RGB", (256, 256), "green").save(output, format="PNG")
     with TestClient(create_app(Settings())) as client:
         for crop in ["tomato", "aman", "potato"]:
             r = client.post(
                 "/api/v1/analyze",
                 data={"crop": crop, "district_id": "dhaka"},
-                files={"image": ("fixture.png", output.getvalue(), "image/png")},
             )
             assert r.status_code == 200
             body = r.json()

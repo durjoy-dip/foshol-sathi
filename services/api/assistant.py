@@ -2,13 +2,15 @@
 
 import logging
 import time
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from services.api.advisory import bounded_rank, load_knowledge
-from services.api.observations import normalize, soil_observation
-from services.api.registry import ConversationContext, CropContext
+from services.api.advisory_intent import crop_mismatch, interpret
+from services.api.observations import normalize
+from services.api.registry import CROPS, ConversationContext, CropContext
 from services.api.schemas import DISTRICTS, Advice, AIStatus, Source, Weather
 
 log = logging.getLogger(__name__)
@@ -71,6 +73,13 @@ TOPICS = [
     ("irrigation", ["পানি", "জল", "সেচ", "শুকি", "শুক", "ভেজা", "আর্দ্র"]),
 ]
 
+FORECAST_TOPICS = {"rain", "temperature"}
+PERIOD_TOPICS = {f"period_{topic}": topic for topic in FORECAST_TOPICS}
+PERIOD_PROMPT = (
+    "কোন সময়ের পূর্বাভাস চান? এখানে পরবর্তী সময়ের সাধারণ পূর্বাভাস "
+    "বা আগামীকালের দিনের পূর্বাভাস পাওয়া যায়। অন্য নির্দিষ্ট সময়ের পূর্বাভাস এখানে পাওয়া যায় না।"
+)
+
 
 # Normalize keywords too: Bangla composed/decomposed letters should agree.
 def topic_for(text, crop="tomato"):
@@ -90,111 +99,196 @@ def topic_for(text, crop="tomato"):
         ]
     ):
         return "unsafe"
-    excluded = ["বেগুন", "মরিচ", "গম", "আমগাছ", "ক্রিকেট", "রাজনীতি", "bitcoin", "বোরো", "আউশ"]
-    if crop != "aman":
-        excluded += ["ধান", "আমন"]
-    if crop != "potato":
-        excluded += ["আলু"]
-    if crop != "tomato":
-        excluded += ["টমেটো", "টমাটো"]
-    if any(normalize(x) in n for x in excluded):
+    if crop_mismatch(text, crop) or any(normalize(x) in n for x in ["ক্রিকেট", "রাজনীতি", "bitcoin"]):
         return "unsupported"
-    for topic, words in TOPICS:
+    for topic, keywords in TOPICS:
         if topic == "waterlogging" and any(
             normalize(w) in n for w in ["পানি জমেনি", "জল জমেনি", "জলাবদ্ধতা নেই", "পানি আটকে নেই"]
         ):
             continue
-        if any(normalize(w) in n for w in words):
+        if any(normalize(w) in n for w in keywords):
             return topic
     return "clarify"
 
 
+def corroborates_weather(prior, last):
+    """A conflicting transcript may withdraw a date, never supply one."""
+    if last.topic not in {prior.topic, "followup", "period_choice"}:
+        return False
+    if isinstance(last.period, date):
+        return prior.forecast_day == last.period and prior.forecast_period == "tomorrow"
+    return last.period is None or last.period == prior.forecast_period
+
+
 async def answer(data, settings, weather_override=None):
     started = time.monotonic()
-    topic = topic_for(data.question, data.crop)
-    scope_ok = (
-        data.context is not None
-        and data.context.crop == data.crop
-        and data.context.district_id == data.district_id
-    )
-    context = (
-        data.context.model_copy()
-        if scope_ok
-        else ConversationContext(crop=data.crop, district_id=data.district_id)
-    )
-    history = data.history if data.context is None or scope_ok else []
-    n = normalize(data.question)
-    if topic not in {"unsafe", "unsupported"}:
-        observation = soil_observation(
-            data.question, allow_short=scope_ok and data.context.topic == "irrigation"
-        )
-        if observation is not None:
-            context.soil_moisture = observation
-            if topic in {"clarify", "soil"}:
-                topic = "irrigation"
-    used = bool(scope_ok and context.soil_moisture != "unknown")
-    if topic == "clarify" and any(
-        normalize(w) in normalize(data.question)
-        for w in ["তারপর", "তাহলে", "সেটা", "আর কী", "কীভাবে", "কখন"]
+    prior = data.context
+    if prior and (prior.crop, prior.district_id, prior.growth_stage) != (
+        data.crop,
+        data.district_id,
+        data.growth_stage,
     ):
-        if scope_ok and data.context.topic in {t for t, _ in TOPICS}:
-            topic = data.context.topic
-            used = True
-        for q in reversed(history):
-            if topic != "clarify":
-                break
-            candidate = topic_for(q, data.crop)
-            if candidate not in {"clarify", "unsafe", "unsupported"}:
-                topic = candidate
-                used = True
-                break
-    context.topic = topic
+        prior = None
+    legacy = bool(data.history and data.context is None)
+    if prior and prior.topic in FORECAST_TOPICS and data.history:
+        last = interpret(data.history[-1], data.crop)
+        if not corroborates_weather(prior, last):
+            prior = None
+            legacy = True
+    # Build outputs from the current turn. In particular a serialized wet/dry
+    # observation never authorizes a new irrigation recommendation.
+    context = ConversationContext(
+        crop=data.crop, district_id=data.district_id, growth_stage=data.growth_stage
+    )
+    weather = Weather(status="disabled")
     ai = AIStatus(
         mode="source_lookup",
         reason="not_configured",
         message_bn="উৎসভিত্তিক উত্তর; AI মডেল চালানো হয়নি।",
     )
-    weather = Weather(status="disabled")
-    if topic in {"unsafe", "unsupported", "clarify"}:
-        kind = (
-            "agricultural"
-            if any(
-                normalize(w) in n
-                for w in ["ধান", "আলু", "ফসল", "সেচ", "রোগ", "টমেটো", "বেগুন", "মরিচ", "গম", "আমগাছ"]
-            )
-            else "unrelated"
-        )
-        text = {
-            "unsafe": "রোগ নিশ্চিত করা, রাসায়নিকের মাত্রা বা অনিরাপদ নির্দেশ দিতে পারি না। স্থানীয় কৃষি কর্মকর্তার সাহায্য নিন।",
-            "unsupported": "নির্বাচিত ফসলের এই প্রশ্নে যথেষ্ট যাচাইকৃত তথ্য নেই। ফসল বদলাতে হলে নির্বাচন বদলান; অন্যথায় কৃষি কর্মকর্তার সাহায্য নিন।",
-            "clarify": "নির্বাচিত ফসলের কোন বিষয়ে জানতে চান—সেচ, বৃষ্টি, মাটি, মৌসুম বা ফল সংগ্রহ?",
-        }[topic]
-        if topic == "unsupported" and kind == "unrelated":
-            text = "কৃষির বাইরের এই বিষয়ে সহায়তা দিতে পারি না। নির্বাচিত ফসলের যত্ন নিয়ে প্রশ্ন করুন।"
+    label = CROPS[data.crop]["label_bn"]
+    crop_prompt = (
+        f"আপনি {label} বেছে নিয়েছেন। প্রশ্নটি কি এই ফসল নিয়ে? "
+        "ফসল নিশ্চিত করুন অথবা তালিকা থেকে সঠিক ফসল বেছে নিন।"
+    )
+    soil_prompt = "মাটি দেখে এখন ভেজা নাকি শুকনো নিশ্চিত করুন।"
+    guided = "ফসল নির্বাচন ও প্রস্তাবিত প্রশ্ন ব্যবহার করুন, অথবা আবহাওয়া ও যত্ন পাতায় যান।"
+
+    def stop(message, state, *, status="clarify", prompt=None, kind=None, confirm_crop=False):
+        context.topic = state
+        context.requires_crop_confirmation = confirm_crop
         return ChatResult(
-            status=topic,
-            topic=topic,
-            answer_bn=text,
+            status=status,
+            topic=status,
+            answer_bn=message,
+            clarification_bn=prompt,
+            unsupported_kind=kind,
             weather=weather,
             ai=ai,
             context=context,
-            unsupported_kind=kind,
         )
-    if topic in {"rain", "temperature"}:
+
+    # Loose topic hints only choose the refusal/clarification wording. Only
+    # interpret() can authorize an actionable topic or a forecast window.
+    hint = topic_for(data.question, data.crop)
+    intent = interpret(
+        data.question, data.crop, short_soil=bool(prior and prior.topic == "irrigation")
+    )
+    topic = intent.topic
+    if hint == "unsafe":
+        return stop(
+            "রোগ নিশ্চিত করা, রাসায়নিকের মাত্রা বা অনিরাপদ নির্দেশ দিতে পারি না। স্থানীয় কৃষি কর্মকর্তার সাহায্য নিন।",
+            "clarify",
+            status="unsafe",
+            confirm_crop=True,
+        )
+    if topic == "mismatch":
+        return stop(
+            crop_prompt, "clarify", status="unsupported", kind="agricultural", confirm_crop=True
+        )
+    if hint == "unsupported":
+        return stop(
+            "কৃষির বাইরের এই বিষয়ে সহায়তা দিতে পারি না। নির্বাচিত ফসলের যত্ন নিয়ে প্রশ্ন করুন।",
+            "clarify",
+            status="unsupported",
+            confirm_crop=True,
+            kind="unrelated",
+        )
+    previous = prior.topic if prior else ""
+    if topic == "confirm_crop":
+        if previous in PERIOD_TOPICS:
+            return stop(PERIOD_PROMPT, previous)
+        if previous == "soil_confirmation":
+            return stop(f"{label} নিশ্চিত হয়েছে।", previous, prompt=soil_prompt)
+        return stop(f"{label} নিশ্চিত হয়েছে। প্রস্তাবিত প্রশ্ন বেছে নিন।", "confirmed")
+
+    # Legacy history has no timestamp or binding to a farm selection. It can
+    # require clarification but cannot authorize advice for a previous turn.
+    crop_pending = bool(
+        prior and (prior.requires_crop_confirmation or previous in {"clarify", "unsupported"})
+    )
+    if legacy:
+        crop_pending = any(
+            interpret(q, data.crop).topic in {"mismatch", "unparsed"} for q in data.history
+        )
+    period_topic = PERIOD_TOPICS.get(previous, previous)
+    had_weather = period_topic in FORECAST_TOPICS
+    if topic in {"unparsed", "invalid_period"}:
+        if hint in FORECAST_TOPICS or had_weather or topic == "invalid_period":
+            target = hint if hint in FORECAST_TOPICS else period_topic if had_weather else "rain"
+            # Unknown words can also name a different crop. Bind the retry
+            # to an explicit crop and period instead of inheriting either.
+            return stop(PERIOD_PROMPT, "period_" + target, prompt=crop_prompt, confirm_crop=True)
+        moisture_hint = hint == "irrigation" or previous == "irrigation" or "মাটি" in data.question
+        return stop(
+            crop_prompt + " " + guided,
+            "soil_confirmation" if moisture_hint else "clarify",
+            prompt=soil_prompt if moisture_hint else None,
+            confirm_crop=True,
+        )
+    if (
+        crop_pending or ("crop" not in data.model_fields_set and prior is None)
+    ) and not intent.named_crop:
+        if previous in PERIOD_TOPICS:
+            return stop(PERIOD_PROMPT, previous, prompt=crop_prompt, confirm_crop=True)
+        if previous == "soil_confirmation":
+            return stop(crop_prompt, previous, prompt=soil_prompt, confirm_crop=True)
+        return stop(crop_prompt, "clarify", confirm_crop=True)
+
+    period = intent.period
+    used = bool(prior and (intent.soil or topic in {"followup", "period_choice"}))
+    if topic == "period_choice":
+        topic = period_topic if had_weather else "rain"
+    if topic == "followup":
+        if had_weather:
+            topic = period_topic
+        elif previous == "irrigation":
+            topic = "irrigation"
+        else:
+            return stop(
+                PERIOD_PROMPT if legacy else guided, "period_rain" if legacy else "confirmed"
+            )
+    context.topic = topic
+    context.soil_moisture = intent.soil or "unknown"
+    if topic in FORECAST_TOPICS:
+        from services.api.weather import forecast, tomorrow_date
+
+        tomorrow = tomorrow_date()
+        if period is None:
+            if previous in PERIOD_TOPICS or crop_pending or previous == "confirmed" or legacy:
+                return stop(PERIOD_PROMPT, "period_" + topic)
+            if had_weather:
+                used = True
+                if prior.forecast_day is not None and prior.forecast_period == "tomorrow":
+                    period = prior.forecast_day
+                elif prior.forecast_period == "rolling" and prior.forecast_day is None:
+                    period = "rolling"
+                else:
+                    return stop(PERIOD_PROMPT, "period_" + topic)
+            else:
+                period = "rolling"  # A complete, period-free weather question.
+        if isinstance(period, date):
+            if period != tomorrow:
+                return stop(PERIOD_PROMPT, "period_" + topic)
+            period = "tomorrow"
+        context.forecast_period = period
+        if period == "tomorrow":
+            context.forecast_day = tomorrow
         if weather_override is not None:
             weather = weather_override
         elif settings.weather_enabled:
-            from services.api.weather import forecast
-
             weather = await forecast(
-                data.district_id, calendar_day="tomorrow" if "আগামীকাল" in data.question else None
+                data.district_id, calendar_day="tomorrow" if period == "tomorrow" else None
             )
+        expected_day = tomorrow.isoformat() if period == "tomorrow" else None
+        if weather.status == "available" and weather.calendar_day != expected_day:
+            weather = Weather(status="unavailable")
     kb = load_knowledge()
     records = kb["assistant_records"]
     wanted = {
         "waterlogging": ["drainage"],
         "rain": ["drainage", "wet-foliage"],
-        "irrigation": ["soil-moisture", "soil-watering"],
+        "irrigation": ["soil-moisture"],
         "soil": ["soil-preparation"],
         "season": ["season-choice"],
         "temperature": ["transplant-care"],
@@ -248,7 +342,6 @@ async def answer(data, settings, weather_override=None):
                         "crop": data.crop,
                         "growth_stage": data.growth_stage,
                         "soil_moisture": context.soil_moisture,
-                        "previous_questions": history[-2:] if used else [],
                         "district": data.district_id,
                         "weather": weather.model_dump(),
                     },

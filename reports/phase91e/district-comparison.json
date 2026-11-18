@@ -1,0 +1,330 @@
+[
+  {
+    "district": "dhaka",
+    "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+    "http_status": 200,
+    "status": "answered",
+    "topic": "rain",
+    "weather": {
+      "periods": [
+        {
+          "start": "2026-11-17T18:00:00+00:00",
+          "end": "2026-11-18T18:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 0,
+          "temperature_min_c": 19.4,
+          "temperature_max_c": 28.2,
+          "humidity_min_pct": 48.7,
+          "humidity_max_pct": 82.3
+        },
+        {
+          "start": "2026-11-18T18:00:00+00:00",
+          "end": "2026-11-19T18:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 12.5,
+          "temperature_min_c": 22.5,
+          "temperature_max_c": 24.9,
+          "humidity_min_pct": 74.9,
+          "humidity_max_pct": 96.3
+        },
+        {
+          "start": "2026-11-19T18:00:00+00:00",
+          "end": "2026-11-20T18:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 8.3,
+          "temperature_min_c": 22.1,
+          "temperature_max_c": 26.7,
+          "humidity_min_pct": 61.1,
+          "humidity_max_pct": 97.9
+        }
+      ],
+      "calendar_day": "2026-11-18",
+      "provider": "MET Norway",
+      "updated_at": "2026-11-17T07:19:50+00:00",
+      "expires_at": "2026-11-17T07:55:14+00:00",
+      "temperature_min_c": 19.4,
+      "temperature_max_c": 28.2,
+      "humidity_min_pct": 48.7,
+      "humidity_max_pct": 82.3,
+      "status": "available",
+      "retrieved_at": "2026-11-17T07:37:52.366479+00:00",
+      "forecast_start": "2026-11-17T18:00:00+00:00",
+      "forecast_end": "2026-11-18T18:00:00+00:00",
+      "precipitation_mm": 0,
+      "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+      "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+      "advice_source_ids": []
+    },
+    "ai": {
+      "mode": "ai_selection",
+      "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "method": "local_reranking",
+      "reason": "completed",
+      "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+    },
+    "seconds": 3.4032279169999997
+  },
+  {
+    "district": "dhaka",
+    "question": "গরমে টমেটোর চারা কীভাবে লাগাব?",
+    "http_status": 200,
+    "status": "answered",
+    "topic": "temperature",
+    "weather": {
+      "periods": [
+        {
+          "start": "2026-11-17T09:00:00+00:00",
+          "end": "2026-11-18T09:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 0,
+          "temperature_min_c": 19.4,
+          "temperature_max_c": 28.9,
+          "humidity_min_pct": 48.7,
+          "humidity_max_pct": 82.3
+        },
+        {
+          "start": "2026-11-18T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 10.7,
+          "temperature_min_c": 22.5,
+          "temperature_max_c": 28.2,
+          "humidity_min_pct": 48.7,
+          "humidity_max_pct": 94.9
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-11-20T06:00:00+00:00",
+          "complete": false,
+          "precipitation_mm": 8,
+          "temperature_min_c": 22.4,
+          "temperature_max_c": 26.7,
+          "humidity_min_pct": 61.1,
+          "humidity_max_pct": 97.9
+        }
+      ],
+      "calendar_day": null,
+      "provider": "MET Norway",
+      "updated_at": "2026-11-17T07:19:50+00:00",
+      "expires_at": "2026-11-17T07:55:14+00:00",
+      "temperature_min_c": 19.4,
+      "temperature_max_c": 28.9,
+      "humidity_min_pct": 48.7,
+      "humidity_max_pct": 82.3,
+      "status": "available",
+      "retrieved_at": "2026-11-17T07:37:52.366479+00:00",
+      "forecast_start": "2026-11-17T09:00:00+00:00",
+      "forecast_end": "2026-11-18T09:00:00+00:00",
+      "precipitation_mm": 0,
+      "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+      "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+      "advice_source_ids": []
+    },
+    "ai": {
+      "mode": "ai_selection",
+      "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "method": "local_reranking",
+      "reason": "completed",
+      "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+    },
+    "seconds": 0.2061263829999998
+  },
+  {
+    "district": "dhaka",
+    "question": "টমেটো গাছে কখন পানি দেব?",
+    "http_status": 200,
+    "status": "answered",
+    "topic": "irrigation",
+    "weather": {
+      "periods": [],
+      "calendar_day": null,
+      "provider": "MET Norway",
+      "updated_at": null,
+      "expires_at": null,
+      "temperature_min_c": null,
+      "temperature_max_c": null,
+      "humidity_min_pct": null,
+      "humidity_max_pct": null,
+      "status": "disabled",
+      "retrieved_at": null,
+      "forecast_start": null,
+      "forecast_end": null,
+      "precipitation_mm": null,
+      "note_bn": null,
+      "source_url": null,
+      "advice_source_ids": []
+    },
+    "ai": {
+      "mode": "ai_selection",
+      "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "method": "local_reranking",
+      "reason": "completed",
+      "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+    },
+    "seconds": 0.30785798799999975
+  },
+  {
+    "district": "sylhet",
+    "question": "আগামীকাল বৃষ্টি হলে কী করব?",
+    "http_status": 200,
+    "status": "answered",
+    "topic": "rain",
+    "weather": {
+      "periods": [
+        {
+          "start": "2026-11-17T18:00:00+00:00",
+          "end": "2026-11-18T18:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 0,
+          "temperature_min_c": 17.6,
+          "temperature_max_c": 29.9,
+          "humidity_min_pct": 43.3,
+          "humidity_max_pct": 88.9
+        },
+        {
+          "start": "2026-11-18T18:00:00+00:00",
+          "end": "2026-11-19T18:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 0.5,
+          "temperature_min_c": 20.5,
+          "temperature_max_c": 28.3,
+          "humidity_min_pct": 56.3,
+          "humidity_max_pct": 93.7
+        },
+        {
+          "start": "2026-11-19T18:00:00+00:00",
+          "end": "2026-11-20T18:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 1.9,
+          "temperature_min_c": 21.4,
+          "temperature_max_c": 28.4,
+          "humidity_min_pct": 60.7,
+          "humidity_max_pct": 98.8
+        }
+      ],
+      "calendar_day": "2026-11-18",
+      "provider": "MET Norway",
+      "updated_at": "2026-11-17T08:20:55+00:00",
+      "expires_at": "2026-11-17T09:15:10+00:00",
+      "temperature_min_c": 17.6,
+      "temperature_max_c": 29.9,
+      "humidity_min_pct": 43.3,
+      "humidity_max_pct": 88.9,
+      "status": "available",
+      "retrieved_at": "2026-11-17T08:43:48.305726+00:00",
+      "forecast_start": "2026-11-17T18:00:00+00:00",
+      "forecast_end": "2026-11-18T18:00:00+00:00",
+      "precipitation_mm": 0,
+      "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+      "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+      "advice_source_ids": []
+    },
+    "ai": {
+      "mode": "ai_selection",
+      "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "method": "local_reranking",
+      "reason": "completed",
+      "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+    },
+    "seconds": 0.4446898890000002
+  },
+  {
+    "district": "sylhet",
+    "question": "গরমে টমেটোর চারা কীভাবে লাগাব?",
+    "http_status": 200,
+    "status": "answered",
+    "topic": "temperature",
+    "weather": {
+      "periods": [
+        {
+          "start": "2026-11-17T09:00:00+00:00",
+          "end": "2026-11-18T09:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 0,
+          "temperature_min_c": 17.6,
+          "temperature_max_c": 29.9,
+          "humidity_min_pct": 43.3,
+          "humidity_max_pct": 88.9
+        },
+        {
+          "start": "2026-11-18T09:00:00+00:00",
+          "end": "2026-11-19T09:00:00+00:00",
+          "complete": true,
+          "precipitation_mm": 0,
+          "temperature_min_c": 20.5,
+          "temperature_max_c": 29.4,
+          "humidity_min_pct": 49.5,
+          "humidity_max_pct": 92.1
+        },
+        {
+          "start": "2026-11-19T09:00:00+00:00",
+          "end": "2026-11-20T06:00:00+00:00",
+          "complete": false,
+          "precipitation_mm": 2.4,
+          "temperature_min_c": 21.4,
+          "temperature_max_c": 28.4,
+          "humidity_min_pct": 56.3,
+          "humidity_max_pct": 98.8
+        }
+      ],
+      "calendar_day": null,
+      "provider": "MET Norway",
+      "updated_at": "2026-11-17T08:20:55+00:00",
+      "expires_at": "2026-11-17T09:15:10+00:00",
+      "temperature_min_c": 17.6,
+      "temperature_max_c": 29.9,
+      "humidity_min_pct": 43.3,
+      "humidity_max_pct": 88.9,
+      "status": "available",
+      "retrieved_at": "2026-11-17T08:43:48.305726+00:00",
+      "forecast_start": "2026-11-17T09:00:00+00:00",
+      "forecast_end": "2026-11-18T09:00:00+00:00",
+      "precipitation_mm": 0,
+      "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+      "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+      "advice_source_ids": []
+    },
+    "ai": {
+      "mode": "ai_selection",
+      "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "method": "local_reranking",
+      "reason": "completed",
+      "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+    },
+    "seconds": 0.2474451629999994
+  },
+  {
+    "district": "sylhet",
+    "question": "টমেটো গাছে কখন পানি দেব?",
+    "http_status": 200,
+    "status": "answered",
+    "topic": "irrigation",
+    "weather": {
+      "periods": [],
+      "calendar_day": null,
+      "provider": "MET Norway",
+      "updated_at": null,
+      "expires_at": null,
+      "temperature_min_c": null,
+      "temperature_max_c": null,
+      "humidity_min_pct": null,
+      "humidity_max_pct": null,
+      "status": "disabled",
+      "retrieved_at": null,
+      "forecast_start": null,
+      "forecast_end": null,
+      "precipitation_mm": null,
+      "note_bn": null,
+      "source_url": null,
+      "advice_source_ids": []
+    },
+    "ai": {
+      "mode": "ai_selection",
+      "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+      "method": "local_reranking",
+      "reason": "completed",
+      "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+    },
+    "seconds": 0.4508196469999993
+  }
+]

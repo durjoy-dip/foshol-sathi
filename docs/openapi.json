@@ -172,6 +172,9 @@
                 "schema": {}
               }
             }
+          },
+          "503": {
+            "description": "Required release artifacts unavailable"
           }
         }
       }
@@ -323,10 +326,6 @@
                   "growth_stage": {
                     "type": "string",
                     "default": "unknown"
-                  },
-                  "image": {
-                    "type": "string",
-                    "format": "binary"
                   }
                 },
                 "additionalProperties": false,
@@ -350,6 +349,9 @@
                 }
               }
             }
+          },
+          "415": {
+            "description": "File and photo uploads are disabled"
           }
         }
       }
@@ -619,11 +621,36 @@
             "maxLength": 80,
             "title": "District Id"
           },
+          "growth_stage": {
+            "type": "string",
+            "title": "Growth Stage",
+            "default": "unknown"
+          },
           "topic": {
             "type": "string",
             "maxLength": 30,
             "title": "Topic",
             "default": ""
+          },
+          "requires_crop_confirmation": {
+            "type": "boolean",
+            "title": "Requires Crop Confirmation",
+            "default": false
+          },
+          "forecast_period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "rolling",
+                  "tomorrow"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Period"
           },
           "soil_moisture": {
             "type": "string",
@@ -634,6 +661,18 @@
             ],
             "title": "Soil Moisture",
             "default": "unknown"
+          },
+          "forecast_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Day"
           }
         },
         "type": "object",
@@ -822,10 +861,7 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": [
-              "not_provided",
-              "validated_not_analyzed"
-            ],
+            "const": "not_provided",
             "title": "Status"
           },
           "analyzed_by_model": {

@@ -15,28 +15,28 @@ for(const width of [360,390,440,768,1024,1440]){
   const fields=page.locator('.feature-climate img');await fields.scrollIntoViewIfNeeded();await expect.poll(()=>fields.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:info.outputPath(`homepage-${width}.png`),fullPage:true});
   await openNavigation(page);await nav.getByRole('link',{name:names[0],exact:true}).click();await selectDistrict(page,'#district','dhaka');await page.locator('#crop').selectOption('aman');await page.locator('#stage').selectOption('flowering');
-  await openNavigation(page);await nav.getByRole('link',{name:names[1],exact:true}).click();await expect(page.locator('#chat-district')).toHaveValue('ঢাকা');await expect(page.locator('#chat-crop')).toHaveValue('aman');await expect(page.locator('#chat-stage')).toHaveValue('flowering');
+  await openNavigation(page);await nav.getByRole('link',{name:names[1],exact:true}).click();await expect(page.locator('#chat-district')).toHaveValue('');await expect(page.locator('#chat-crop')).toHaveValue('');await expect(page.locator('#chat-stage')).toBeDisabled();
   await openNavigation(page);await expect(nav.locator('[aria-current=page]')).toHaveText(names[1]);
-  await openNavigation(page);await nav.getByRole('link',{name:names[2],exact:true}).click();await expect(page.locator('#crop')).toHaveValue('aman');await expect(page.locator('input[type=file]')).toHaveCount(0);
-  await openNavigation(page);await nav.getByRole('link',{name:names[3],exact:true}).click();await expect(page.locator('#crop')).toHaveValue('aman');await expect(page.locator('.form-card')).toContainText('ঢাকা অঞ্চল');
+  await openNavigation(page);await nav.getByRole('link',{name:names[2],exact:true}).click();await expect(page.locator('#crop')).toHaveValue('');await expect(page.locator('input[type=file]')).toHaveCount(0);
+  await openNavigation(page);await nav.getByRole('link',{name:names[3],exact:true}).click();await expect(page.locator('#crop')).toHaveValue('');await expect(page.locator('.form-card')).toContainText('আপনার ফসল বেছে নিন');
   for(const route of ['#/assistant','#/health','#/calendar']){await page.goto('/'+route);await openNavigation(page);await expect(nav).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);}
   // Full navigation above was deliberate; fresh direct routes reset ephemeral farm context.
   await openNavigation(page);await nav.getByRole('link',{name:names[0],exact:true}).click();await expect(page.locator('#care')).toBeVisible();
-  await selectDistrict(page,'#district','dhaka');const response=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));
+  await page.locator('#crop').selectOption('tomato');await selectDistrict(page,'#district','dhaka');const response=page.waitForResponse(r=>r.url().includes('/api/v1/analyze'));
   await page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'}).click();const r=await response;expect(r.status()).toBe(200);const body=await r.json();expect(body.finding).toBeNull();expect(body.advice.length).toBeGreaterThan(0);expect(body.ai.mode).toBe(process.env.EXPECT_AI==='1'?'ai_selection':'source_lookup');
   await expect(page.locator('.advice-card').first()).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  });
 }
 test('keyboard skip link preserves the current feature route',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- await page.goto('/#/assistant');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'মূল বিষয়বস্তুতে যান'})).toBeFocused();await page.keyboard.press('Enter');await expect(page.locator('#main-content')).toBeFocused();await expect(page).toHaveURL(/#\/assistant$/);
+ await page.goto('/#/assistant');await page.locator('#chat-crop').selectOption('tomato');await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'মূল বিষয়বস্তুতে যান'})).toBeFocused();await page.keyboard.press('Enter');await expect(page.locator('#main-content')).toBeFocused();await expect(page).toHaveURL(/#\/assistant$/);
  await openNavigation(page);const link=page.getByRole('navigation',{name:'প্রধান সুবিধা'}).getByRole('link',{name:names[3],exact:true});await page.keyboard.press('Tab');await link.focus();expect(await link.evaluate(e=>getComputedStyle(e).outlineStyle)).not.toBe('none');expect(await link.evaluate(e=>getComputedStyle(e).transitionDuration)).toBe('0s');await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:names[3],exact:true})).toBeVisible();
 });
 test('options failure keeps shared navigation and retry available',async({page})=>{
  await page.route('**/api/v1/options',r=>r.abort());await page.goto('/#/health');await expect(page.getByRole('alert')).toBeVisible();await openNavigation(page);await expect(page.getByRole('navigation',{name:'প্রধান সুবিধা'}).getByRole('link')).toHaveCount(5);await page.unroute('**/api/v1/options');if(await page.getByRole('button',{name:'মেনু বন্ধ করুন'}).isVisible())await page.keyboard.press('Escape');await page.getByRole('button',{name:'আবার সংযোগ করুন'}).click();await expect(page.locator('#crop')).toBeVisible();
 });
 test('missing photograph does not block the real advisory form',async({page})=>{
- await page.route('**/assets/phase91d-hero*',r=>r.abort());await page.goto('/');await page.getByRole('link',{name:'ফসলের যত্ন শুরু করুন'}).click();await expect(page.locator('#district')).toBeVisible();await expect(page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'})).toBeEnabled();
+ await page.route('**/assets/phase91d-hero*',r=>r.abort());await page.goto('/');await page.getByRole('link',{name:'ফসলের যত্ন শুরু করুন'}).click();await expect(page.locator('#district')).toBeVisible();await expect(page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'})).toBeDisabled();
 });
 test('main text and action color pairs meet readable contrast',async({page})=>{
  await page.goto('/');

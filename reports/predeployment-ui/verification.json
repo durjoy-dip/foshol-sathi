@@ -1,0 +1,52 @@
+{
+  "milestone": "Final pre-deployment UI corrections",
+  "date": "2026-11-18",
+  "python": {
+    "passed": 493,
+    "seconds": 6.86
+  },
+  "browser": {
+    "passed": 179,
+    "groups": 25,
+    "failed_groups": 0,
+    "note": "Latest completed group verdict; reruns counted once"
+  },
+  "production_build": {
+    "passed": true,
+    "js_kb": 313.26,
+    "js_gzip_kb": 92.85,
+    "css_kb": 45.68,
+    "css_gzip_kb": 9.32
+  },
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "live": {
+    "ai_modes": [
+      "ai_selection",
+      "ai_selection"
+    ],
+    "weather_statuses": [
+      "available",
+      "available"
+    ],
+    "console_and_page_errors": 0,
+    "evidence": "live-timestamp-trace.json"
+  },
+  "changed_existing_files": [
+    "apps/web/src/WeatherOutlook.tsx",
+    "apps/web/src/dates.ts",
+    "apps/web/src/Assistant.tsx",
+    "apps/web/src/Supporting.tsx",
+    "apps/web/src/DiseaseLibrary.tsx",
+    "apps/web/src/identity.css",
+    "apps/web/public/licenses/PHOTOGRAPHY.txt"
+  ],
+  "protected_backend_content_evidence_files_unchanged": 189,
+  "readiness": "Ready for independent pre-deployment audit; no automatic deployment approval",
+  "limits": [
+    "No new attachment/screencast supplied",
+    "Chromium emulation, not physical-device/screen-reader certification",
+    "Agricultural expert review remains unconfirmed",
+    "No image classifier enabled"
+  ]
+}

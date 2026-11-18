@@ -1,0 +1,12 @@
+[
+  {
+    "group": "auto-predeployment-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 1 test using 1 worker\n\n(node:2096022) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/predeployment.spec.ts:24:1 › reference return actions, concise text and legal acknowledgements (1.3s)\n\n  1 passed (2.1s)\n"
+  },
+  {
+    "group": "auto-predeployment-mobile",
+    "exit_code": 0,
+    "output": "\nRunning 1 test using 1 worker\n\n(node:2096776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [mobile] › tests/predeployment.spec.ts:24:1 › reference return actions, concise text and legal acknowledgements (1.3s)\n\n  1 passed (1.9s)\n"
+  }
+]

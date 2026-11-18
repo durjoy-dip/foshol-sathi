@@ -1,5 +1,8 @@
 # Phase 4 implementation contract — advisory-first photo workflow
 
+**Historical specification.** The current public API rejects file uploads.
+See the [current OpenAPI document](openapi.json) and [serving instructions](../README.md).
+
 Historical Phase 3 specification. The latest user scope makes photos optional
 supporting context and prohibits meaningless classifier inference. The implemented
 Phase 4 interface therefore validates photos without analyzing them, and uses a

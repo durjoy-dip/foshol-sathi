@@ -291,16 +291,30 @@ export interface components {
             /** District Id */
             district_id: string;
             /**
+             * Growth Stage
+             * @default unknown
+             */
+            growth_stage: string;
+            /**
              * Topic
              * @default
              */
             topic: string;
+            /**
+             * Requires Crop Confirmation
+             * @default false
+             */
+            requires_crop_confirmation: boolean;
+            /** Forecast Period */
+            forecast_period?: ("rolling" | "tomorrow") | null;
             /**
              * Soil Moisture
              * @default unknown
              * @enum {string}
              */
             soil_moisture: "unknown" | "dry" | "wet";
+            /** Forecast Day */
+            forecast_day?: string | null;
         };
         /** CropRegistryEntry */
         CropRegistryEntry: {
@@ -365,9 +379,9 @@ export interface components {
         ImageStatus: {
             /**
              * Status
-             * @enum {string}
+             * @constant
              */
-            status: "not_provided" | "validated_not_analyzed";
+            status: "not_provided";
             /**
              * Analyzed By Model
              * @default false
@@ -646,6 +660,13 @@ export interface operations {
                     "application/json": unknown;
                 };
             };
+            /** @description Required release artifacts unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     crops_api_v1_crops_get: {
@@ -769,8 +790,6 @@ export interface operations {
                     district_id: string;
                     /** @default unknown */
                     growth_stage?: string;
-                    /** Format: binary */
-                    image?: string;
                 };
             };
         };
@@ -783,6 +802,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Result"];
                 };
+            };
+            /** @description File and photo uploads are disabled */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

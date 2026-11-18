@@ -1,0 +1,7 @@
+[
+  {
+    "group": "auto-predeployment-desktop",
+    "exit_code": 0,
+    "output": "\nRunning 6 tests using 1 worker\n\n(node:1855384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 [desktop] › tests/predeployment.spec.ts:4:46 › health result scroll after crop/symptom/repeated submissions tomato (1.1s)\n  ✓  2 [desktop] › tests/predeployment.spec.ts:4:46 › health result scroll after crop/symptom/repeated submissions aman (1.0s)\n  ✓  3 [desktop] › tests/predeployment.spec.ts:4:46 › health result scroll after crop/symptom/repeated submissions potato (941ms)\n  ✓  4 [desktop] › tests/predeployment.spec.ts:14:1 › date-only reference omits invented time while midnight intervals stay accurate (514ms)\n  ✓  5 [desktop] › tests/predeployment.spec.ts:20:1 › chat reset clears conversation/context and keeps independently selected farm (4.9s)\n  ✓  6 [desktop] › tests/predeployment.spec.ts:24:1 › reference return actions, concise text and legal acknowledgements (1.0s)\n\n  6 passed (10.2s)\n"
+  }
+]

@@ -1,0 +1,193 @@
+"""Whole-turn admission grammar for the advisory assistant.
+
+Only these productions authorize retrieval. Unknown words, clauses, symbols or
+qualifiers leave the turn unparsed, regardless of any recognizable keywords.
+"""
+
+import re
+from dataclasses import dataclass
+from datetime import date
+from itertools import pairwise
+
+from services.api.observations import ACTION, canonical, grammar, soil_observation, words
+from services.api.registry import CROPS
+
+NAMES = {
+    "tomato": ("টমেটো", "টমাটো", "টম্যাটো", "টমেট", "tomato"),
+    "aman": ("আমনধান", "আমন", "ধান", "aman", "rice"),
+    "potato": ("আলু", "potato"),
+    "outside": (
+        "বোরোধান",
+        "বোরো",
+        "আউশধান",
+        "আউশ",
+        "মিষ্টিআলু",
+        "মিঠাআলু",
+        "বেগুন",
+        "কাঁচামরিচ",
+        "মরিচ",
+        "গম",
+        "ভুট্টা",
+        "আম",
+        "পেঁয়াজ",
+        "সরিষা",
+        "পাট",
+        "শসা",
+        "লাউ",
+        "ডাল",
+        "maize",
+        "corn",
+        "wheat",
+    ),
+}
+HEAD = r"(?:-?(?:গাছপালা|গাছ|খেত|ক্ষেত|জমি|বাগান|চারা|বীজতলা|বীজ|পাতা|শাক|লতা|ফুল|ফল|ফসল|চাষ))?"
+INFLECTION = r"(?:খানা|খানি|গুলো|গুলি|গুলা|সমূহ|টা|টি)?(?:য়ের|য়ে|য়|ের|তে|কে|ে|র)?(?:ও|ই)?"
+CROP_WORD = {
+    crop: grammar("(?:" + "|".join(names) + ")" + HEAD + INFLECTION)
+    for crop, names in NAMES.items()
+}
+
+
+def crop_mismatch(text, crop):
+    terms = words(text)
+    return any(
+        pattern.fullmatch(term)
+        for term in terms
+        for other, pattern in CROP_WORD.items()
+        if other != crop
+    ) or any(
+        left in (canonical("মিষ্টি"), "মিঠা") and CROP_WORD["potato"].fullmatch(right)
+        for left, right in pairwise(terms)
+    )
+
+
+@dataclass(frozen=True)
+class Intent:
+    topic: str
+    named_crop: bool = False
+    soil: str | None = None
+    period: str | date | None = None
+
+
+# The crop can qualify a template. A new noun or modifier in any other
+# position is significant and cannot be discarded.
+PLACE = r"(?:(?:জমিতে|ক্ষেতে|খেতে|গাছে|গোড়ায়) )?"
+QUESTIONS = {
+    "irrigation": grammar(
+        PLACE + r"(?:সেচের আগে কী দেখব|সেচ কীভাবে|(?:তাহলে )?(?:কখন (?:পানি|জল|সেচ) দেব|"
+        r"(?:সেচ|পানি|জল) (?:কখন দেব|দিব কখন|দেব(?: কি)?)))"
+    ),
+    "waterlogging": grammar(
+        PLACE + r"(?:(?:পানি|জল) (?:জমেছে|জমে আছে|জমে থাকলে|জমে গেলে|আটকে আছে|দাঁড়িয়ে আছে)|"
+        r"জলাবদ্ধতা হয়েছে)(?:[।,]? (?:সেচের আগে )?" + ACTION + r")?"
+    ),
+    "season": grammar(r"শীতকালে যত্ন কীভাবে নেব"),
+    "symptom": grammar(r"(?:পাতা হলুদ হচ্ছে কেন|রোগ হয়েছে কী করব)"),
+    "soil": grammar(r"মাটি প্রস্তুত করব কীভাবে"),
+    "harvest": grammar(r"(?:কখন তুলব|ফসল সংগ্রহ কখন করব)"),
+}
+
+RAIN = r"(?:বৃষ্টি|বৃস্টি)"
+WEATHER_QUESTIONS = {
+    "rain": grammar(
+        PLACE + r"(?:তাহলে )?(?:" + RAIN + r" (?:হবে(?: কি)?|হলে (?:কী করব|কী সাবধানতা নেব))|"
+        r"বৃষ্টির জন্য কী সাবধানতা নেব|(?:বৃষ্টির )?পূর্বাভাস(?: বলুন| দিন)?)"
+    ),
+    "temperature": grammar(r"(?:তাহলে )?(?:গরম কেমন হবে|তাপমাত্রা কেমন হবে|গরমে চারা লাগাব কীভাবে)"),
+}
+TOMORROW = r"আগা(?:মী|মি) ?কাল(?:কে|ের|ে)?"
+GENERAL = grammar(
+    r"(?:(?:পরবর্তী সময়ের|আবহাওয়ার) )?(?:সাধারণ|স্বল্পমেয়াদি|স্বল্পমেয়াদী) (?:আবহাওয়ার )?পূর্বাভাস(?: দিন)?"
+)
+MONTHS = tuple(
+    map(
+        canonical,
+        [
+            "জানুয়ারি",
+            "ফেব্রুয়ারি",
+            "মার্চ",
+            "এপ্রিল",
+            "মে",
+            "জুন",
+            "জুলাই",
+            "আগস্ট",
+            "সেপ্টেম্বর",
+            "অক্টোবর",
+            "নভেম্বর",
+            "ডিসেম্বর",
+        ],
+    )
+)
+DATE = grammar(
+    r"(?:(?P<iso>[0-9০-৯]{4}-[0-9০-৯]{2}-[0-9০-৯]{2})|"
+    r"(?P<local>[0-9০-৯]{1,2}/[0-9০-৯]{1,2}/[0-9০-৯]{4})|"
+    r"(?P<day>[0-9০-৯]{1,2}) (?P<month>" + "|".join(MONTHS) + r") (?P<year>[0-9০-৯]{4}))"
+    r"(?= |$)"
+)
+TOMORROW_PREFIX = grammar(TOMORROW + r"(?= |$)")
+FOLLOWUP = grammar(r"(?:তাহলে|তারপর|আর) (?:কি|কী) কর(?:ব|বো)")
+
+
+def forecast_intent(body, named):
+    if GENERAL.fullmatch(body):
+        return Intent("period_choice", named, period="rolling")
+    period = None
+    marker = TOMORROW_PREFIX.match(body)
+    if marker:
+        period = "tomorrow"
+    else:
+        marker = DATE.match(body)
+        if marker:
+            try:
+                if marker["iso"]:
+                    year, month, day = map(int, marker["iso"].split("-"))
+                elif marker["local"]:
+                    day, month, year = map(int, marker["local"].split("/"))
+                    if 1 <= day <= 12 and day != month:
+                        return Intent("invalid_period", named)
+                else:
+                    year = int(marker["year"])
+                    month = MONTHS.index(marker["month"]) + 1
+                    day = int(marker["day"])
+                period = date(year, month, day)
+            except ValueError:
+                return Intent("invalid_period", named)
+    if marker:
+        body = body[marker.end() :].lstrip()
+        if not body:
+            return Intent("period_choice", named, period=period)
+    for topic, pattern in WEATHER_QUESTIONS.items():
+        if pattern.fullmatch(body):
+            return Intent(topic, named, period=period)
+    return None
+
+
+def interpret(text, crop, *, short_soil=False):
+    text = canonical(text)
+    if crop_mismatch(text, crop):
+        return Intent("mismatch")
+    label = canonical(CROPS[crop]["label_bn"])
+    if text.rstrip("।") == "নির্বাচিত ফসল " + label:
+        return Intent("confirm_crop", True)
+    if crop == "aman":
+        text = re.sub(r"^আমন ধান", "আমনধান", text)
+    # The existing season suggestion places the crop after the season.
+    season = text.startswith("শীতকালে ")
+    if season:
+        text = text.removeprefix("শীতকালে ")
+    first, _, rest = text.partition(" ")
+    named = bool(CROP_WORD[crop].fullmatch(first))
+    body = rest if named else text
+    if season:
+        body = "শীতকালে " + body
+    soil = soil_observation(body, allow_short=short_soil and not named)
+    if soil:
+        return Intent("irrigation", named, soil)
+    # Keep internal punctuation intact. Only the final terminator is optional.
+    body = body.removesuffix("?").removesuffix("।").removesuffix("!")
+    for topic, pattern in QUESTIONS.items():
+        if pattern.fullmatch(body):
+            return Intent(topic, named)
+    if FOLLOWUP.fullmatch(body):
+        return Intent("followup", named)
+    return forecast_intent(body, named) or Intent("unparsed", named)

@@ -118,7 +118,7 @@ def test_tomorrow_uses_calendar_day(monkeypatch):
     monkeypatch.setattr(weather, "forecast", fetch)
     asyncio.run(
         answer(
-            ChatInput(question="আগামীকাল বৃষ্টি হলে কী করব?", district_id="dhaka"),
+            ChatInput(crop="tomato", question="আগামীকাল বৃষ্টি হলে কী করব?", district_id="dhaka"),
             Settings(weather_enabled=True),
         )
     )
@@ -211,6 +211,7 @@ def test_unrelated_is_distinct_from_unsupported_agriculture():
 def test_later_rain_prepares_without_changing_tomorrow_answer(crop):
     w = Weather(
         status="available",
+        calendar_day=weather.tomorrow_date().isoformat(),
         precipitation_mm=0,
         periods=[
             ForecastPeriod(

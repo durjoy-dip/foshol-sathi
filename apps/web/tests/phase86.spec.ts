@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 for(const crop of ['tomato','aman','potato']){
  test(`failed vision gate keeps ${crop} manual health workflow usable`,async({page})=>{
-  await page.goto('/#/health');await page.locator('#crop').selectOption(crop);
+  await page.goto('/#/health');await page.locator('#crop').selectOption('tomato');await page.locator('#crop').selectOption(crop);
   // Research weights must not create a photo-analysis entry point after a failed gate.
   await expect(page.locator('input[type=file]')).toHaveCount(0);
   await page.getByLabel('জমিতে পানি জমেছে',{exact:true}).check();

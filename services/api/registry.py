@@ -2,6 +2,7 @@
 
 import json
 import math
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -101,5 +102,9 @@ class CropContext(BaseModel):
 class ConversationContext(BaseModel):
     crop: CropId
     district_id: str = Field(max_length=80)
+    growth_stage: str = "unknown"
     topic: str = Field(default="", max_length=30)
+    requires_crop_confirmation: bool = False
+    forecast_period: Literal["rolling", "tomorrow"] | None = None
     soil_moisture: Literal["unknown", "dry", "wet"] = "unknown"
+    forecast_day: date | None = None

@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 import {selectDistrict} from './district-helper';
 
 test('all 64 districts, Bengali variants, exact match, IME, Enter and no matches',async({page})=>{
- await page.goto('/#care');const input=page.locator('#district');
+ await page.goto('/#care');await page.locator('#crop').selectOption('tomato');const input=page.locator('#district');
  const options=await (await page.request.get('/api/v1/options')).json();expect(options.districts).toHaveLength(64);
  for(const d of options.districts){await selectDistrict(page,'#district',d.id);await expect(input).toHaveValue(d.label_bn);}
  for(const q of ['ঢাকা','Dhaka',' ঢাকা। ']){await input.fill(q);await expect(page.getByRole('option').first()).toContainText('dhaka');await input.press('Enter');await expect(input).toHaveValue('ঢাকা');}
@@ -15,7 +15,7 @@ test('all 64 districts, Bengali variants, exact match, IME, Enter and no matches
 });
 
 for(const width of [360,390,768,1024,1280,1440,1920])test(`fixed navigation and feature top at ${width}`,async({page},info)=>{
- await page.setViewportSize({width,height:1000});await page.goto('/#/weather');await page.evaluate(()=>document.fonts.ready);
+ await page.setViewportSize({width,height:1000});await page.goto('/#/weather');await page.locator('#crop').selectOption('tomato');await page.evaluate(()=>document.fonts.ready);
  const header=page.locator('.app-header');expect(await header.evaluate(e=>getComputedStyle(e).position)).toBe('fixed');
  for(const route of ['#/assistant','#/health','#/calendar']){await page.goto('/'+route);await expect(page.locator('h1')).toBeVisible();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);expect((await page.locator('h1').boundingBox())!.y).toBeGreaterThanOrEqual((await header.boundingBox())!.height);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  await page.goBack();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);await page.goForward();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
@@ -24,7 +24,7 @@ for(const width of [360,390,768,1024,1280,1440,1920])test(`fixed navigation and 
 });
 
 test('retained results, edits, error and late-response isolation',async({page})=>{
- await page.goto('/#care');await selectDistrict(page,'#district','dhaka');
+ await page.goto('/#care');await page.locator('#crop').selectOption('tomato');await selectDistrict(page,'#district','dhaka');
  // Baseline API response supplies the real contract; subsequent responses are explicit UI fixtures.
  const base=await (await page.request.post('/api/v1/analyze',{multipart:{crop:'tomato',district_id:'dhaka',growth_stage:'unknown',symptoms:'[]'}})).json();
  let fail=false;let delayed=false;

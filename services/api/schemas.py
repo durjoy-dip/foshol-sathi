@@ -60,7 +60,7 @@ class Advice(BaseModel):
 
 
 class ImageStatus(BaseModel):
-    status: Literal["not_provided", "validated_not_analyzed"]
+    status: Literal["not_provided"]
     analyzed_by_model: Literal[False] = False
     message_bn: str
 

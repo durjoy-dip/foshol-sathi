@@ -34,14 +34,19 @@ def test_grounding_and_no_unnecessary_weather(monkeypatch):
 @pytest.mark.parametrize("state", ["available", "unavailable"])
 def test_weather_and_followup(monkeypatch, state):
     fetch = AsyncMock(
-        return_value=Weather(status=state, precipitation_mm=0 if state == "available" else None)
+        return_value=Weather(status=state, calendar_day=weather.tomorrow_date().isoformat(), precipitation_mm=0 if state == "available" else None)
     )
     monkeypatch.setattr(weather, "forecast", fetch)
     with TestClient(create_app(Settings(weather_enabled=True))) as c:
+        first = c.post("/api/v1/assistant", json={
+            "question": "আগামীকাল বৃষ্টি হবে?", "district_id": "rajshahi", "crop": "tomato"
+        }).json()
         b = c.post(
             "/api/v1/assistant",
             json={
                 "question": "তারপর কী করব",
+                "crop": "tomato",
+                "context": first["context"],
                 "district_id": "rajshahi",
                 "history": ["আগামীকাল বৃষ্টি হবে?"],
             },
@@ -49,7 +54,7 @@ def test_weather_and_followup(monkeypatch, state):
         assert b["context_used"] and b["weather"]["status"] == state
         assert b["advice"][0]["id"] == ("soil-moisture" if state == "available" else "drainage")
         assert all(set(a["source_ids"]) <= {s["id"] for s in b["sources"]} for a in b["advice"])
-    fetch.assert_awaited_once()
+    assert fetch.await_count == 2
 
 
 @pytest.mark.parametrize(

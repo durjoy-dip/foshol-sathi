@@ -1,0 +1,139 @@
+{
+  "evidence": [
+    {
+      "width": 390,
+      "weather": {
+        "periods": [
+          {
+            "start": "2026-11-18T18:00:00+00:00",
+            "end": "2026-11-19T18:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 46.8,
+            "temperature_min_c": 22.4,
+            "temperature_max_c": 23.9,
+            "humidity_min_pct": 84,
+            "humidity_max_pct": 97.4
+          },
+          {
+            "start": "2026-11-19T18:00:00+00:00",
+            "end": "2026-11-20T18:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 50.3,
+            "temperature_min_c": 21.8,
+            "temperature_max_c": 25.7,
+            "humidity_min_pct": 79.7,
+            "humidity_max_pct": 97.8
+          },
+          {
+            "start": "2026-11-20T18:00:00+00:00",
+            "end": "2026-11-21T18:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 24,
+            "temperature_min_c": 22.2,
+            "temperature_max_c": 24.2,
+            "humidity_min_pct": 91.5,
+            "humidity_max_pct": 98.6
+          }
+        ],
+        "calendar_day": "2026-11-19",
+        "provider": "MET Norway",
+        "updated_at": "2026-11-17T17:19:33+00:00",
+        "expires_at": "2026-11-17T19:08:59+00:00",
+        "temperature_min_c": 22.4,
+        "temperature_max_c": 23.9,
+        "humidity_min_pct": 84,
+        "humidity_max_pct": 97.4,
+        "status": "available",
+        "retrieved_at": "2026-11-17T19:03:59.882576+00:00",
+        "forecast_start": "2026-11-18T18:00:00+00:00",
+        "forecast_end": "2026-11-19T18:00:00+00:00",
+        "precipitation_mm": 46.8,
+        "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+        "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+        "advice_source_ids": []
+      },
+      "ai": {
+        "mode": "ai_selection",
+        "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "method": "local_reranking",
+        "reason": "completed",
+        "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+      },
+      "reference_date_text": [
+        "যে দিনের পূর্বাভাস: ১৯ নভেম্বর, ২০২৬"
+      ],
+      "interval_text": "১ম সময়কাল\n\nসম্পূর্ণ ২৪ ঘণ্টা · ২৪ ঘণ্টা\n\n১৯ নভেম্বর, ২০২৬ এ ০০:০০ (বাংলাদেশ সময়) — ২০ নভেম্বর, ২০২৬ এ ০০:০০ (বাংলাদেশ সময়)\n\nবৃষ্টিপাত\n৪৬.৮ মিমি\nতাপমাত্রা\n২২.৪–২৩.৯ °C\nআর্দ্রতা\n৮৪–৯৭.৪%",
+      "provider_updated_at": "2026-11-17T17:19:33Z",
+      "provider_interval_start": "2026-11-18T18:00:00Z",
+      "provider_interval_end": "2026-11-19T18:00:00Z"
+    },
+    {
+      "width": 1440,
+      "weather": {
+        "periods": [
+          {
+            "start": "2026-11-18T18:00:00+00:00",
+            "end": "2026-11-19T18:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 46.8,
+            "temperature_min_c": 22.4,
+            "temperature_max_c": 23.9,
+            "humidity_min_pct": 84,
+            "humidity_max_pct": 97.4
+          },
+          {
+            "start": "2026-11-19T18:00:00+00:00",
+            "end": "2026-11-20T18:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 50.3,
+            "temperature_min_c": 21.8,
+            "temperature_max_c": 25.7,
+            "humidity_min_pct": 79.7,
+            "humidity_max_pct": 97.8
+          },
+          {
+            "start": "2026-11-20T18:00:00+00:00",
+            "end": "2026-11-21T18:00:00+00:00",
+            "complete": true,
+            "precipitation_mm": 24,
+            "temperature_min_c": 22.2,
+            "temperature_max_c": 24.2,
+            "humidity_min_pct": 91.5,
+            "humidity_max_pct": 98.6
+          }
+        ],
+        "calendar_day": "2026-11-19",
+        "provider": "MET Norway",
+        "updated_at": "2026-11-17T17:19:33+00:00",
+        "expires_at": "2026-11-17T19:08:59+00:00",
+        "temperature_min_c": 22.4,
+        "temperature_max_c": 23.9,
+        "humidity_min_pct": 84,
+        "humidity_max_pct": 97.4,
+        "status": "available",
+        "retrieved_at": "2026-11-17T19:03:59.882576+00:00",
+        "forecast_start": "2026-11-18T18:00:00+00:00",
+        "forecast_end": "2026-11-19T18:00:00+00:00",
+        "precipitation_mm": 46.8,
+        "note_bn": "জেলার নির্দিষ্ট স্থানের আনুমানিক পূর্বাভাস; আপনার জমিতে মাপা আবহাওয়া নয়। আংশিক তথ্যের সময়কাল আলাদা করে দেখানো হয়েছে।",
+        "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/",
+        "advice_source_ids": []
+      },
+      "ai": {
+        "mode": "ai_selection",
+        "model": "google/flan-t5-small@0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+        "method": "local_reranking",
+        "reason": "completed",
+        "message_bn": "স্থানীয় AI পাওয়া তথ্যসূত্রের করণীয় সাজিয়েছে; নতুন কৃষি নির্দেশ তৈরি করেনি।"
+      },
+      "reference_date_text": [
+        "যে দিনের পূর্বাভাস: ১৯ নভেম্বর, ২০২৬"
+      ],
+      "interval_text": "১ম সময়কাল\n\nসম্পূর্ণ ২৪ ঘণ্টা · ২৪ ঘণ্টা\n\n১৯ নভেম্বর, ২০২৬ এ ০০:০০ (বাংলাদেশ সময়) — ২০ নভেম্বর, ২০২৬ এ ০০:০০ (বাংলাদেশ সময়)\n\nবৃষ্টিপাত\n৪৬.৮ মিমি\nতাপমাত্রা\n২২.৪–২৩.৯ °C\nআর্দ্রতা\n৮৪–৯৭.৪%",
+      "provider_updated_at": "2026-11-17T17:19:33Z",
+      "provider_interval_start": "2026-11-18T18:00:00Z",
+      "provider_interval_end": "2026-11-19T18:00:00Z"
+    }
+  ],
+  "console_and_page_errors": []
+}

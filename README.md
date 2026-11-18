@@ -1,5 +1,13 @@
 # ফসলসাথী — Foshol Sathi
 
+The public advisory API accepts crop, district, growth stage and observations as
+form fields. File and photo uploads are disabled. Disease-reference images remain
+available for reading, and the research image tools run offline.
+
+Phase 9.1E adds independent feature selections, intentional crop choice,
+animated mobile menu feedback, clearer forecast periods and assistant reading
+behavior. [Delivery and verification](docs/PHASE91E_DELIVERY.md).
+
 Phase 9.1C separates the photographic homepage from the dedicated weather
 workflow at `/#/weather`, refines navigation and adds contextual crop-health
 questions and calendar-only district filtering. Legacy `/#care` remains supported.
@@ -43,13 +51,43 @@ own legitimate contact as described in `.env.example`.
 
 ```bash
 rtk proxy npm --prefix apps/web run build
-rtk proxy .venv/bin/python -m uvicorn services.api.main:app --host 127.0.0.1 --port 8765 --no-access-log
+rtk proxy .venv/bin/python -m services.api.serve
 ```
 
 Open **http://127.0.0.1:8765**. Keep one server worker. Port 8765 avoids the older
 application instance found on 8000 during verification. No database, paid API or
 public deployment is needed. Missing local text artifacts produce labelled
 source lookup; no model download occurs automatically.
+
+Build the frontend before starting the API. Ship the entire `apps/web/dist`
+directory, including `.vite/manifest.json`, `assets/` and `licenses/`. Use
+`/healthz` for process liveness and `/readyz` for readiness. Readiness requires
+the advisory knowledge, the frontend entry page, its referenced build assets and
+the photography acknowledgements. Smoke-test the Bangla homepage and its assets
+through the serving process.
+
+The documented server binds to loopback on port 8765. Set `BIND_HOST` and
+`PORT` in the service environment if your host requires another listener.
+It ignores forwarding headers by default. Behind a reverse proxy, set
+`TRUSTED_PROXY_IPS` in the service environment to the exact, comma-separated
+IP addresses of your controlled proxy peers. Configure the ingress to replace
+incoming forwarding headers with the client address it observed and restrict
+origin access to those proxies. The launcher rejects wildcards and CIDRs.
+The assistant and weather analysis share 10 requests per client IP per rolling
+60 seconds and two concurrent request slots on one worker. A 429 includes
+`Retry-After`. Users behind the same NAT can share a quota. Check header
+replacement, client isolation, retry and readiness through the actual ingress.
+
+The assistant accepts the suggested questions and bounded Bangla question forms.
+A full question must identify a supported intent for the selected crop. Unknown
+qualifiers, conflicting crops and uncertain observations prompt a guided retry.
+Only an affirmative current observation can select dry/wet irrigation advice.
+For weather, the choices are the general outlook and tomorrow in Bangladesh.
+An ISO date, unambiguous day/month/year, or Bangla day–month name–year for tomorrow
+selects that day's forecast. Other dates, sub-day windows and mixed periods
+require clarification. Send the returned structured context for a dated
+follow-up. Plain question history cannot establish a calendar date. When the
+weather service is unavailable, the app can offer source-based precautions.
 
 The local registry contains 64 district reference points; actual MET checks were
 performed for Dhaka, Rajshahi and Sylhet. Forecasts cover up to three defined

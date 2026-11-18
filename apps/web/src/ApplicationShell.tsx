@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Menu, Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
+import {  Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
 
 export type FeatureId = 'home' | 'climate' | 'assistant' | 'health' | 'calendar' | 'reference';
 export const features = [
@@ -38,7 +38,7 @@ export default function ApplicationShell({ active, children }: { active: Feature
         <span className="brand-mark"><Sprout size={22} aria-hidden="true" /></span>
         <span>ফসলসাথী</span>
       </a>
-      <button ref={menuButton} type="button" className="menu-toggle" aria-label={menuOpen?'মেনু বন্ধ করুন':'মেনু খুলুন'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={()=>setMenuOpen(v=>!v)}><Menu size={24} strokeWidth={1.5} aria-hidden="true"/></button>
+      <button ref={menuButton} type="button" className="menu-toggle" aria-label={menuOpen?'মেনু বন্ধ করুন':'মেনু খুলুন'} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={()=>setMenuOpen(v=>!v)}><span className="hamburger-lines" aria-hidden="true"><span/><span/><span/></span></button>
       <nav id="primary-navigation" className={`primary-nav ${menuOpen?'is-open':''}`} aria-label="প্রধান সুবিধা">
         {features.map(({ id, href, label, icon: Icon }) => <a key={id} href={href}
           onClick={()=>setMenuOpen(false)} aria-current={active === id ? 'page' : undefined}>
@@ -48,7 +48,6 @@ export default function ApplicationShell({ active, children }: { active: Feature
     </header>
     {children}
     <footer className="app-footer">
-      <a className="footer-brand" href="#"><Sprout size={18} aria-hidden="true" />ফসলসাথী</a>
       <p>তথ্যসূত্রের আলোকে, ফসলের যত্নে</p>
       <a href="/licenses/PHOTOGRAPHY.txt" target="_blank" rel="noreferrer">ছবির উৎস ও স্বীকৃতি</a>
     </footer>
