@@ -44,6 +44,9 @@ Historical Phase 3–8 evidence is preserved.
 
 ## Run locally
 
+See the [container build and Azure deployment runbook](deploy/README.md) for
+the production image and Consumption configuration.
+
 Use the existing Python environment, frontend dependencies and pinned local text
 checkpoint. The existing ignored `.env` contains accepted MET settings; do not
 publish it. Fresh installations must accept provider terms and configure their
