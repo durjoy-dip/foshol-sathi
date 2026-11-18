@@ -164,10 +164,12 @@ __pycache__/
 *.py[cod]
 
 # Datasets and uploads
-data/raw/
-data/processed/
-data/private/
-uploads/
+/data/*
+!/data/manifests/
+/data/manifests/*
+!/data/manifests/README.md
+/datasets/
+/uploads/
 
 # Model artifacts
 models/checkpoints/
@@ -185,3 +187,37 @@ reports/private/
 .env.*
 !.env.example
 
+# Local credentials, cloud CLI state and workspace state
+.aws/
+.azure/
+.ssh/
+.kube/
+.gnupg/
+.config/gcloud/
+.docker/config.json
+.codex/
+.agents/
+.envrc
+.netrc
+_netrc
+.git-credentials
+.npmrc
+.pypirc
+credentials.json
+client_secret*.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated release evidence, browser authentication and local archives
+/reports/
+**/playwright/.auth/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+*.har
+*.trace
