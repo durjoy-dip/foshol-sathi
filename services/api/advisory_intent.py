@@ -15,6 +15,7 @@ from services.api.observations import (
     canonical,
     grammar,
     soil_observation,
+    spoken_candidate,
     words,
 )
 from services.api.registry import CROPS
@@ -133,6 +134,7 @@ DATE = grammar(
 )
 TOMORROW_PREFIX = grammar(TOMORROW + r"(?= |$)")
 FOLLOWUP = grammar(r"(?:তাহলে|তারপর|আর) (?:কি|কী) কর(?:ব|বো)")
+ACTION_END = grammar(r" " + ACTION + r"[?।.!]?$")
 
 
 def forecast_intent(body, named):
@@ -173,6 +175,30 @@ def interpret(text, crop, *, short_soil=False):
     text = canonical(text)
     if crop_mismatch(text, crop):
         return Intent("mismatch")
+    original = _parse(text, crop, short_soil)
+    if original.topic != "unparsed":
+        return original
+
+    body, suffix = spoken_candidate(text)
+    if not body or body == text or crop_mismatch(body, crop):
+        return original
+    candidate = _parse(body, crop, short_soil)
+    if candidate.topic in {"unparsed", "confirm_crop"}:
+        return original
+    # “মাটি শুকনো নাকি” must never confirm moisture, even in a follow-up.
+    if suffix == "নাকি" and candidate.topic not in {"rain", "temperature", "soil_confirmation"}:
+        return original
+    # Requests to tell the farmer the field condition need clarification.
+    if (
+        (candidate.soil or candidate.topic == "waterlogging")
+        and (suffix or "একটু বলুন" in text)
+        and not ACTION_END.search(body)
+    ):
+        return original
+    return candidate
+
+
+def _parse(text, crop, short_soil):
     label = canonical(CROPS[crop]["label_bn"])
     if text.rstrip("।") == "নির্বাচিত ফসল " + label:
         return Intent("confirm_crop", True)

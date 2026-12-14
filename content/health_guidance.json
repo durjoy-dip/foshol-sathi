@@ -1,5 +1,5 @@
 {
-  "version": "phase91b-v1",
+  "version": "2026-12-14-triage-v1",
   "sources": [
     {
       "id": "bamis-tomato",
@@ -128,6 +128,108 @@
       "usage": "Short original Bangla description only; no Sri Lankan chemical, varietal or nutrient schedules transferred."
     }
   ],
+  "triage_questions": {
+    "spread": {
+      "label_bn": "লক্ষণ কতটা ছড়িয়েছে?",
+      "choices": {
+        "limited": "একটি পাতায় বা অল্প গাছে",
+        "widespread": "একাধিক পাতায় বা অনেক গাছে"
+      }
+    },
+    "soil": {
+      "label_bn": "মাটির অবস্থা কেমন?",
+      "choices": {
+        "wet": "ভেজা বা স্যাঁতসেঁতে মাটি",
+        "normal_or_dry": "স্বাভাবিক বা শুকনো মাটি"
+      }
+    },
+    "irrigation": {
+      "label_bn": "সম্প্রতি সেচ দিয়েছেন?",
+      "choices": {
+        "recent": "গত ২ দিনের মধ্যে সেচ দেওয়া হয়েছে",
+        "none": "সম্প্রতি সেচ দেওয়া হয়নি"
+      }
+    },
+    "standing_water": {
+      "label_bn": "জমির পানি কি কমছে?",
+      "choices": {
+        "receding": "পানি কমছে",
+        "persistent": "পানি কমছে না"
+      }
+    }
+  },
+  "triage_labels": {
+    "watch": "নিয়মিত পর্যবেক্ষণ",
+    "caution": "দ্রুত সতর্কতা ও মাঠ যাচাই",
+    "escalate": "দ্রুত স্থানীয় কৃষি কর্মকর্তার সাথে যোগাযোগ"
+  },
+  "triage_rules": {
+    "standing": {
+      "when": {},
+      "level": "caution"
+    },
+    "wilting": {
+      "when": {},
+      "level": "caution",
+      "action_bn": "গাছ ঢলে পড়া স্থায়ী হচ্ছে কি না দেখুন।"
+    },
+    "unclear": {
+      "when": {},
+      "level": "caution",
+      "action_bn": "পরিবর্তন কখন শুরু হয়েছে তা নোট করে স্থানীয় কৃষি কর্মকর্তাকে দেখান।"
+    },
+    "local": {
+      "when": {
+        "spread": "limited"
+      },
+      "level": "watch",
+      "action_bn": "আশপাশের পাতায় বা গাছে একই পরিবর্তন দেখা দিচ্ছে কি না দেখুন।"
+    },
+    "spread": {
+      "when": {
+        "spread": "widespread"
+      },
+      "level": "escalate",
+      "action_bn": "কতটি গাছে এবং কোন অংশে লক্ষণ দেখা যাচ্ছে তা নোট করুন।",
+      "escalation_bn": "বিস্তারের তথ্য ও লক্ষণের ছবি নিয়ে দ্রুত স্থানীয় কৃষি কর্মকর্তার সাথে যোগাযোগ করুন।"
+    },
+    "wet": {
+      "when": {
+        "soil": "wet"
+      },
+      "level": "caution",
+      "action_bn": "মাটি ভেজা বলেছেন। কোথাও পানি জমে আছে কি না মাঠে যাচাই করুন।"
+    },
+    "check_soil": {
+      "when": {
+        "soil": "normal_or_dry"
+      },
+      "level": "watch",
+      "action_bn": "মাটি স্বাভাবিক নাকি শুকনো তা আবার দেখুন। শুধু লক্ষণ দেখে সেচের সিদ্ধান্ত নেবেন না।"
+    },
+    "recent": {
+      "when": {
+        "irrigation": "recent"
+      },
+      "level": "caution",
+      "action_bn": "শেষ সেচের সময় ও তার পরের পরিবর্তনগুলো নোট করুন।"
+    },
+    "wet_wilt": {
+      "when": {
+        "soil": "wet",
+        "irrigation": "recent"
+      },
+      "level": "escalate",
+      "escalation_bn": "সাম্প্রতিক সেচের পরও ভেজা মাটিতে গাছ ঢলে পড়লে দ্রুত স্থানীয় কৃষি কর্মকর্তাকে দেখান।"
+    },
+    "persistent": {
+      "when": {
+        "standing_water": "persistent"
+      },
+      "level": "escalate",
+      "escalation_bn": "কতক্ষণ ধরে পানি জমে আছে তা জানিয়ে দ্রুত স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+    }
+  },
   "records": [
     {
       "id": "unsure",
@@ -142,7 +244,10 @@
       "source_ids": [
         "umd"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_rules": [
+        "unclear"
+      ]
     },
     {
       "id": "waterlogged",
@@ -157,7 +262,16 @@
       "source_ids": [
         "bamis-tomato"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "standing_water",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "standing",
+        "persistent",
+        "recent"
+      ]
     },
     {
       "id": "spots",
@@ -173,7 +287,19 @@
         "early",
         "late"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "curling",
@@ -188,7 +314,19 @@
       "source_ids": [
         "umd"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "yellowing",
@@ -204,7 +342,19 @@
         "early",
         "umd"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "wilting",
@@ -219,7 +369,21 @@
       "source_ids": [
         "bamis-tomato"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent",
+        "wilting",
+        "wet_wilt"
+      ]
     },
     {
       "id": "unsure",
@@ -234,7 +398,10 @@
       "source_ids": [
         "potato-drainage"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_rules": [
+        "unclear"
+      ]
     },
     {
       "id": "waterlogged",
@@ -249,7 +416,16 @@
       "source_ids": [
         "potato-drainage"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "standing_water",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "standing",
+        "persistent",
+        "recent"
+      ]
     },
     {
       "id": "spots",
@@ -265,7 +441,19 @@
         "early",
         "late"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "curling",
@@ -280,7 +468,19 @@
       "source_ids": [
         "leafroll"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "rough-tuber",
@@ -311,7 +511,10 @@
       "source_ids": [
         "rice-observe"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_rules": [
+        "unclear"
+      ]
     },
     {
       "id": "waterlogged",
@@ -326,7 +529,16 @@
       "source_ids": [
         "bamis-aman"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "standing_water",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "standing",
+        "persistent",
+        "recent"
+      ]
     },
     {
       "id": "spots",
@@ -342,7 +554,19 @@
         "rice-brown-rrdi",
         "rice-observe"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "yellowing",
@@ -358,7 +582,19 @@
         "rice-blight",
         "bamis-aman"
       ],
-      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।"
+      "review_status": "উৎস যাচাই করা হয়েছে; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
+      "triage_questions": [
+        "spread",
+        "soil",
+        "irrigation"
+      ],
+      "triage_rules": [
+        "local",
+        "spread",
+        "wet",
+        "check_soil",
+        "recent"
+      ]
     },
     {
       "id": "grain-balls",

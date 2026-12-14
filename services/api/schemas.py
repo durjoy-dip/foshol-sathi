@@ -69,7 +69,7 @@ class AIStatus(BaseModel):
     mode: Literal["source_lookup", "ai_selection"]
     model: str | None = None
     method: Literal["none", "local_reranking", "ollama_selection"] = "none"
-    reason: Literal["not_configured", "provider_failed", "completed"]
+    reason: Literal["not_configured", "provider_failed", "completed", "single_candidate"]
     message_bn: str
 
 

@@ -24,7 +24,9 @@ from services.api.admission import (
 )
 from services.api.advisory import advise, load_knowledge
 from services.api.field_reference import (
+    HealthOption,
     HealthRequest,
+    HealthResult,
     health_options,
     health_response,
     regional_calendar,
@@ -132,14 +134,14 @@ def create_app(settings=None):
     async def validation_error(request, exc):
         return request_error(422, "invalid_input")
 
-    @app.get("/api/v1/crop-health/options")
+    @app.get("/api/v1/crop-health/options", response_model=dict[str, list[HealthOption]])
     async def field_options(crop: CropId, growth_stage: str = "unknown"):
         try:
             return {"symptoms": health_options(crop, growth_stage)}
         except ValueError:
             raise HTTPException(status_code=422, detail="Unsupported growth stage")
 
-    @app.post("/api/v1/crop-health")
+    @app.post("/api/v1/crop-health", response_model=HealthResult)
     async def field_health(data: HealthRequest):
         return health_response(data)
 

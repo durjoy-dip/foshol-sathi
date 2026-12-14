@@ -219,3 +219,44 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border:1px solid var(--forest);border-radius:4px;background:transparent;color:var(--forest);font:inherit;cursor:pointer;text-decoration:none}.secondary-action:hover{background:#edf1dc}.secondary-action:focus-visible{outline:2px solid var(--forest);outline-offset:4px}.secondary-action:disabled{opacity:.6;cursor:wait}.chat-reset{margin:8px 0 16px}.reference-change-crop{grid-column:1/-1;justify-self:start;margin-top:8px}.health-result-heading{scroll-margin-top:0}
 
 .health-results{min-height:calc(100dvh - var(--header-height) - 20px)}
+
+/* Voice, optional field observations and forecast comparison */
+.speech-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.speech-row label{margin:0}
+.speech-control,.triage-choices button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:8px 12px;font:inherit;font-size:16px;line-height:1.65;
+  color:var(--forest);background:var(--surface);border:1px solid #708873;border-radius:8px;cursor:pointer;
+}
+.speech-control:hover,.triage-choices button:hover{border-color:var(--forest)}
+.speech-control[aria-pressed=true],.triage-choices [aria-pressed=true]{color:var(--ivory);background:var(--forest)}
+.speech-control[aria-pressed=true] svg,.triage-choices svg{color:var(--lime);flex:none}
+.speech-control:focus-visible,.triage-choices button:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.speech-control:disabled,.triage-choices button:disabled{cursor:default;opacity:.65}
+.speech-status:empty{margin:0}
+.speech-status{color:var(--forest);font-weight:600}
+.chat-compose .quiet,.triage-questions p,.triage-result .quiet{font-size:16px;color:var(--secondary);margin:8px 0}
+.triage-questions:not(:empty){border-top:1px solid var(--line);padding-top:20px;margin:24px 0}
+.triage-questions h2{font-size:22px;margin:0}
+.triage-questions h2 span{font-size:16px;font-weight:400;margin-left:8px;color:var(--secondary)}
+.triage-questions fieldset{margin:20px 0 0;min-width:0}
+.triage-questions legend{font-size:17px;font-weight:500;margin-bottom:8px}
+.triage-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.triage-result{padding:20px;border-left:4px solid var(--leaf);background:#edf1dc}
+.triage-result h3{display:inline-block;font-size:18px;line-height:1.6;background:var(--forest);color:var(--ivory);padding:6px 12px;border-radius:4px;margin:0}
+.triage-result p{margin:8px 0 0}
+.triage-result[data-level=caution]{background:#fff6da;border-color:#906114}
+.triage-result[data-level=caution] h3{background:var(--harvest);color:var(--forest)}
+.triage-result[data-level=escalate]{background:#fff1e9;border-color:#893917}
+.triage-result[data-level=escalate] h3{background:#893917}
+.health-guidance a{display:inline-flex;align-items:center;min-height:48px}
+.weather>div{width:100%;min-width:0}
+.forecast-chart{margin:20px 0;color:var(--forest)}
+.forecast-chart figcaption{font-size:20px;font-weight:500}
+.forecast-chart svg{display:block;fill:currentColor;font:16px 'Noto Sans Bengali',sans-serif;font-variant-numeric:tabular-nums}
+.forecast-chart p{font-size:16px;line-height:1.8}
+@media(max-width:600px){
+  .triage-choices{grid-template-columns:1fr;gap:8px}
+  .triage-result{padding:16px}
+  .forecast-chart svg{font-size:14px}
+}

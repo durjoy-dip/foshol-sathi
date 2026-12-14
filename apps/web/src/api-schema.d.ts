@@ -197,7 +197,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_configured" | "provider_failed" | "completed";
+            reason: "not_configured" | "provider_failed" | "completed" | "single_candidate";
             /** Message Bn */
             message_bn: string;
         };
@@ -360,6 +360,32 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** HealthOption */
+        HealthOption: {
+            /** Id */
+            id: string;
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /** Label Bn */
+            label_bn: string;
+            /** Stages */
+            stages: string[];
+            /** Observe Bn */
+            observe_bn: string;
+            /** Action Bn */
+            action_bn: string;
+            /** Escalation Bn */
+            escalation_bn: string;
+            /** Source Ids */
+            source_ids: string[];
+            /** Review Status */
+            review_status: string;
+            /** Triage Questions */
+            triage_questions: components["schemas"]["TriageQuestion"][];
+        };
         /** HealthRequest */
         HealthRequest: {
             /**
@@ -374,6 +400,52 @@ export interface components {
             growth_stage: string;
             /** Symptoms */
             symptoms: string[];
+            /** Context Answers */
+            context_answers?: {
+                [key: string]: string;
+            };
+        };
+        /** HealthResult */
+        HealthResult: {
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /** Growth Stage */
+            growth_stage: string;
+            /** Observations */
+            observations: string[];
+            /** Guidance */
+            guidance: components["schemas"]["Observation"][];
+            /** Sources */
+            sources: {
+                [key: string]: string;
+            }[];
+            /** Stage Note Bn */
+            stage_note_bn: string;
+            /**
+             * Mode
+             * @constant
+             */
+            mode: "source_lookup";
+            /** Diagnosis */
+            diagnosis: null;
+            /**
+             * Triage Level
+             * @enum {string}
+             */
+            triage_level: "watch" | "caution" | "escalate";
+            /** Triage Label Bn */
+            triage_label_bn: string;
+            /** Context Summary Bn */
+            context_summary_bn: string;
+            /** Context Notes Bn */
+            context_notes_bn: string[];
+            /** Action Bn */
+            action_bn: string;
+            /** Escalation Bn */
+            escalation_bn: string;
         };
         /** ImageStatus */
         ImageStatus: {
@@ -390,6 +462,30 @@ export interface components {
             analyzed_by_model: false;
             /** Message Bn */
             message_bn: string;
+        };
+        /** Observation */
+        Observation: {
+            /** Id */
+            id: string;
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /** Label Bn */
+            label_bn: string;
+            /** Stages */
+            stages: string[];
+            /** Observe Bn */
+            observe_bn: string;
+            /** Action Bn */
+            action_bn: string;
+            /** Escalation Bn */
+            escalation_bn: string;
+            /** Source Ids */
+            source_ids: string[];
+            /** Review Status */
+            review_status: string;
         };
         /** Result */
         Result: {
@@ -458,6 +554,17 @@ export interface components {
             locator: string;
             /** Usage */
             usage: string;
+        };
+        /** TriageQuestion */
+        TriageQuestion: {
+            /** Id */
+            id: string;
+            /** Label Bn */
+            label_bn: string;
+            /** Choices */
+            choices: {
+                [key: string]: string;
+            };
         };
         /** ValidationError */
         ValidationError: {
@@ -542,7 +649,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": {
+                        [key: string]: components["schemas"]["HealthOption"][];
+                    };
                 };
             };
             /** @description Validation Error */
@@ -575,7 +684,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["HealthResult"];
                 };
             };
             /** @description Validation Error */

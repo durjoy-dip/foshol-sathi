@@ -40,7 +40,16 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/HealthOption"
+                    }
+                  },
+                  "title": "Response Field Options Api V1 Crop Health Options Get"
+                }
               }
             }
           },
@@ -76,7 +85,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResult"
+                }
               }
             }
           },
@@ -395,7 +406,8 @@
             "enum": [
               "not_configured",
               "provider_failed",
-              "completed"
+              "completed",
+              "single_candidate"
             ],
             "title": "Reason"
           },
@@ -822,6 +834,78 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "HealthOption": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "label_bn": {
+            "type": "string",
+            "title": "Label Bn"
+          },
+          "stages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "observe_bn": {
+            "type": "string",
+            "title": "Observe Bn"
+          },
+          "action_bn": {
+            "type": "string",
+            "title": "Action Bn"
+          },
+          "escalation_bn": {
+            "type": "string",
+            "title": "Escalation Bn"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          },
+          "triage_questions": {
+            "items": {
+              "$ref": "#/components/schemas/TriageQuestion"
+            },
+            "type": "array",
+            "title": "Triage Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "crop",
+          "label_bn",
+          "stages",
+          "observe_bn",
+          "action_bn",
+          "escalation_bn",
+          "source_ids",
+          "review_status",
+          "triage_questions"
+        ],
+        "title": "HealthOption"
+      },
       "HealthRequest": {
         "properties": {
           "crop": {
@@ -847,6 +931,14 @@
             "maxItems": 7,
             "minItems": 1,
             "title": "Symptoms"
+          },
+          "context_answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Context Answers"
           }
         },
         "additionalProperties": false,
@@ -856,6 +948,110 @@
           "symptoms"
         ],
         "title": "HealthRequest"
+      },
+      "HealthResult": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "growth_stage": {
+            "type": "string",
+            "title": "Growth Stage"
+          },
+          "observations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Observations"
+          },
+          "guidance": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "title": "Guidance"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "stage_note_bn": {
+            "type": "string",
+            "title": "Stage Note Bn"
+          },
+          "mode": {
+            "type": "string",
+            "const": "source_lookup",
+            "title": "Mode"
+          },
+          "diagnosis": {
+            "type": "null",
+            "title": "Diagnosis"
+          },
+          "triage_level": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "caution",
+              "escalate"
+            ],
+            "title": "Triage Level"
+          },
+          "triage_label_bn": {
+            "type": "string",
+            "title": "Triage Label Bn"
+          },
+          "context_summary_bn": {
+            "type": "string",
+            "title": "Context Summary Bn"
+          },
+          "context_notes_bn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Context Notes Bn"
+          },
+          "action_bn": {
+            "type": "string",
+            "title": "Action Bn"
+          },
+          "escalation_bn": {
+            "type": "string",
+            "title": "Escalation Bn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "growth_stage",
+          "observations",
+          "guidance",
+          "sources",
+          "stage_note_bn",
+          "mode",
+          "diagnosis",
+          "triage_level",
+          "triage_label_bn",
+          "context_summary_bn",
+          "context_notes_bn",
+          "action_bn",
+          "escalation_bn"
+        ],
+        "title": "HealthResult"
       },
       "ImageStatus": {
         "properties": {
@@ -881,6 +1077,70 @@
           "message_bn"
         ],
         "title": "ImageStatus"
+      },
+      "Observation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "label_bn": {
+            "type": "string",
+            "title": "Label Bn"
+          },
+          "stages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "observe_bn": {
+            "type": "string",
+            "title": "Observe Bn"
+          },
+          "action_bn": {
+            "type": "string",
+            "title": "Action Bn"
+          },
+          "escalation_bn": {
+            "type": "string",
+            "title": "Escalation Bn"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "crop",
+          "label_bn",
+          "stages",
+          "observe_bn",
+          "action_bn",
+          "escalation_bn",
+          "source_ids",
+          "review_status"
+        ],
+        "title": "Observation"
       },
       "Result": {
         "properties": {
@@ -1037,6 +1297,32 @@
           "usage"
         ],
         "title": "Source"
+      },
+      "TriageQuestion": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label_bn": {
+            "type": "string",
+            "title": "Label Bn"
+          },
+          "choices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Choices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label_bn",
+          "choices"
+        ],
+        "title": "TriageQuestion"
       },
       "ValidationError": {
         "properties": {

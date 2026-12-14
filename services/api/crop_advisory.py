@@ -57,7 +57,13 @@ async def crop_advise(data, settings, weather):
         )
         if c["id"] in {"aman-water", "potato-moisture"}:
             c["group"] = "now" if reported_water else "prepare" if rainy else "watch"
-    if settings.local_ai and local_model.available() and cards:
+    if settings.local_ai and len(cards) == 1:
+        ai = AIStatus(
+            mode="source_lookup",
+            reason="single_candidate",
+            message_bn="একটি প্রযোজ্য করণীয় পাওয়া গেছে। AI দিয়ে সাজানোর প্রয়োজন হয়নি।",
+        )
+    elif settings.local_ai and cards and local_model.available():
         try:
             ranked = await bounded_rank(
                 data.symptoms,
