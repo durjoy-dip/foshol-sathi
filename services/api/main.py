@@ -32,6 +32,13 @@ from services.api.field_reference import (
     regional_calendar,
 )
 from services.api.frontend import verify_frontend
+from services.api.inputs_guide import (
+    GuideOptions,
+    GuideRequest,
+    GuideResult,
+    guide_options,
+    inputs_guide,
+)
 from services.api.registry import CROPS, CropId, CropRegistryEntry
 from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
 
@@ -133,6 +140,14 @@ def create_app(settings=None):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
         return request_error(422, "invalid_input")
+
+    @app.get("/api/v1/inputs/options")
+    async def input_options(crop: CropId) -> GuideOptions:
+        return guide_options(crop)
+
+    @app.post("/api/v1/inputs/guide")
+    async def input_guide(data: GuideRequest) -> GuideResult:
+        return await inputs_guide(data, settings)
 
     @app.get("/api/v1/crop-health/options", response_model=dict[str, list[HealthOption]])
     async def field_options(crop: CropId, growth_stage: str = "unknown"):

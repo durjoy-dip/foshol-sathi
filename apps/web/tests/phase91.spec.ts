@@ -2,11 +2,11 @@ import {openNavigation} from './navigation-helper';
 import {selectDistrict} from './district-helper';
 import {test,expect} from '@playwright/test';
 
-const names=['আবহাওয়া ও ফসলের যত্ন','কৃষি সহায়ক','ফসলের স্বাস্থ্য','ফসলের ক্যালেন্ডার','ফসলের রোগের উদাহরণ'];
+const names=['আবহাওয়া ও ফসলের যত্ন','কৃষি সহায়ক','ফসলের স্বাস্থ্য','ফসলের ক্যালেন্ডার','ফসলের রোগের উদাহরণ','সার ও বালাই ব্যবস্থাপনা'];
 for(const width of [360,390,440,768,1024,1440]){
  test(`editorial home and shared navigation at ${width}px`,async({page},info)=>{
   await page.setViewportSize({width,height:1000});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
-  await openNavigation(page);const nav=page.getByRole('navigation',{name:'প্রধান সুবিধা'});await expect(nav.getByRole('link')).toHaveCount(5);
+  await openNavigation(page);const nav=page.getByRole('navigation',{name:'প্রধান সুবিধা'});await expect(nav.getByRole('link')).toHaveCount(6);
   for(const name of names){const link=nav.getByRole('link',{name,exact:true});await expect(link).toBeVisible();const box=await link.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(48);expect(box!.y+box!.height).toBeLessThan(1000);}
   await expect(page.getByRole('link',{name:'ফসলের যত্ন শুরু করুন'})).toBeVisible();
   const photograph=page.locator('.landscape-hero>img');await expect(photograph).toBeVisible();await expect.poll(()=>photograph.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
@@ -33,7 +33,7 @@ test('keyboard skip link preserves the current feature route',async({page})=>{
  await openNavigation(page);const link=page.getByRole('navigation',{name:'প্রধান সুবিধা'}).getByRole('link',{name:names[3],exact:true});await page.keyboard.press('Tab');await link.focus();expect(await link.evaluate(e=>getComputedStyle(e).outlineStyle)).not.toBe('none');expect(await link.evaluate(e=>getComputedStyle(e).transitionDuration)).toBe('0s');await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:names[3],exact:true})).toBeVisible();
 });
 test('options failure keeps shared navigation and retry available',async({page})=>{
- await page.route('**/api/v1/options',r=>r.abort());await page.goto('/#/health');await expect(page.getByRole('alert')).toBeVisible();await openNavigation(page);await expect(page.getByRole('navigation',{name:'প্রধান সুবিধা'}).getByRole('link')).toHaveCount(5);await page.unroute('**/api/v1/options');if(await page.getByRole('button',{name:'মেনু বন্ধ করুন'}).isVisible())await page.keyboard.press('Escape');await page.getByRole('button',{name:'আবার সংযোগ করুন'}).click();await expect(page.locator('#crop')).toBeVisible();
+ await page.route('**/api/v1/options',r=>r.abort());await page.goto('/#/health');await expect(page.getByRole('alert')).toBeVisible();await openNavigation(page);await expect(page.getByRole('navigation',{name:'প্রধান সুবিধা'}).getByRole('link')).toHaveCount(6);await page.unroute('**/api/v1/options');if(await page.getByRole('button',{name:'মেনু বন্ধ করুন'}).isVisible())await page.keyboard.press('Escape');await page.getByRole('button',{name:'আবার সংযোগ করুন'}).click();await expect(page.locator('#crop')).toBeVisible();
 });
 test('missing photograph does not block the real advisory form',async({page})=>{
  await page.route('**/assets/phase91d-hero*',r=>r.abort());await page.goto('/');await page.getByRole('link',{name:'ফসলের যত্ন শুরু করুন'}).click();await expect(page.locator('#district')).toBeVisible();await expect(page.getByRole('button',{name:'আবহাওয়া ও কৃষি পরামর্শ দেখুন'})).toBeDisabled();

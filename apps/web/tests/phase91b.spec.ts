@@ -15,7 +15,7 @@ test('five verified calendars, crop-specific district boundaries and explicit un
 
 });
 for(const width of [360,390,768,1024,1280,1440,1920])test(`photo library and feature navigation at ${width}px`,async({page},info)=>{
- await page.setViewportSize({width,height:1000});await page.goto('/');await openNavigation(page);const nav=page.getByRole('navigation');await expect(nav.getByRole('link')).toHaveCount(5);
+ await page.setViewportSize({width,height:1000});await page.goto('/');await openNavigation(page);const nav=page.getByRole('navigation');await expect(nav.getByRole('link')).toHaveCount(6);
  for(const image of await page.locator('.feature-overview img').all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBe(true);await expect(image).toHaveAttribute('alt',/.+/);}
  if([390,1440].includes(width)){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:info.outputPath(`home-${width}.png`),fullPage:true});}
  await openNavigation(page);await page.getByRole('navigation').getByRole('link',{name:'ফসলের রোগের উদাহরণ',exact:true}).click();await expect(page.getByRole('heading',{name:'ফসলের রোগের উদাহরণ',exact:true})).toBeVisible();

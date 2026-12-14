@@ -1,0 +1,547 @@
+{
+  "version": "2026-12-14.1",
+  "review_status": "উৎস যাচাইকৃত; স্বাধীন কৃষি বিশেষজ্ঞের চূড়ান্ত পর্যালোচনা বাকি।",
+  "disclaimer_bn": "এটি সাধারণ রেফারেন্স; মাটি পরীক্ষা (SRDI) ও উপ-সহকারী কৃষি কর্মকর্তার (SAAO) পরামর্শে জমির জন্য চূড়ান্ত মাত্রা ঠিক করুন।",
+  "safety_bn": "সার কোনো রোগের ওষুধ নয়। সংক্রামক রোগ সার দিয়ে সারে না। অতিরিক্ত ইউরিয়া ধানের ছত্রাকজনিত খোলপোড়া ও ব্যাকটেরিয়াজনিত পাতাপোড়া বাড়াতে পারে।",
+  "rain_warning_bn": "পূর্বাভাসে বৃষ্টি রয়েছে — ভারী বৃষ্টির আগে ইউরিয়া উপরিপ্রয়োগ বা স্প্রে পিছিয়ে দিন, নইলে সার ধুয়ে নষ্ট হতে পারে।",
+  "issues": {
+    "spots": "পাতায় দাগ / ধসা লক্ষণ",
+    "curling": "পাতা হলুদ বা মোড়ানো",
+    "pests": "পোকার আক্রমণ সন্দেহ",
+    "waterlogged": "জলাবদ্ধতা ও শিকড় পচা ঝুঁকি"
+  },
+  "steps": [
+    {
+      "title_bn": "পরিচর্যা ও জৈব ব্যবস্থা",
+      "text_bn": "অতিরিক্ত ইউরিয়া এড়ান।"
+    },
+    {
+      "title_bn": "সঠিক শনাক্তকরণ ও পরামর্শ",
+      "text_bn": "নিশ্চিত না হয়ে রাসায়নিক নয়। স্থানীয় উপ-সহকারী কৃষি কর্মকর্তা (SAAO) বা কৃষি কল সেন্টার ১৬১২৩-এ যোগাযোগ করুন। কল চার্জ প্রযোজ্য।"
+    },
+    {
+      "title_bn": "বালাইনাশকের ধরন",
+      "text_bn": "ছত্রাক, ব্যাকটেরিয়া ও পোকামাকড়ের ব্যবস্থাপনা আলাদা। ছত্রাকনাশক ও কীটনাশক পরস্পরের বিকল্প নয়। এখানে রাসায়নিকের ব্র্যান্ড বা মাত্রা দেওয়া হয় না।"
+    },
+    {
+      "title_bn": "নিরাপদ ব্যবহারের নিয়ম",
+      "text_bn": "পরামর্শ পেলে ফসল ও বালাইয়ের জন্য DAE-নিবন্ধিত পণ্যের লেবেল পড়ুন। লেবেল অনুযায়ী মাস্ক, গ্লাভসসহ সুরক্ষা সরঞ্জাম (PPE) পরুন। শেষ প্রয়োগ থেকে ফসল তোলার আগে লেবেলের অপেক্ষাকাল (PHI) মানুন। বৃষ্টির আগে বা ফুল ফোটার সময় স্প্রে করবেন না। মৌমাছি রক্ষা করুন।"
+    }
+  ],
+  "crops": {
+    "tomato": {
+      "stages": {
+        "seedling": {
+          "label_bn": "জমি তৈরি ও রোপণ",
+          "products_bn": [
+            "পচা গোবর বা জৈব সার",
+            "টিএসপি",
+            "জিপসাম",
+            "জিংক",
+            "বোরন",
+            "ম্যাগনেশিয়াম"
+          ],
+          "timing_bn": "শেষ চাষে অর্ধেক জৈব সার ও প্রয়োজনীয় খনিজ সার দিন। বাকি জৈব সার চারা বসানোর আগে দিন।",
+          "placement_bn": "শেষ চাষের সার মাটিতে মেশান। বাকি জৈব সার রোপণের গর্তে মেশান।"
+        },
+        "vegetative": {
+          "label_bn": "গাছের বৃদ্ধি",
+          "products_bn": [
+            "ইউরিয়া",
+            "এমওপি"
+          ],
+          "timing_bn": "রোপণের ১৫ ও ৩৫ দিন পর দুই সমান কিস্তি।",
+          "placement_bn": "আর্দ্র মাটিতে গাছের চারদিকে রিং করে দ্রুত মাটিতে মেশান। পাতায় ফেলবেন না।"
+        },
+        "flowering": {
+          "label_bn": "ফুল ও ফল গঠন",
+          "products_bn": [
+            "ইউরিয়া ও এমওপি শুধু নির্ধারিত দ্বিতীয় কিস্তি বাকি থাকলে"
+          ],
+          "timing_bn": "রোপণের ৩৫ দিনের কিস্তি আগেই দিলে ফুল দেখে আবার দেবেন না।",
+          "placement_bn": "নির্ধারিত কিস্তি আর্দ্র মাটিতে গাছের চারদিকে রিং করে মেশান।"
+        },
+        "harvest": {
+          "label_bn": "সংগ্রহ",
+          "products_bn": [],
+          "timing_bn": "সংগ্রহের সময় সার দেবেন না।",
+          "placement_bn": "এ ধাপে জমিতে বা পাতায় সার প্রয়োগের প্রয়োজন নেই।"
+        }
+      },
+      "reference": {
+        "scope_bn": "শীতকালীন টমেটো, যেমন বারি টমেটো–১৪। ফলন লক্ষ্য ৭৫ ± ৭.৫ টন/হেক্টর। গ্রীষ্মকালীন জাতের জন্য নয়।",
+        "unit": "kg nutrient/ha",
+        "classes_bn": [
+          "অনুকূল",
+          "মাঝারি",
+          "কম",
+          "খুব কম"
+        ],
+        "nutrients": [
+          {
+            "symbol": "N",
+            "name_bn": "নাইট্রোজেন",
+            "ranges": [
+              "0–40",
+              "41–80",
+              "81–120",
+              "121–160"
+            ]
+          },
+          {
+            "symbol": "P",
+            "name_bn": "ফসফরাস",
+            "ranges": [
+              "0–15",
+              "16–30",
+              "31–45",
+              "46–60"
+            ]
+          },
+          {
+            "symbol": "K",
+            "name_bn": "পটাশিয়াম",
+            "ranges": [
+              "0–25",
+              "26–50",
+              "51–75",
+              "76–100"
+            ]
+          },
+          {
+            "symbol": "S",
+            "name_bn": "সালফার",
+            "ranges": [
+              "0–7",
+              "8–14",
+              "15–21",
+              "22–28"
+            ]
+          },
+          {
+            "symbol": "Mg",
+            "name_bn": "ম্যাগনেশিয়াম",
+            "ranges": [
+              "0–4",
+              "5–8",
+              "9–12",
+              "13–16"
+            ]
+          },
+          {
+            "symbol": "Zn",
+            "name_bn": "জিংক",
+            "ranges": [
+              null,
+              "0–1.6",
+              "1.7–3.2",
+              "3.3–4.8"
+            ]
+          },
+          {
+            "symbol": "B",
+            "name_bn": "বোরন",
+            "ranges": [
+              null,
+              "0–1.0",
+              "1.1–2.0",
+              "2.1–3.0"
+            ]
+          }
+        ]
+      },
+      "actions_bn": {
+        "spots": "পাতা ভেজা থাকলে কাজ এড়ান। দাগ ছড়ানোর তথ্য রাখুন। আক্রান্ত অংশ সরানোর আগে মাঠে যাচাই করান।",
+        "curling": "পাতার নিচে পোকা আছে কি না দেখুন। ওপর থেকে পানি দিয়ে পাতা ভেজাবেন না।",
+        "pests": "ডগা ও ফলের ছিদ্র খুঁজুন। পোকা শনাক্ত হলে উপযুক্ত ফেরোমন ফাঁদ নিয়ে পরামর্শ নিন।",
+        "waterlogged": "আগে নালা দিয়ে টমেটোর জমির অতিরিক্ত পানি সরান। ভেজা গাছে কাজ করবেন না।"
+      },
+      "ipm_source_ids": [
+        "early",
+        "late",
+        "umd",
+        "traps"
+      ]
+    },
+    "aman": {
+      "stages": {
+        "seedling": {
+          "label_bn": "জমি তৈরি ও রোপণ",
+          "products_bn": [
+            "টিএসপি",
+            "এমওপি",
+            "জিপসাম",
+            "জিংক",
+            "ইউরিয়া"
+          ],
+          "timing_bn": "জমি তৈরিতে প্রয়োজনীয় সার দিন। ইউরিয়ার তিন সমান কিস্তির প্রথমটি শেষ চাষে বা চারা প্রতিষ্ঠার পর।",
+          "placement_bn": "ফসফেট শেষ চাষের ১–২ দিন আগে, জিংক শেষ চাষে মেশান। সংরক্ষণের সময় দুটো একসঙ্গে মেশাবেন না।"
+        },
+        "vegetative": {
+          "label_bn": "কুশি গজানো",
+          "products_bn": [
+            "ইউরিয়া"
+          ],
+          "timing_bn": "দ্বিতীয় কিস্তি দ্রুত কুশি গজানোর সময়ে। শেষ কিস্তি শীষের প্রাথমিক গঠন শুরুর ৫–৭ দিন আগে।",
+          "placement_bn": "আর্দ্র মাটিতে সমানভাবে ছড়িয়ে দ্রুত মাটিতে মেশান। জাতভেদে শেষ কিস্তির সময় যাচাই করুন।"
+        },
+        "flowering": {
+          "label_bn": "শীষ বের হওয়া ও ফুল",
+          "products_bn": [],
+          "timing_bn": "ইউরিয়ার শেষ কিস্তি শীষের প্রাথমিক গঠনের আগেই। ফুল দেখে নতুন কিস্তি দেবেন না।",
+          "placement_bn": "এখন নতুন করে সার ছড়াবেন না। জমিতে পানির ঘাটতি আছে কি না দেখুন।"
+        },
+        "harvest": {
+          "label_bn": "সংগ্রহ",
+          "products_bn": [],
+          "timing_bn": "সংগ্রহের সময় সার দেবেন না।",
+          "placement_bn": "এ ধাপে জমিতে বা পাতায় সার প্রয়োগের প্রয়োজন নেই।"
+        }
+      },
+      "reference": {
+        "scope_bn": "রোপা আমন, যেমন ব্রি ধান৪৯। ফলন লক্ষ্য ৫ ± ০.৫ টন/হেক্টর। বোনা আমন বা বোরোর জন্য নয়।",
+        "unit": "kg nutrient/ha",
+        "classes_bn": [
+          "অনুকূল",
+          "মাঝারি",
+          "কম",
+          "খুব কম"
+        ],
+        "nutrients": [
+          {
+            "symbol": "N",
+            "name_bn": "নাইট্রোজেন",
+            "ranges": [
+              "0–24",
+              "25–48",
+              "49–72",
+              "73–96"
+            ]
+          },
+          {
+            "symbol": "P",
+            "name_bn": "ফসফরাস",
+            "ranges": [
+              "0–4",
+              "5–8",
+              "9–12",
+              "13–16"
+            ]
+          },
+          {
+            "symbol": "K",
+            "name_bn": "পটাশিয়াম",
+            "ranges": [
+              "0–22",
+              "23–44",
+              "45–66",
+              "67–88"
+            ]
+          },
+          {
+            "symbol": "S",
+            "name_bn": "সালফার",
+            "ranges": [
+              "0–3",
+              "4–6",
+              "7–9",
+              "10–12"
+            ]
+          },
+          {
+            "symbol": "Zn",
+            "name_bn": "জিংক",
+            "ranges": [
+              null,
+              "0.0–0.7",
+              "0.8–1.4",
+              "1.5–2.1"
+            ]
+          }
+        ]
+      },
+      "actions_bn": {
+        "spots": "কোন পাতায় দাগ শুরু হয়েছে এবং কীভাবে ছড়াচ্ছে তা নোট করুন। অতিরিক্ত ইউরিয়া দেবেন না।",
+        "curling": "পাতার কিনারা, গোড়া ও নতুন পাতার পরিবর্তন দেখুন। পানির গভীরতা যাচাই করুন।",
+        "pests": "কয়টি গোছায় পোকা বা ক্ষতি দেখছেন লিখুন। উপকারী পোকা রক্ষা করুন।",
+        "waterlogged": "আগে পানির গভীরতা ও ধানের ধাপ দেখুন। সব পানি বের করবেন না। অতিরিক্ত পানি কমাতে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।"
+      },
+      "ipm_source_ids": [
+        "rice-observe"
+      ]
+    },
+    "potato": {
+      "stages": {
+        "seedling": {
+          "label_bn": "জমি তৈরি ও রোপণ",
+          "products_bn": [
+            "পচা গোবর বা জৈব সার",
+            "টিএসপি",
+            "জিপসাম",
+            "ম্যাগনেশিয়াম",
+            "জিংক",
+            "বোরন",
+            "ইউরিয়া"
+          ],
+          "timing_bn": "জমি তৈরিতে ইউরিয়ার অর্ধেক ও মাটি পরীক্ষা অনুযায়ী অন্য সার দিন।",
+          "placement_bn": "শেষ চাষে মাটিতে মেশান। এমওপি দেওয়ার সময় ও কিস্তি স্থানীয় কর্মকর্তার কাছে যাচাই করুন।"
+        },
+        "vegetative": {
+          "label_bn": "গাছের বৃদ্ধি",
+          "products_bn": [
+            "ইউরিয়া"
+          ],
+          "timing_bn": "রোপণের ৩০–৩৫ দিন পর মাটি তোলার সময় বাকি অর্ধেক।",
+          "placement_bn": "সারির পাশে দিয়ে মাটি তুলে ঢেকে দিন। পাতায় ফেলবেন না। এমওপির কিস্তি স্থানীয়ভাবে যাচাই করুন।"
+        },
+        "tuber": {
+          "label_bn": "কন্দ গঠন ও বৃদ্ধি",
+          "products_bn": [
+            "ইউরিয়া শুধু নির্ধারিত কিস্তি বাকি থাকলে"
+          ],
+          "timing_bn": "৩০–৩৫ দিনের কিস্তি হয়ে গেলে কন্দ দেখে আরেক কিস্তি দেবেন না।",
+          "placement_bn": "নির্ধারিত কিস্তি মাটি তোলার সময় সারির পাশে মেশান।"
+        },
+        "harvest": {
+          "label_bn": "সংগ্রহ",
+          "products_bn": [],
+          "timing_bn": "সংগ্রহের সময় সার দেবেন না।",
+          "placement_bn": "এ ধাপে জমিতে বা পাতায় সার প্রয়োগের প্রয়োজন নেই।"
+        }
+      },
+      "reference": {
+        "scope_bn": "আলু, যেমন বারি আলু–৭ (ডায়মন্ড)। ফলন লক্ষ্য ৩০ ± ৩ টন/হেক্টর। মিষ্টি আলুর জন্য নয়।",
+        "unit": "kg nutrient/ha",
+        "classes_bn": [
+          "অনুকূল",
+          "মাঝারি",
+          "কম",
+          "খুব কম"
+        ],
+        "nutrients": [
+          {
+            "symbol": "N",
+            "name_bn": "নাইট্রোজেন",
+            "ranges": [
+              "0–45",
+              "46–90",
+              "91–135",
+              "136–180"
+            ]
+          },
+          {
+            "symbol": "P",
+            "name_bn": "ফসফরাস",
+            "ranges": [
+              "0–10",
+              "11–20",
+              "21–30",
+              "31–40"
+            ]
+          },
+          {
+            "symbol": "K",
+            "name_bn": "পটাশিয়াম",
+            "ranges": [
+              "0–45",
+              "46–90",
+              "91–135",
+              "136–180"
+            ]
+          },
+          {
+            "symbol": "S",
+            "name_bn": "সালফার",
+            "ranges": [
+              "0–5",
+              "6–10",
+              "11–15",
+              "16–20"
+            ]
+          },
+          {
+            "symbol": "Mg",
+            "name_bn": "ম্যাগনেশিয়াম",
+            "ranges": [
+              null,
+              "0–5",
+              "6–10",
+              "11–15"
+            ]
+          },
+          {
+            "symbol": "Zn",
+            "name_bn": "জিংক",
+            "ranges": [
+              null,
+              "0–2.0",
+              "3.0–4.0",
+              "5.0–6.0"
+            ]
+          },
+          {
+            "symbol": "B",
+            "name_bn": "বোরন",
+            "ranges": [
+              null,
+              "0–0.8",
+              "0.81–1.6",
+              "1.61–2.4"
+            ]
+          }
+        ]
+      },
+      "actions_bn": {
+        "spots": "পাতা ভেজা থাকলে কাজ এড়ান। দাগ দ্রুত বড় হলে কৃষি কর্মকর্তাকে দেখান। আক্রান্ত অংশ সরানোর আগে পরিচয় যাচাই করুন।",
+        "curling": "নিচের পাতা ওপরের দিকে মুড়াচ্ছে কি না দেখুন। লক্ষণ দেখে ভাইরাস নিশ্চিত ধরে নেবেন না।",
+        "pests": "আলুর পাতার নিচে পোকা ও ক্ষতির বিস্তার নোট করুন। পোকা নিশ্চিত না হওয়া পর্যন্ত স্প্রে নয়।",
+        "waterlogged": "আগে আলুর সারির মাঝের নালায় জমা পানির নিষ্কাশন নিশ্চিত করুন। কন্দ ও শিকড়ের অবস্থা মাঠে যাচাই করান।"
+      },
+      "ipm_source_ids": [
+        "potato-drainage",
+        "leafroll",
+        "late"
+      ]
+    }
+  },
+  "sources": {
+    "barc-tomato": {
+      "id": "barc-tomato",
+      "title": "BARC · FRG 2024 · শীতকালীন টমেটো",
+      "url": "https://apps.barc.gov.bd/fertilizer_recommendation/FRG%20English%2030.10.2024.pdf#page=113",
+      "scope_bn": "বাংলাদেশ কৃষি গবেষণা কাউন্সিল, অধ্যায় ৭। নির্দিষ্ট জাত ও ফলন লক্ষ্যের মাটি পরীক্ষাভিত্তিক সারণি।"
+    },
+    "bamis-tomato": {
+      "id": "bamis-tomato",
+      "title": "BAMIS / DAE · শীতকালীন টমেটো",
+      "url": "https://www.bamis.gov.bd/crops/view/13",
+      "scope_bn": "আবহাওয়া ও পানির চাহিদা। সারের পরিমাণ বা রাসায়নিকের মাত্রা নেওয়া হয়নি।"
+    },
+    "barc-aman": {
+      "id": "barc-aman",
+      "title": "BARC · FRG 2024 · রোপা আমন",
+      "url": "https://apps.barc.gov.bd/fertilizer_recommendation/FRG%20English%2030.10.2024.pdf#page=89",
+      "scope_bn": "বাংলাদেশ কৃষি গবেষণা কাউন্সিল, অধ্যায় ৭। নির্দিষ্ট জাত ও ফলন লক্ষ্যের মাটি পরীক্ষাভিত্তিক সারণি।"
+    },
+    "bamis-aman": {
+      "id": "bamis-aman",
+      "title": "BAMIS / DAE · রোপা আমন",
+      "url": "https://www.bamis.gov.bd/crops/view/74",
+      "scope_bn": "আবহাওয়া ও পানির চাহিদা। সারের পরিমাণ বা রাসায়নিকের মাত্রা নেওয়া হয়নি।"
+    },
+    "barc-potato": {
+      "id": "barc-potato",
+      "title": "BARC · FRG 2024 · আলু",
+      "url": "https://apps.barc.gov.bd/fertilizer_recommendation/FRG%20English%2030.10.2024.pdf#page=106",
+      "scope_bn": "বাংলাদেশ কৃষি গবেষণা কাউন্সিল, অধ্যায় ৭। নির্দিষ্ট জাত ও ফলন লক্ষ্যের মাটি পরীক্ষাভিত্তিক সারণি।"
+    },
+    "bamis-potato": {
+      "id": "bamis-potato",
+      "title": "BAMIS / DAE · আলু",
+      "url": "https://www.bamis.gov.bd/crops/view/52",
+      "scope_bn": "আবহাওয়া ও পানির চাহিদা। সারের পরিমাণ বা রাসায়নিকের মাত্রা নেওয়া হয়নি।"
+    },
+    "method": {
+      "id": "method",
+      "title": "BARC · FRG 2024 · প্রয়োগপদ্ধতি",
+      "url": "https://apps.barc.gov.bd/fertilizer_recommendation/FRG%20English%2030.10.2024.pdf#page=63",
+      "scope_bn": "পৃষ্ঠা ৪৮। রোপা ধানের তিন কিস্তি ও আর্দ্র মাটিতে সার মেশানো।"
+    },
+    "rain": {
+      "id": "rain",
+      "title": "BAMIS / DAE · দুর্যোগে করণীয়",
+      "url": "https://www.bamis.gov.bd/res/public/pages/2024/10/22/27861.pdf",
+      "scope_bn": "ভারী বৃষ্টির আগে সার ও স্প্রে স্থগিতের নীতির উদাহরণ। এটি চলতি পূর্বাভাস নয়।"
+    },
+    "ipm": {
+      "id": "ipm",
+      "title": "BWDB / DAE · Integrated Pest Management Plan",
+      "url": "https://www.bwdb.gov.bd/archive/pdf/2271.pdf#page=39",
+      "scope_bn": "পরিচর্যা ও জৈব ব্যবস্থাকে অগ্রাধিকার এবং রাসায়নিকের আগে ডিএইর পরামর্শ।"
+    },
+    "dae": {
+      "id": "dae",
+      "title": "DAE · উপজেলায় বাজারজাতকৃত বালাইনাশকের তালিকা",
+      "url": "https://prism.dae.gov.bd/pesticide-list",
+      "scope_bn": "পণ্যের রেজিস্ট্রেশন নম্বর যাচাইয়ের তথ্য। কোনো পণ্য সুপারিশ করা হয়নি।"
+    },
+    "ais": {
+      "id": "ais",
+      "title": "AIS · কৃষি কল সেন্টার ১৬১২৩",
+      "url": "https://ais.gov.bd/pages/krishi-kotha/মাঘ-মাসের-কৃষি-পৌষ-১৪২৪-aab21e-6922d93edbfbab28ce04a165",
+      "scope_bn": "বিশেষজ্ঞের পরামর্শের জন্য ফোন নম্বর।"
+    },
+    "bee": {
+      "id": "bee",
+      "title": "University of Minnesota Extension · পরাগায়নকারী পোকা",
+      "url": "https://extension.umn.edu/agriculture/specialty-crops/pollination/pesticides",
+      "scope_bn": "ফুল ও মৌমাছির সংস্পর্শের ঝুঁকি।"
+    },
+    "phi": {
+      "id": "phi",
+      "title": "Penn State Extension · PHI",
+      "url": "https://extension.psu.edu/disease-insect-mite-and-pgr-toolbox-reentry-and-preharvest-intervals",
+      "scope_bn": "অপেক্ষাকালের অর্থ। স্থানীয় পণ্যের লেবেল অনুসরণ করুন।"
+    },
+    "fungal": {
+      "id": "fungal",
+      "title": "University of Missouri Extension · Rice diseases",
+      "url": "https://extension.missouri.edu/programs/rice-extension/rice-diseases",
+      "scope_bn": "ধানের খোলপোড়া ও অতিরিক্ত নাইট্রোজেন।"
+    },
+    "bacterial": {
+      "id": "bacterial",
+      "title": "Meghalaya Agriculture · Rice",
+      "url": "https://megagriculture.gov.in/public/package_of_practice_rice.aspx",
+      "scope_bn": "ধানের ব্যাকটেরিয়াজনিত পোড়া ও নাইট্রোজেন। রাসায়নিক নির্দেশনা নেওয়া হয়নি।"
+    },
+    "traps": {
+      "id": "traps",
+      "title": "BWDB / DAE · টমেটোর ফল ছিদ্রকারী পোকা",
+      "url": "https://www.bwdb.gov.bd/archive/pdf/2271.pdf#page=14",
+      "scope_bn": "সারণি ৩। টমেটোর ফল ছিদ্রকারী পোকার জন্য ফেরোমন ফাঁদ।"
+    },
+    "potato-drainage": {
+      "id": "potato-drainage",
+      "title": "Growing potatoes — University of Minnesota Extension",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes",
+      "scope_bn": "মাঠ পর্যবেক্ষণ ও পরিচর্যা।"
+    },
+    "early": {
+      "id": "early",
+      "title": "Early blight in tomato and potato — UMN Extension",
+      "url": "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato",
+      "scope_bn": "মাঠ পর্যবেক্ষণ ও পরিচর্যা।"
+    },
+    "late": {
+      "id": "late",
+      "title": "Late blight of tomato and potato — UMN Extension",
+      "url": "https://extension.umn.edu/disease-management/late-blight",
+      "scope_bn": "মাঠ পর্যবেক্ষণ ও পরিচর্যা।"
+    },
+    "leafroll": {
+      "id": "leafroll",
+      "title": "Potato leafroll — UC IPM",
+      "url": "https://ipm.ucanr.edu/agriculture/potato/leafroll/",
+      "scope_bn": "মাঠ পর্যবেক্ষণ ও পরিচর্যা।"
+    },
+    "umd": {
+      "id": "umd",
+      "title": "Bacterial Diseases of Tomato — Maryland Extension",
+      "url": "https://extension.umd.edu/resource/bacterial-diseases-tomato",
+      "scope_bn": "মাঠ পর্যবেক্ষণ ও পরিচর্যা।"
+    },
+    "rice-observe": {
+      "id": "rice-observe",
+      "title": "Plant symptoms — RRDI, Sri Lanka Department of Agriculture",
+      "url": "https://doa.gov.lk/rrdi_ricediseases_diagnose_plantsymptoms/",
+      "scope_bn": "মাঠ পর্যবেক্ষণ ও পরিচর্যা।"
+    },
+    "ais-hotline": {
+      "id": "ais-hotline",
+      "title": "সরকারি সেবার হটলাইন",
+      "url": "https://mohpw.gov.bd/pages/static-pages/694032a935ce18e1c0560276",
+      "scope_bn": "৮ নম্বর সেবা। কৃষি কল সেন্টার ১৬১২৩, কল চার্জ প্রযোজ্য।"
+    }
+  }
+}

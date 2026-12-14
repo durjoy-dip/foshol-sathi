@@ -14,6 +14,7 @@ import Assistant from './Assistant';
 import FarmContext, {type Crop, type CropId} from './FarmContext';
 import WeatherOutlook from './WeatherOutlook';
 import Supporting from './Supporting';
+import FertilizerIPM from './FertilizerIPM';
 import DiseaseLibrary from './DiseaseLibrary';
 import type { components } from './api-schema';
 type Result = components['schemas']['Result'];
@@ -49,6 +50,7 @@ function App() {
     const resultRef = useRef<HTMLElement>(null);
     const contextVersion = useRef(0);
     const [retry, setRetry] = useState(0);
+    const inputsFarm=useFeatureFarm(options);
     const assistantFarm=useFeatureFarm(options);const healthFarm=useFeatureFarm(options);const calendarFarm=useFeatureFarm(options);const referenceFarm=useFeatureFarm(options);
     useEffect(() => { const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 8000); fetch('/api/v1/options', { signal: controller.signal }).then(r => { if (!r.ok)
         throw Error(); return r.json(); }).then(data=>{if(!Array.isArray(data.crops))throw Error("Incompatible API");setOptions(data);}).catch(e => { if (!options)
@@ -100,7 +102,8 @@ function App() {
     })) : [];
     const readingOrder = adviceGroups.flatMap(({cards}) => cards);
     const farm={district,onDistrict:(v:string)=>{invalidate();setDistrict(v);},crop,onCrop:(v:CropId|'')=>{invalidate();setCrop(v);setStage('unknown');setSelected([]);},stage,onStage:(v:string)=>{invalidate();setStage(v);},crops:options?.crops||[],districts:options?.districts||[]};
-    if(!options && error) return <ApplicationShell active={view === "#/assistant" ? "assistant" : view === "#/health" ? "health" : view === "#/calendar" ? "calendar" : view === "#/reference" ? "reference" : view === "#/weather" ? "climate" : "home"}><main id="main-content" className="app-main" tabIndex={-1}><h1>ফসলসাথী</h1><p role="alert">{error}</p><button className="submit" onClick={()=>{setError('');setRetry(x=>x+1);}}>আবার সংযোগ করুন</button></main></ApplicationShell>;
+    if(!options && error) return <ApplicationShell active={view === "#/inputs" ? "inputs" : view === "#/assistant" ? "assistant" : view === "#/health" ? "health" : view === "#/calendar" ? "calendar" : view === "#/reference" ? "reference" : view === "#/weather" ? "climate" : "home"}><main id="main-content" className="app-main" tabIndex={-1}><h1>ফসলসাথী</h1><p role="alert">{error}</p><button className="submit" onClick={()=>{setError('');setRetry(x=>x+1);}}>আবার সংযোগ করুন</button></main></ApplicationShell>;
+    if(view === "#/inputs") return <ApplicationShell active="inputs"><FertilizerIPM farm={inputsFarm}/></ApplicationShell>;
     if(view === "#/reference") return <ApplicationShell active="reference"><DiseaseLibrary farm={referenceFarm}/></ApplicationShell>;
     if(view === "#/assistant") return <ApplicationShell active="assistant"><Assistant farm={assistantFarm}/></ApplicationShell>;
     if(view === "#/calendar" || view === "#/health") return <ApplicationShell active={view === "#/calendar"?'calendar':'health'}><Supporting key={view} mode={view === "#/calendar"?'calendar':'health'} farm={view==='#/calendar'?calendarFarm:healthFarm} symptoms={options?.symptoms||[]}/></ApplicationShell>;

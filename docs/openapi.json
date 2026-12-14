@@ -5,6 +5,88 @@
     "version": "0.4.0"
   },
   "paths": {
+    "/api/v1/inputs/options": {
+      "get": {
+        "summary": "Input Options",
+        "operationId": "input_options_api_v1_inputs_options_get",
+        "parameters": [
+          {
+            "name": "crop",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "tomato",
+                "aman",
+                "potato"
+              ],
+              "type": "string",
+              "title": "Crop"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuideOptions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/inputs/guide": {
+      "post": {
+        "summary": "Input Guide",
+        "operationId": "input_guide_api_v1_inputs_guide_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuideRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuideResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/crop-health/options": {
       "get": {
         "summary": "Field Options",
@@ -743,6 +825,48 @@
         ],
         "title": "CropRegistryEntry"
       },
+      "Fertilizer": {
+        "properties": {
+          "products_bn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Products Bn"
+          },
+          "timing_bn": {
+            "type": "string",
+            "title": "Timing Bn"
+          },
+          "placement_bn": {
+            "type": "string",
+            "title": "Placement Bn"
+          },
+          "disclaimer_bn": {
+            "type": "string",
+            "title": "Disclaimer Bn"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "products_bn",
+          "timing_bn",
+          "placement_bn",
+          "disclaimer_bn",
+          "reference"
+        ],
+        "title": "Fertilizer"
+      },
       "ForecastPeriod": {
         "properties": {
           "start": {
@@ -820,6 +944,255 @@
           "complete"
         ],
         "title": "ForecastPeriod"
+      },
+      "GuideOptions": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "stages": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Stages"
+          },
+          "issues": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Issues"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crop",
+          "stages",
+          "issues"
+        ],
+        "title": "GuideOptions"
+      },
+      "GuideRequest": {
+        "properties": {
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "fertilizer",
+              "ipm"
+            ],
+            "title": "Mode"
+          },
+          "growth_stage": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Growth Stage"
+          },
+          "issue_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Id"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "crop",
+          "mode",
+          "growth_stage"
+        ],
+        "title": "GuideRequest"
+      },
+      "GuideResult": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "tomato",
+              "aman",
+              "potato"
+            ],
+            "title": "Crop"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "fertilizer",
+              "ipm"
+            ],
+            "title": "Mode"
+          },
+          "growth_stage": {
+            "type": "string",
+            "title": "Growth Stage"
+          },
+          "stage_bn": {
+            "type": "string",
+            "title": "Stage Bn"
+          },
+          "issue_bn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Bn"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Id"
+          },
+          "weather": {
+            "$ref": "#/components/schemas/Weather"
+          },
+          "weather_warning_bn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather Warning Bn"
+          },
+          "fertilizer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fertilizer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ipm_steps": {
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "type": "array",
+            "title": "Ipm Steps"
+          },
+          "safety_bn": {
+            "type": "string",
+            "title": "Safety Bn"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/GuideSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          },
+          "prescription_issued": {
+            "type": "boolean",
+            "const": false,
+            "title": "Prescription Issued",
+            "default": false
+          },
+          "diagnosis": {
+            "type": "null",
+            "title": "Diagnosis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "crop",
+          "mode",
+          "growth_stage",
+          "stage_bn",
+          "issue_bn",
+          "district_id",
+          "weather",
+          "weather_warning_bn",
+          "fertilizer",
+          "ipm_steps",
+          "safety_bn",
+          "sources",
+          "review_status"
+        ],
+        "title": "GuideResult"
+      },
+      "GuideSource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "scope_bn": {
+            "type": "string",
+            "title": "Scope Bn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "scope_bn"
+        ],
+        "title": "GuideSource"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1078,6 +1451,41 @@
         ],
         "title": "ImageStatus"
       },
+      "Nutrient": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name_bn": {
+            "type": "string",
+            "title": "Name Bn"
+          },
+          "ranges": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Ranges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "name_bn",
+          "ranges"
+        ],
+        "title": "Nutrient"
+      },
       "Observation": {
         "properties": {
           "id": {
@@ -1141,6 +1549,43 @@
           "review_status"
         ],
         "title": "Observation"
+      },
+      "Reference": {
+        "properties": {
+          "scope_bn": {
+            "type": "string",
+            "title": "Scope Bn"
+          },
+          "unit": {
+            "type": "string",
+            "const": "kg nutrient/ha",
+            "title": "Unit"
+          },
+          "classes_bn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Classes Bn"
+          },
+          "nutrients": {
+            "items": {
+              "$ref": "#/components/schemas/Nutrient"
+            },
+            "type": "array",
+            "title": "Nutrients"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope_bn",
+          "unit",
+          "classes_bn",
+          "nutrients"
+        ],
+        "title": "Reference"
       },
       "Result": {
         "properties": {
@@ -1297,6 +1742,24 @@
           "usage"
         ],
         "title": "Source"
+      },
+      "Step": {
+        "properties": {
+          "title_bn": {
+            "type": "string",
+            "title": "Title Bn"
+          },
+          "text_bn": {
+            "type": "string",
+            "title": "Text Bn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title_bn",
+          "text_bn"
+        ],
+        "title": "Step"
       },
       "TriageQuestion": {
         "properties": {

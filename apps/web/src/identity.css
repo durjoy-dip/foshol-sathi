@@ -260,3 +260,69 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   .triage-result{padding:16px}
   .forecast-chart svg{font-size:14px}
 }
+
+/* Six destinations share the existing fixed header. */
+@media(min-width:768px) and (max-width:1000px){
+  .primary-nav{gap:4px}
+  .primary-nav a{padding:4px;gap:4px;text-align:center}
+  .primary-nav svg{flex:none}
+}
+@media(min-width:1201px) and (max-width:1320px){
+  .primary-nav{gap:4px}
+  .primary-nav a{padding-inline:6px}
+}
+.inputs-feature{margin-top:32px;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:24px;background:#eaf0dc;border-left:4px solid var(--leaf)}
+.inputs-feature h3,.input-rain h3{display:flex;align-items:center;gap:12px;color:var(--forest);margin:0;font-size:22px}
+.inputs-feature p,.input-rain p{margin:8px 0 0}
+.inputs-feature a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:8px 16px;white-space:nowrap;background:var(--forest);color:var(--ivory);text-decoration:none;border-radius:4px}
+.input-modes{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 16px;border-bottom:1px solid var(--leaf)}
+.input-modes button{background:transparent;color:var(--forest);border:0;padding:12px 8px;min-height:52px;line-height:1.6;font-size:17px;cursor:pointer;border-radius:4px 4px 0 0}
+.input-modes [aria-pressed=true]{background:var(--forest);color:var(--ivory);font-weight:600}
+.inputs-page :is(button,summary,a):focus-visible,.inputs-feature a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.inputs-page .farm-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.inputs-page .farm-location{grid-column:auto}
+.inputs-page .farm-field{align-content:start}
+.inputs-page .farm-context select{width:100%;min-width:0}
+.input-result{border-top:1px solid var(--line);margin-top:32px;padding-top:24px;line-height:1.8}
+.input-result h2{scroll-margin-top:calc(var(--header-height) + 16px);font-size:26px}
+.input-result h3{font-size:22px}
+.input-rain{padding:16px 20px;background:#fff6da;border-left:4px solid #906114;margin-bottom:16px}
+.input-safety{display:flex;gap:12px;align-items:flex-start;background:#eaf0dc;padding:16px;margin:20px 0}
+.input-safety p,.input-result dd,.ipm-steps h4,.ipm-steps p{margin:0}
+.input-safety svg,.input-rain svg{flex:none;margin-top:4px}
+.input-result dl{display:grid;grid-template-columns:1fr 3fr;gap:16px;margin-bottom:20px}
+.input-result dt,.input-reference summary{font-weight:600}
+.soil-disclaimer{padding-left:16px;border-left:4px solid var(--leaf)}
+.input-reference{border-top:1px solid #97ad98;padding-block:8px}
+.input-reference summary,.input-reference a{padding:12px 0;min-height:48px;cursor:pointer}
+.input-reference a{display:inline-flex;align-items:center}
+.input-reference .quiet{margin:0 0 12px}
+.input-reference table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+.input-reference th,.input-reference td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}
+.input-reference th:first-child,.input-reference caption{text-align:left}
+.input-reference caption{padding:12px;background:var(--forest);color:var(--ivory)}
+.input-reference tbody tr:nth-child(even){background:#eaf0dc}
+.ipm-steps{list-style:none;padding:0}
+.ipm-steps li{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.ipm-steps li>span{display:grid;place-items:center;background:var(--forest);color:var(--lime);font-weight:600;flex:none;width:36px;height:36px;border-radius:50%}
+.ipm-steps h4{font-size:20px}
+.disease-gallery{min-width:0}
+.disease-gallery .gallery-main{height:auto;aspect-ratio:4/3;object-fit:contain;background:#e6e9dd}
+.gallery-picker{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.gallery-thumb{position:relative;display:block;padding:4px;margin:0;cursor:pointer;border:2px solid transparent;border-radius:4px}
+.gallery-thumb input[type=radio]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.gallery-thumb:has(:checked){border-color:var(--forest);background:var(--lime)}
+.gallery-thumb:focus-within{outline:3px solid var(--leaf);outline-offset:3px}
+.gallery-thumb img{width:64px;height:48px;object-fit:cover}
+.disease-gallery figcaption{font-size:16px}
+@media(max-width:620px){
+  .inputs-feature{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+  .inputs-page .farm-context,.input-result dl{grid-template-columns:1fr;gap:8px}
+  .inputs-page .farm-context select{font-size:16px}
+  .input-result dd{margin-bottom:8px}
+  .input-reference thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .input-reference tbody tr{display:grid;grid-template-columns:1fr 1fr}
+  .input-reference tbody th{grid-column:1/-1}
+  .input-reference tbody :is(th,td){padding:8px;text-align:left}
+  .input-reference td:before{content:attr(data-class);display:block;color:var(--secondary);font-size:15px}
+}

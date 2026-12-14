@@ -18,7 +18,12 @@ WINDOW = 60
 CLIENT_LIMIT = 10
 APP_LIMIT = 30
 REQUEST_SLOTS = 2
-PROTECTED_POSTS = {"/api/v1/analyze", "/api/v1/assistant", "/api/v1/crop-health"}
+PROTECTED_POSTS = {
+    "/api/v1/analyze",
+    "/api/v1/assistant",
+    "/api/v1/crop-health",
+    "/api/v1/inputs/guide",
+}
 
 
 def azure_ingress_enabled():

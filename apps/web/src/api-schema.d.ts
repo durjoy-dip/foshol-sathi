@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/api/v1/inputs/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Input Options */
+        get: operations["input_options_api_v1_inputs_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/inputs/guide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Input Guide */
+        post: operations["input_guide_api_v1_inputs_guide_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/crop-health/options": {
         parameters: {
             query?: never;
@@ -336,6 +370,18 @@ export interface components {
             /** Symptom Ids */
             symptom_ids: string[];
         };
+        /** Fertilizer */
+        Fertilizer: {
+            /** Products Bn */
+            products_bn: string[];
+            /** Timing Bn */
+            timing_bn: string;
+            /** Placement Bn */
+            placement_bn: string;
+            /** Disclaimer Bn */
+            disclaimer_bn: string;
+            reference: components["schemas"]["Reference"] | null;
+        };
         /** ForecastPeriod */
         ForecastPeriod: {
             /** Start */
@@ -354,6 +400,95 @@ export interface components {
             humidity_min_pct?: number | null;
             /** Humidity Max Pct */
             humidity_max_pct?: number | null;
+        };
+        /** GuideOptions */
+        GuideOptions: {
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /** Stages */
+            stages: {
+                [key: string]: string;
+            };
+            /** Issues */
+            issues: {
+                [key: string]: string;
+            };
+        };
+        /** GuideRequest */
+        GuideRequest: {
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "fertilizer" | "ipm";
+            /** Growth Stage */
+            growth_stage: string;
+            /** Issue Id */
+            issue_id?: string | null;
+            /** District Id */
+            district_id?: string | null;
+        };
+        /** GuideResult */
+        GuideResult: {
+            /** Version */
+            version: string;
+            /**
+             * Crop
+             * @enum {string}
+             */
+            crop: "tomato" | "aman" | "potato";
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "fertilizer" | "ipm";
+            /** Growth Stage */
+            growth_stage: string;
+            /** Stage Bn */
+            stage_bn: string;
+            /** Issue Bn */
+            issue_bn: string | null;
+            /** District Id */
+            district_id: string | null;
+            weather: components["schemas"]["Weather"];
+            /** Weather Warning Bn */
+            weather_warning_bn: string | null;
+            fertilizer: components["schemas"]["Fertilizer"] | null;
+            /** Ipm Steps */
+            ipm_steps: components["schemas"]["Step"][];
+            /** Safety Bn */
+            safety_bn: string;
+            /** Sources */
+            sources: components["schemas"]["GuideSource"][];
+            /** Review Status */
+            review_status: string;
+            /**
+             * Prescription Issued
+             * @default false
+             * @constant
+             */
+            prescription_issued: false;
+            /** Diagnosis */
+            diagnosis?: null;
+        };
+        /** GuideSource */
+        GuideSource: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Scope Bn */
+            scope_bn: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -463,6 +598,15 @@ export interface components {
             /** Message Bn */
             message_bn: string;
         };
+        /** Nutrient */
+        Nutrient: {
+            /** Symbol */
+            symbol: string;
+            /** Name Bn */
+            name_bn: string;
+            /** Ranges */
+            ranges: (string | null)[];
+        };
         /** Observation */
         Observation: {
             /** Id */
@@ -486,6 +630,20 @@ export interface components {
             source_ids: string[];
             /** Review Status */
             review_status: string;
+        };
+        /** Reference */
+        Reference: {
+            /** Scope Bn */
+            scope_bn: string;
+            /**
+             * Unit
+             * @constant
+             */
+            unit: "kg nutrient/ha";
+            /** Classes Bn */
+            classes_bn: string[];
+            /** Nutrients */
+            nutrients: components["schemas"]["Nutrient"][];
         };
         /** Result */
         Result: {
@@ -554,6 +712,13 @@ export interface components {
             locator: string;
             /** Usage */
             usage: string;
+        };
+        /** Step */
+        Step: {
+            /** Title Bn */
+            title_bn: string;
+            /** Text Bn */
+            text_bn: string;
         };
         /** TriageQuestion */
         TriageQuestion: {
@@ -631,6 +796,70 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    input_options_api_v1_inputs_options_get: {
+        parameters: {
+            query: {
+                crop: "tomato" | "aman" | "potato";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuideOptions"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    input_guide_api_v1_inputs_guide_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuideRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuideResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     field_options_api_v1_crop_health_options_get: {
         parameters: {
             query: {

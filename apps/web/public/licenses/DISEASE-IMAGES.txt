@@ -61,10 +61,122 @@ Licence: https://creativecommons.org/publicdomain/zero/1.0/
 Resized and WebP-compressed; no generative edits; same licence retained.
 File: tomato-septoria.webp SHA256: ddf84cb7218bb97083d565f1123abf0d61a376d46533e2a1fe453bc1b5a0867f
 
-Calendar panel: Potato field of Munshiganj, Bangladesh
-© কুউ পুলক, CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:Potato_field_bd.jpg
-https://creativecommons.org/licenses/by-sa/4.0/
-Resized and WebP-compressed; derivative retains CC BY-SA 4.0.
+The smaller rice-brown-480.webp retains the credit and licence for rice-brown.webp.
 
-Small -480 WebP variants of potato-roll, rice-brown and calendar-field retain the respective original licences and attribution above.
+Additional Commons photographs
+The source SHA-256 covers the exact downloaded file. Where marked, this is the official Commons 960px rendition. The full-resolution upload is linked separately.
+
+Helminthosporium oryzae at Oryza sativa (01).jpg / rice-brown
+William M. Brown Jr., Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Helminthosporium_oryzae_at_Oryza_sativa_(01).jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Helminthosporium_oryzae_at_Oryza_sativa_%2801%29.jpg/960px-Helminthosporium_oryzae_at_Oryza_sativa_%2801%29.jpg
+Source SHA256: 210b25a3eb67095a64e85bfc610f688cf27aa9f55d182a31192bdd693fcec9a8
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/d/df/Helminthosporium_oryzae_at_Oryza_sativa_%2801%29.jpg
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: rice-brown-2.webp SHA256: e1a7911fe70bdd09faa851f61c01f6dbbfcc25ea9a1f76ac824c92c9435ebabb
+
+False smut on rice in central Vietnam.jpg / rice-smut
+Crop Trust
+Source: https://commons.wikimedia.org/wiki/File:False_smut_on_rice_in_central_Vietnam.jpg
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Downloaded (Commons full resolution): https://upload.wikimedia.org/wikipedia/commons/4/4f/False_smut_on_rice_in_central_Vietnam.jpg
+Source SHA256: deaee7e5ddc461025d8775a5c559977230cc88522f59fe2968b27e827af268c9
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: rice-smut-2.webp SHA256: aa3bfea7c95c37cc3e8ff6c7ed73296b2d7d4299d107c8b8e4db5dc205226746
+
+Rice grains infected with false smut.jpg / rice-smut
+Windesa
+Source: https://commons.wikimedia.org/wiki/File:Rice_grains_infected_with_false_smut.jpg
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Downloaded (Commons full resolution): https://upload.wikimedia.org/wikipedia/commons/5/53/Rice_grains_infected_with_false_smut.jpg
+Source SHA256: ec3cebdd232dbe358e6b85730e53ebfdd620d728597ba8967a02abe6bcf74983
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: rice-smut-3.webp SHA256: a6186c5967f411b30787488b882c74d3dfff228aaa8f9e9019d7f1f674456021
+
+Aardappelschurft (Streptomyces scabies on potato).jpg / potato-scab
+Rasbak
+Source: https://commons.wikimedia.org/wiki/File:Aardappelschurft_(Streptomyces_scabies_on_potato).jpg
+Licence: https://creativecommons.org/licenses/by-sa/3.0/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Aardappelschurft_%28Streptomyces_scabies_on_potato%29.jpg/960px-Aardappelschurft_%28Streptomyces_scabies_on_potato%29.jpg
+Source SHA256: f0314a3dae6608c04fc9632ba1a9569ab6e481b72aefc6f9160293b3e7c01f98
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/1/17/Aardappelschurft_%28Streptomyces_scabies_on_potato%29.jpg
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: potato-scab-2.webp SHA256: e53fb3aa156d01ca171a1ae31654c1931c9b2e0eef536df7db94af24f8d83614
+
+Streptomyces Scabies.jpg / potato-scab
+JasonG1313
+Source: https://commons.wikimedia.org/wiki/File:Streptomyces_Scabies.jpg
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Downloaded (Commons full resolution): https://upload.wikimedia.org/wikipedia/commons/5/5a/Streptomyces_Scabies.jpg
+Source SHA256: 446b11b6f7f190e3b8888dc2c839d8bdf232d1f64e3e67de084fad09eb879793
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: potato-scab-3.webp SHA256: af3f4e90d0a48f6e231049381d2b721e553efd8637c919ad6f9b34c85aae30f3
+
+Potato field heavily infected by P. infestans.JPG / potato-blight
+Björn Andersson (SLU)
+Source: https://commons.wikimedia.org/wiki/File:Potato_field_heavily_infected_by_P._infestans.JPG
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Potato_field_heavily_infected_by_P._infestans.JPG/960px-Potato_field_heavily_infected_by_P._infestans.JPG
+Source SHA256: adbaa5d39e6977063f301abe98c07a4405286f5ad08b1fa326ba05b9622ea411
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/2/29/Potato_field_heavily_infected_by_P._infestans.JPG
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: potato-blight-2.webp SHA256: cbf6b907a898f9335f575f6d8a99067f93a1cc7b3f98c6351ce0cebf69315dad
+
+Late blight on potato.jpg / potato-blight
+Howard F. Schwartz, Colorado State University, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Late_blight_on_potato.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Downloaded (Commons full resolution): https://upload.wikimedia.org/wikipedia/commons/7/70/Late_blight_on_potato.jpg
+Source SHA256: 060d2bdf889acf261908f230a45c3304cbe99ba54e307a8e4a9e503919a68534
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: potato-blight-3.webp SHA256: 78bca661d76d0c31a92bacea7d00956362b382d3c0684d2c8a17a9efed6678c4
+
+Alternaria solani - stem lesions.jpg / tomato-early
+Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org
+Source: https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_stem_lesions.jpg
+Licence: https://creativecommons.org/licenses/by/3.0/us/
+Downloaded (Commons full resolution): https://upload.wikimedia.org/wikipedia/commons/8/8e/Alternaria_solani_-_stem_lesions.jpg
+Source SHA256: 4a37f5941383782975113f2b93a7a4b9833a1f1cfcfcd7be40eb04d9d05075d4
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: tomato-early-2.webp SHA256: 1c287e32ab04544221a2e92958dbf4eafe0ba1bcec47f9b809938c04ce70acfb
+
+Alternaria solani on Solanum lycopersicum.jpg / tomato-early
+Michal Maňas
+Source: https://commons.wikimedia.org/wiki/File:Alternaria_solani_on_Solanum_lycopersicum.jpg
+Licence: https://creativecommons.org/licenses/by/4.0/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Alternaria_solani_on_Solanum_lycopersicum.jpg/960px-Alternaria_solani_on_Solanum_lycopersicum.jpg
+Source SHA256: 67eca06272410e699ccef97093fe50a83ff292b682bebf4f41178717d450be51
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/4/45/Alternaria_solani_on_Solanum_lycopersicum.jpg
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: tomato-early-3.webp SHA256: ac9c401c776bdb8edfb2a0cd4556684f956ccec78c55e414c9a95b9974a0c26c
+
+Tomato late blight fruit cluster (5816739612).jpg / tomato-blight
+Scot Nelson
+Source: https://commons.wikimedia.org/wiki/File:Tomato_late_blight_fruit_cluster_(5816739612).jpg
+Licence: https://creativecommons.org/publicdomain/zero/1.0/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tomato_late_blight_fruit_cluster_%285816739612%29.jpg/960px-Tomato_late_blight_fruit_cluster_%285816739612%29.jpg
+Source SHA256: 3818cec4e4c428cf447bd9b3fb37a96fe856952055d055769a82417470f7e8b7
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/e/e3/Tomato_late_blight_fruit_cluster_%285816739612%29.jpg
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: tomato-blight-2.webp SHA256: 9c9f4fbfb1ec5afae5892263e6e8abb26df6c33ee3704119652445a6bd380205
+
+Late blight on tomato leaf (7871756748).jpg / tomato-blight
+Dwight Sipler
+Source: https://commons.wikimedia.org/wiki/File:Late_blight_on_tomato_leaf_(7871756748).jpg
+Licence: https://creativecommons.org/licenses/by/2.0/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Late_blight_on_tomato_leaf_%287871756748%29.jpg/960px-Late_blight_on_tomato_leaf_%287871756748%29.jpg
+Source SHA256: 40d23a181702e0f0bb1d562041f87a1b9796a9df91f7d3c6b24166abe81993be
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/e/eb/Late_blight_on_tomato_leaf_%287871756748%29.jpg
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: tomato-blight-3.webp SHA256: e8c71daec22082970c0f65b59870fee8a58de0747c69dd1fc24147f8689aa810
+
+Septoria leaf spot symptoms on tomato leaf (Septoria lycopersici on Solanum lycopersicum leaf).jpg / tomato-septoria
+MerielGJones
+Source: https://commons.wikimedia.org/wiki/File:Septoria_leaf_spot_symptoms_on_tomato_leaf_(Septoria_lycopersici_on_Solanum_lycopersicum_leaf).jpg
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Downloaded (Commons 960px rendition): https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Septoria_leaf_spot_symptoms_on_tomato_leaf_%28Septoria_lycopersici_on_Solanum_lycopersicum_leaf%29.jpg/960px-Septoria_leaf_spot_symptoms_on_tomato_leaf_%28Septoria_lycopersici_on_Solanum_lycopersicum_leaf%29.jpg
+Source SHA256: 59f203b9a4a27a0c48e8472e1a5f73d518ef13f7c7bb84c94ff27570564ecbac
+Full resolution: https://upload.wikimedia.org/wikipedia/commons/8/86/Septoria_leaf_spot_symptoms_on_tomato_leaf_%28Septoria_lycopersici_on_Solanum_lycopersicum_leaf%29.jpg
+WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.
+File: tomato-septoria-2.webp SHA256: 4034f46318afc6a74a66a00489e9e8a497d01c14d6971cecb4322649f6991b40

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {  Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
+import { FlaskConical, Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
 
-export type FeatureId = 'home' | 'climate' | 'assistant' | 'health' | 'calendar' | 'reference';
+export type FeatureId = 'home' | 'climate' | 'assistant' | 'health' | 'calendar' | 'reference' | 'inputs';
 export const features = [
   { id: 'climate', href: '#/weather', label: 'আবহাওয়া ও ফসলের যত্ন', icon: CloudSun },
   { id: 'assistant', href: '#/assistant', label: 'কৃষি সহায়ক', icon: MessagesSquare },
   { id: 'health', href: '#/health', label: 'ফসলের স্বাস্থ্য', icon: Leaf },
   { id: 'calendar', href: '#/calendar', label: 'ফসলের ক্যালেন্ডার', icon: CalendarDays },
   { id: 'reference', href: '#/reference', label: 'ফসলের রোগের উদাহরণ', icon: Images },
+  { id: 'inputs', href: '#/inputs', label: 'সার ও বালাই ব্যবস্থাপনা', icon: FlaskConical },
 ] as const;
 
 export default function ApplicationShell({ active, children }: { active: FeatureId; children: ReactNode }) {

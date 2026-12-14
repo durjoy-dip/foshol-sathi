@@ -22,10 +22,47 @@
       "author": "Donald Groth, Louisiana State University AgCenter, Bugwood.org",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "বাদামি দাগ রোগ — পাতায় বাদামি গোল বা ডিম্বাকার দাগের উদাহরণ।"
+      "alt_bn": "বাদামি দাগ রোগ — পাতায় বাদামি গোল বা ডিম্বাকার দাগের উদাহরণ।",
+      "caption_bn": "কাছ থেকে দেখা ধানপাতায় ফ্যাকাশে কেন্দ্র ও বাদামি কিনারাযুক্ত দাগ।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "ধানের ছবিগুলো সাধারণ ধানের উদাহরণ; আমন মৌসুম বা নির্দিষ্ট জাতের মাঠ-যাচাই নয়।"
+    "scope_bn": "ধানের ছবিগুলো সাধারণ ধানের উদাহরণ; আমন মৌসুম বা নির্দিষ্ট জাতের মাঠ-যাচাই নয়।",
+    "images": [
+      {
+        "id": "rice-brown",
+        "page": "https://commons.wikimedia.org/wiki/File:Cochliobolus_miyabeanus.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cochliobolus_miyabeanus.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "061bbcd7054f14219b3e101a257032c124771a9e791fdcfd4bbc345333a395f3",
+        "file": "rice-brown.webp",
+        "bytes": 47958,
+        "sha256": "d4eb31addad7c147840da015d276236b68f2fcafc5a9e0054d9af4edec051f38",
+        "width": 960,
+        "height": 502,
+        "author": "Donald Groth, Louisiana State University AgCenter, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "বাদামি দাগ রোগ — পাতায় বাদামি গোল বা ডিম্বাকার দাগের উদাহরণ।",
+        "caption_bn": "কাছ থেকে দেখা ধানপাতায় ফ্যাকাশে কেন্দ্র ও বাদামি কিনারাযুক্ত দাগ।"
+      },
+      {
+        "id": "rice-brown-2",
+        "page": "https://commons.wikimedia.org/wiki/File:Helminthosporium_oryzae_at_Oryza_sativa_(01).jpg",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Helminthosporium_oryzae_at_Oryza_sativa_%2801%29.jpg/960px-Helminthosporium_oryzae_at_Oryza_sativa_%2801%29.jpg",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Helminthosporium_oryzae_at_Oryza_sativa_%2801%29.jpg",
+        "original_sha256": "210b25a3eb67095a64e85bfc610f688cf27aa9f55d182a31192bdd693fcec9a8",
+        "file": "rice-brown-2.webp",
+        "bytes": 72632,
+        "sha256": "e1a7911fe70bdd09faa851f61c01f6dbbfcc25ea9a1f76ac824c92c9435ebabb",
+        "width": 632,
+        "height": 960,
+        "author": "William M. Brown Jr., Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "বাদামি দাগ রোগ — ধানের লম্বা সবুজ পাতাজুড়ে ছোট বাদামি দাগ।",
+        "caption_bn": "ধানের লম্বা সবুজ পাতাজুড়ে ছোট বাদামি দাগ।"
+      }
+    ]
   },
   {
     "id": "rice-blight",
@@ -50,10 +87,29 @@
       "author": "Donald Groth, Louisiana State University AgCenter, Bugwood.org",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "ব্যাকটেরিয়াজনিত পাতা পোড়া — পাতার কিনারা থেকে হলুদ ও শুকনো অংশ বিস্তারের উদাহরণ।"
+      "alt_bn": "ব্যাকটেরিয়াজনিত পাতা পোড়া — পাতার কিনারা থেকে হলুদ ও শুকনো অংশ বিস্তারের উদাহরণ।",
+      "caption_bn": "ধানের শীষের পাশে কয়েকটি পাতায় শুকনো ফ্যাকাশে অংশ।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "ধানের ছবিগুলো সাধারণ ধানের উদাহরণ; আমন মৌসুম বা নির্দিষ্ট জাতের মাঠ-যাচাই নয়।"
+    "scope_bn": "ধানের ছবিগুলো সাধারণ ধানের উদাহরণ; আমন মৌসুম বা নির্দিষ্ট জাতের মাঠ-যাচাই নয়।",
+    "images": [
+      {
+        "id": "rice-blight",
+        "page": "https://commons.wikimedia.org/wiki/File:Bacterial_blight_of_rice.jpeg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bacterial_blight_of_rice.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "882493d1f2097784abd947a377f4d1335e745f5f886082cdecef307e50918ac5",
+        "file": "rice-blight.webp",
+        "bytes": 109072,
+        "sha256": "637b8e09260f98e5bc4a294f34a36420fa8f35a0a54a496d4ac78622db58d1e0",
+        "width": 960,
+        "height": 668,
+        "author": "Donald Groth, Louisiana State University AgCenter, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "ব্যাকটেরিয়াজনিত পাতা পোড়া — পাতার কিনারা থেকে হলুদ ও শুকনো অংশ বিস্তারের উদাহরণ।",
+        "caption_bn": "ধানের শীষের পাশে কয়েকটি পাতায় শুকনো ফ্যাকাশে অংশ।"
+      }
+    ]
   },
   {
     "id": "rice-smut",
@@ -79,10 +135,65 @@
       "author": "Aciculo",
       "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "লক্ষ্মীর গু রোগ / ফলস স্মাট — শীষের কিছু দানায় রঙিন গুটির মতো অংশ দেখা যেতে পারে।"
+      "alt_bn": "লক্ষ্মীর গু রোগ / ফলস স্মাট — শীষের কিছু দানায় রঙিন গুটির মতো অংশ দেখা যেতে পারে।",
+      "caption_bn": "শীষের দানার ফাঁকে কালচে সবুজ গুটি।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "ধানের ছবিগুলো সাধারণ ধানের উদাহরণ; আমন মৌসুম বা নির্দিষ্ট জাতের মাঠ-যাচাই নয়।"
+    "scope_bn": "ধানের ছবিগুলো সাধারণ ধানের উদাহরণ; আমন মৌসুম বা নির্দিষ্ট জাতের মাঠ-যাচাই নয়।",
+    "images": [
+      {
+        "id": "rice-smut",
+        "page": "https://commons.wikimedia.org/wiki/File:Rice_false_smut.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Rice_false_smut.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "51d54a82685be8d73c5a66d69c90e6b2af46de7a08866ac6ac4e3bf6fb1c10a2",
+        "file": "rice-smut.webp",
+        "bytes": 31238,
+        "sha256": "acf0d4cea8eec2766b297bc8d2aa1b70ec4002b6fb2e0aee995afeb05d15bd71",
+        "width": 890,
+        "height": 720,
+        "author": "Aciculo",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "লক্ষ্মীর গু রোগ / ফলস স্মাট — শীষের কিছু দানায় রঙিন গুটির মতো অংশ দেখা যেতে পারে।",
+        "caption_bn": "শীষের দানার ফাঁকে কালচে সবুজ গুটি।"
+      },
+      {
+        "id": "rice-smut-2",
+        "page": "https://commons.wikimedia.org/wiki/File:False_smut_on_rice_in_central_Vietnam.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/False_smut_on_rice_in_central_Vietnam.jpg",
+        "source_kind": "Commons full resolution",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/False_smut_on_rice_in_central_Vietnam.jpg",
+        "original_sha256": "deaee7e5ddc461025d8775a5c559977230cc88522f59fe2968b27e827af268c9",
+        "file": "rice-smut-2.webp",
+        "bytes": 72232,
+        "sha256": "aa3bfea7c95c37cc3e8ff6c7ed73296b2d7d4299d107c8b8e4db5dc205226746",
+        "width": 640,
+        "height": 960,
+        "author": "Crop Trust",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "লক্ষ্মীর গু রোগ / ফলস স্মাট — হাতে ধরা ধানের শীষে কয়েকটি কমলা রঙের গুটি।",
+        "caption_bn": "হাতে ধরা ধানের শীষে কয়েকটি কমলা রঙের গুটি।"
+      },
+      {
+        "id": "rice-smut-3",
+        "page": "https://commons.wikimedia.org/wiki/File:Rice_grains_infected_with_false_smut.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Rice_grains_infected_with_false_smut.jpg",
+        "source_kind": "Commons full resolution",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Rice_grains_infected_with_false_smut.jpg",
+        "original_sha256": "ec3cebdd232dbe358e6b85730e53ebfdd620d728597ba8967a02abe6bcf74983",
+        "file": "rice-smut-3.webp",
+        "bytes": 87742,
+        "sha256": "a6186c5967f411b30787488b882c74d3dfff228aaa8f9e9019d7f1f674456021",
+        "width": 960,
+        "height": 640,
+        "author": "Windesa",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "লক্ষ্মীর গু রোগ / ফলস স্মাট — কাছ থেকে দেখা ধানের দানায় হলুদ গুঁড়ার মতো আস্তরণ।",
+        "caption_bn": "কাছ থেকে দেখা ধানের দানায় হলুদ গুঁড়ার মতো আস্তরণ।"
+      }
+    ]
   },
   {
     "id": "potato-scab",
@@ -107,10 +218,65 @@
       "author": "Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "সাধারণ স্ক্যাব / খোসায় খসখসে দাগ — কন্দের খোসায় শুষ্ক খসখসে ক্ষতের উদাহরণ।"
+      "alt_bn": "সাধারণ স্ক্যাব / খোসায় খসখসে দাগ — কন্দের খোসায় শুষ্ক খসখসে ক্ষতের উদাহরণ।",
+      "caption_bn": "কাছ থেকে দেখা আলুর খোসায় খসখসে ক্ষত।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।"
+    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।",
+    "images": [
+      {
+        "id": "potato-scab",
+        "page": "https://commons.wikimedia.org/wiki/File:Common_scab_on_potato.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Common_scab_on_potato.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "8f80e6b8dfac20c1d7ae4d86067776f651039944d5d70fca3c635057060e5439",
+        "file": "potato-scab.webp",
+        "bytes": 70868,
+        "sha256": "47d9d0a4f4c4832fce9848801a931280d1b86f3d38eaacf13873f32a179ce454",
+        "width": 960,
+        "height": 640,
+        "author": "Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "সাধারণ স্ক্যাব / খোসায় খসখসে দাগ — কন্দের খোসায় শুষ্ক খসখসে ক্ষতের উদাহরণ।",
+        "caption_bn": "কাছ থেকে দেখা আলুর খোসায় খসখসে ক্ষত।"
+      },
+      {
+        "id": "potato-scab-2",
+        "page": "https://commons.wikimedia.org/wiki/File:Aardappelschurft_(Streptomyces_scabies_on_potato).jpg",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Aardappelschurft_%28Streptomyces_scabies_on_potato%29.jpg/960px-Aardappelschurft_%28Streptomyces_scabies_on_potato%29.jpg",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Aardappelschurft_%28Streptomyces_scabies_on_potato%29.jpg",
+        "original_sha256": "f0314a3dae6608c04fc9632ba1a9569ab6e481b72aefc6f9160293b3e7c01f98",
+        "file": "potato-scab-2.webp",
+        "bytes": 177810,
+        "sha256": "e53fb3aa156d01ca171a1ae31654c1931c9b2e0eef536df7db94af24f8d83614",
+        "width": 960,
+        "height": 737,
+        "author": "Rasbak",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "সাধারণ স্ক্যাব / খোসায় খসখসে দাগ — মাটির ওপর একটি আলুর খোসায় বড় খসখসে ক্ষত।",
+        "caption_bn": "মাটির ওপর একটি আলুর খোসায় বড় খসখসে ক্ষত।"
+      },
+      {
+        "id": "potato-scab-3",
+        "page": "https://commons.wikimedia.org/wiki/File:Streptomyces_Scabies.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Streptomyces_Scabies.jpg",
+        "source_kind": "Commons full resolution",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Streptomyces_Scabies.jpg",
+        "original_sha256": "446b11b6f7f190e3b8888dc2c839d8bdf232d1f64e3e67de084fad09eb879793",
+        "file": "potato-scab-3.webp",
+        "bytes": 72686,
+        "sha256": "af3f4e90d0a48f6e231049381d2b721e553efd8637c919ad6f9b34c85aae30f3",
+        "width": 942,
+        "height": 960,
+        "author": "JasonG1313",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "সাধারণ স্ক্যাব / খোসায় খসখসে দাগ — আলুর খোসায় কয়েকটি গোল ও অমসৃণ বাদামি ক্ষত।",
+        "caption_bn": "আলুর খোসায় কয়েকটি গোল ও অমসৃণ বাদামি ক্ষত।"
+      }
+    ]
   },
   {
     "id": "potato-roll",
@@ -135,10 +301,29 @@
       "author": "William M. Brown Jr., Bugwood.org",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "পাতা মোড়ানো ভাইরাস রোগ — পাতার কিনারা ওপরের দিকে মোড়ানোর উদাহরণ; সব মোড়ানো পাতার কারণ এই ভাইরাস নয়।"
+      "alt_bn": "পাতা মোড়ানো ভাইরাস রোগ — পাতার কিনারা ওপরের দিকে মোড়ানোর উদাহরণ; সব মোড়ানো পাতার কারণ এই ভাইরাস নয়।",
+      "caption_bn": "ওপর থেকে দেখা আলুগাছের মোড়ানো পাতা।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।"
+    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।",
+    "images": [
+      {
+        "id": "potato-roll",
+        "page": "https://commons.wikimedia.org/wiki/File:Potato_Leaf_Roll_Virus_UGA5356842.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Potato_Leaf_Roll_Virus_UGA5356842.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "5c7cbc185737e056164ff6354ddeb141bb3731699b4c13b2696128f59dee98fe",
+        "file": "potato-roll.webp",
+        "bytes": 86844,
+        "sha256": "19b7e5b5aa39279c68800fc895eed314f262c101b980dcabb322e131047a1f1d",
+        "width": 960,
+        "height": 635,
+        "author": "William M. Brown Jr., Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "পাতা মোড়ানো ভাইরাস রোগ — পাতার কিনারা ওপরের দিকে মোড়ানোর উদাহরণ; সব মোড়ানো পাতার কারণ এই ভাইরাস নয়।",
+        "caption_bn": "ওপর থেকে দেখা আলুগাছের মোড়ানো পাতা।"
+      }
+    ]
   },
   {
     "id": "potato-blight",
@@ -163,10 +348,65 @@
       "author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "নাবি ধসা — পাতায় বড় অনিয়মিত বাদামি ক্ষতের উদাহরণ।"
+      "alt_bn": "নাবি ধসা — পাতায় বড় অনিয়মিত বাদামি ক্ষতের উদাহরণ।",
+      "caption_bn": "আলুপাতার কিনারায় কালচে বাদামি ছোপ।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।"
+    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।",
+    "images": [
+      {
+        "id": "potato-blight",
+        "page": "https://commons.wikimedia.org/wiki/File:Late_blight_on_potato_leaf_2.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Late_blight_on_potato_leaf_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "8f838fce7ea5b00f55a5ae2788e8e1c814ceba5624cd39692a79f98e40a4d560",
+        "file": "potato-blight.webp",
+        "bytes": 43176,
+        "sha256": "ce3cb83a84f3668b3f29fc130bcf02e69b6d29803dff3e25bcae151b6e5a9c1a",
+        "width": 960,
+        "height": 603,
+        "author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "নাবি ধসা — পাতায় বড় অনিয়মিত বাদামি ক্ষতের উদাহরণ।",
+        "caption_bn": "আলুপাতার কিনারায় কালচে বাদামি ছোপ।"
+      },
+      {
+        "id": "potato-blight-2",
+        "page": "https://commons.wikimedia.org/wiki/File:Potato_field_heavily_infected_by_P._infestans.JPG",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Potato_field_heavily_infected_by_P._infestans.JPG/960px-Potato_field_heavily_infected_by_P._infestans.JPG",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Potato_field_heavily_infected_by_P._infestans.JPG",
+        "original_sha256": "adbaa5d39e6977063f301abe98c07a4405286f5ad08b1fa326ba05b9622ea411",
+        "file": "potato-blight-2.webp",
+        "bytes": 277696,
+        "sha256": "cbf6b907a898f9335f575f6d8a99067f93a1cc7b3f98c6351ce0cebf69315dad",
+        "width": 720,
+        "height": 960,
+        "author": "Björn Andersson (SLU)",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "নাবি ধসা — আলুর জমির কয়েকটি সারিতে শুকিয়ে যাওয়া গাছ।",
+        "caption_bn": "আলুর জমির কয়েকটি সারিতে শুকিয়ে যাওয়া গাছ।"
+      },
+      {
+        "id": "potato-blight-3",
+        "page": "https://commons.wikimedia.org/wiki/File:Late_blight_on_potato.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Late_blight_on_potato.jpg",
+        "source_kind": "Commons full resolution",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Late_blight_on_potato.jpg",
+        "original_sha256": "060d2bdf889acf261908f230a45c3304cbe99ba54e307a8e4a9e503919a68534",
+        "file": "potato-blight-3.webp",
+        "bytes": 64968,
+        "sha256": "78bca661d76d0c31a92bacea7d00956362b382d3c0684d2c8a17a9efed6678c4",
+        "width": 960,
+        "height": 600,
+        "author": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "নাবি ধসা — কাটা আলুর ভেতরে বাদামি হয়ে যাওয়া অংশ।",
+        "caption_bn": "কাটা আলুর ভেতরে বাদামি হয়ে যাওয়া অংশ।"
+      }
+    ]
   },
   {
     "id": "tomato-early",
@@ -191,10 +431,65 @@
       "author": "Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "আগাম ধসা — পাতায় বাদামি ক্ষত ও তার ভেতরে বলয়ের মতো দাগ থাকতে পারে।"
+      "alt_bn": "আগাম ধসা — পাতায় বাদামি ক্ষত ও তার ভেতরে বলয়ের মতো দাগ থাকতে পারে।",
+      "caption_bn": "টমেটো পাতার মাঝখানে গাঢ় বলয়যুক্ত ক্ষত।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।"
+    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।",
+    "images": [
+      {
+        "id": "tomato-early",
+        "page": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_leaf_lesions.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Alternaria_solani_-_leaf_lesions.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "db66ba3bb1b19b14f766d9d29ad46ee7cb3feccbb3eab02aff36de32e856251f",
+        "file": "tomato-early.webp",
+        "bytes": 41852,
+        "sha256": "fe28039f54d0943d54072dd800c004f65e6aa83ae7b35cf36160b164856178d7",
+        "width": 720,
+        "height": 720,
+        "author": "Clemson University – USDA Cooperative Extension Slide Series, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "আগাম ধসা — পাতায় বাদামি ক্ষত ও তার ভেতরে বলয়ের মতো দাগ থাকতে পারে।",
+        "caption_bn": "টমেটো পাতার মাঝখানে গাঢ় বলয়যুক্ত ক্ষত।"
+      },
+      {
+        "id": "tomato-early-2",
+        "page": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_-_stem_lesions.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Alternaria_solani_-_stem_lesions.jpg",
+        "source_kind": "Commons full resolution",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Alternaria_solani_-_stem_lesions.jpg",
+        "original_sha256": "4a37f5941383782975113f2b93a7a4b9833a1f1cfcfcd7be40eb04d9d05075d4",
+        "file": "tomato-early-2.webp",
+        "bytes": 92346,
+        "sha256": "1c287e32ab04544221a2e92958dbf4eafe0ba1bcec47f9b809938c04ce70acfb",
+        "width": 960,
+        "height": 960,
+        "author": "Clemson University - USDA Cooperative Extension Slide Series, Bugwood.org",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/us/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "আগাম ধসা — টমেটোর ডাঁটায় লম্বা বাদামি ক্ষত।",
+        "caption_bn": "টমেটোর ডাঁটায় লম্বা বাদামি ক্ষত।"
+      },
+      {
+        "id": "tomato-early-3",
+        "page": "https://commons.wikimedia.org/wiki/File:Alternaria_solani_on_Solanum_lycopersicum.jpg",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Alternaria_solani_on_Solanum_lycopersicum.jpg/960px-Alternaria_solani_on_Solanum_lycopersicum.jpg",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Alternaria_solani_on_Solanum_lycopersicum.jpg",
+        "original_sha256": "67eca06272410e699ccef97093fe50a83ff292b682bebf4f41178717d450be51",
+        "file": "tomato-early-3.webp",
+        "bytes": 88796,
+        "sha256": "ac9c401c776bdb8edfb2a0cd4556684f956ccec78c55e414c9a95b9974a0c26c",
+        "width": 960,
+        "height": 720,
+        "author": "Michal Maňas",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "আগাম ধসা — পাকা টমেটোর বোঁটার দিকে কালচে গোল ক্ষত।",
+        "caption_bn": "পাকা টমেটোর বোঁটার দিকে কালচে গোল ক্ষত।"
+      }
+    ]
   },
   {
     "id": "tomato-blight",
@@ -219,10 +514,65 @@
       "author": "Scot Nelson",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "নাবি ধসা — টমেটো গাছে ব্যাপক শুকিয়ে যাওয়া ও বাদামি পাতার উদাহরণ; কাছ থেকে পরীক্ষা প্রয়োজন।"
+      "alt_bn": "নাবি ধসা — টমেটো গাছে ব্যাপক শুকিয়ে যাওয়া ও বাদামি পাতার উদাহরণ; কাছ থেকে পরীক্ষা প্রয়োজন।",
+      "caption_bn": "মাচায় টমেটোগাছের শুকিয়ে যাওয়া পাতা ও ডাল।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।"
+    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।",
+    "images": [
+      {
+        "id": "tomato-blight",
+        "page": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_epidemic_2_(5816739916).jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Tomato_late_blight_epidemic_2_%285816739916%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "8e919457090a519d5737c96839ee3d9b1e03d996d1582de2f01f458eccb92ba7",
+        "file": "tomato-blight.webp",
+        "bytes": 178818,
+        "sha256": "7669dbcbfe5cd764d1160b56043ffa5be7288b56ebd829e70ad8ff7cb52ce79d",
+        "width": 960,
+        "height": 640,
+        "author": "Scot Nelson",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "নাবি ধসা — টমেটো গাছে ব্যাপক শুকিয়ে যাওয়া ও বাদামি পাতার উদাহরণ; কাছ থেকে পরীক্ষা প্রয়োজন।",
+        "caption_bn": "মাচায় টমেটোগাছের শুকিয়ে যাওয়া পাতা ও ডাল।"
+      },
+      {
+        "id": "tomato-blight-2",
+        "page": "https://commons.wikimedia.org/wiki/File:Tomato_late_blight_fruit_cluster_(5816739612).jpg",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Tomato_late_blight_fruit_cluster_%285816739612%29.jpg/960px-Tomato_late_blight_fruit_cluster_%285816739612%29.jpg",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Tomato_late_blight_fruit_cluster_%285816739612%29.jpg",
+        "original_sha256": "3818cec4e4c428cf447bd9b3fb37a96fe856952055d055769a82417470f7e8b7",
+        "file": "tomato-blight-2.webp",
+        "bytes": 46066,
+        "sha256": "9c9f4fbfb1ec5afae5892263e6e8abb26df6c33ee3704119652445a6bd380205",
+        "width": 960,
+        "height": 640,
+        "author": "Scot Nelson",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "নাবি ধসা — গাছে ঝুলন্ত কাঁচা টমেটোর গায়ে বাদামি ও কালচে অংশ।",
+        "caption_bn": "গাছে ঝুলন্ত কাঁচা টমেটোর গায়ে বাদামি ও কালচে অংশ।"
+      },
+      {
+        "id": "tomato-blight-3",
+        "page": "https://commons.wikimedia.org/wiki/File:Late_blight_on_tomato_leaf_(7871756748).jpg",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Late_blight_on_tomato_leaf_%287871756748%29.jpg/960px-Late_blight_on_tomato_leaf_%287871756748%29.jpg",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Late_blight_on_tomato_leaf_%287871756748%29.jpg",
+        "original_sha256": "40d23a181702e0f0bb1d562041f87a1b9796a9df91f7d3c6b24166abe81993be",
+        "file": "tomato-blight-3.webp",
+        "bytes": 93154,
+        "sha256": "e8c71daec22082970c0f65b59870fee8a58de0747c69dd1fc24147f8689aa810",
+        "width": 960,
+        "height": 643,
+        "author": "Dwight Sipler",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "নাবি ধসা — কাছ থেকে দেখা টমেটোর সবুজ পাতায় অনিয়মিত গাঢ় ছোপ।",
+        "caption_bn": "কাছ থেকে দেখা টমেটোর সবুজ পাতায় অনিয়মিত গাঢ় ছোপ।"
+      }
+    ]
   },
   {
     "id": "tomato-septoria",
@@ -247,9 +597,46 @@
       "author": "Wolan268",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
-      "alt_bn": "সেপ্টোরিয়া পাতার দাগ — ছোট গোল দাগের মাঝখান ফ্যাকাশে ও কিনারা গাঢ় হতে পারে।"
+      "alt_bn": "সেপ্টোরিয়া পাতার দাগ — ছোট গোল দাগের মাঝখান ফ্যাকাশে ও কিনারা গাঢ় হতে পারে।",
+      "caption_bn": "টমেটো পাতার বিভিন্ন অংশে ছড়ানো ছোট ছোট দাগ।"
     },
     "review_status": "উৎসে ফসল ও রোগের পরিচয় এবং ছবির অনুমতি যাচাই; স্বাধীন কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।"
+    "scope_bn": "উৎসের ছবির উদাহরণ; বাংলাদেশের আপনার জমির রোগ নির্ণয় নয়।",
+    "images": [
+      {
+        "id": "tomato-septoria",
+        "page": "https://commons.wikimedia.org/wiki/File:Tomato_septoria_leaf_spot_3047.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tomato_septoria_leaf_spot_3047.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "original_sha256": "2302abeb4142ebbddedd59f44fa724b415710bc68759d781789ab5bc8613a11e",
+        "file": "tomato-septoria.webp",
+        "bytes": 26988,
+        "sha256": "ddf84cb7218bb97083d565f1123abf0d61a376d46533e2a1fe453bc1b5a0867f",
+        "width": 960,
+        "height": 540,
+        "author": "Wolan268",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modifications": "Resized and WebP-compressed; no generative edits; same licence retained.",
+        "alt_bn": "সেপ্টোরিয়া পাতার দাগ — ছোট গোল দাগের মাঝখান ফ্যাকাশে ও কিনারা গাঢ় হতে পারে।",
+        "caption_bn": "টমেটো পাতার বিভিন্ন অংশে ছড়ানো ছোট ছোট দাগ।"
+      },
+      {
+        "id": "tomato-septoria-2",
+        "page": "https://commons.wikimedia.org/wiki/File:Septoria_leaf_spot_symptoms_on_tomato_leaf_(Septoria_lycopersici_on_Solanum_lycopersicum_leaf).jpg",
+        "original_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Septoria_leaf_spot_symptoms_on_tomato_leaf_%28Septoria_lycopersici_on_Solanum_lycopersicum_leaf%29.jpg/960px-Septoria_leaf_spot_symptoms_on_tomato_leaf_%28Septoria_lycopersici_on_Solanum_lycopersicum_leaf%29.jpg",
+        "source_kind": "Commons 960px rendition",
+        "commons_full_resolution_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Septoria_leaf_spot_symptoms_on_tomato_leaf_%28Septoria_lycopersici_on_Solanum_lycopersicum_leaf%29.jpg",
+        "original_sha256": "59f203b9a4a27a0c48e8472e1a5f73d518ef13f7c7bb84c94ff27570564ecbac",
+        "file": "tomato-septoria-2.webp",
+        "bytes": 47772,
+        "sha256": "4034f46318afc6a74a66a00489e9e8a497d01c14d6971cecb4322649f6991b40",
+        "width": 781,
+        "height": 960,
+        "author": "MerielGJones",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "WebP conversion and sizing to 960px maximum. No generative edits. Original licence retained.",
+        "alt_bn": "সেপ্টোরিয়া পাতার দাগ — মাপের স্কেলের পাশে টমেটোর পাতায় ছড়িয়ে থাকা অনেক ছোট দাগ।",
+        "caption_bn": "মাপের স্কেলের পাশে টমেটোর পাতায় ছড়িয়ে থাকা অনেক ছোট দাগ।"
+      }
+    ]
   }
 ]
