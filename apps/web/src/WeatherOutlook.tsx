@@ -53,7 +53,7 @@ function ForecastChart({periods}:{periods:Period[]}) {
           <text x={x} y="52" fontWeight="600">{ordinal[i]} · {full?'পূর্ণ':'আংশিক'}</text>
           {rain!=null&&<rect x={x} y={140-height} width="32" height={height}
             transform="translate(-16 0)" fill={full?'var(--leaf)':`url(#${hatch})`}/>}
-          <text x={x} y={132-height}>{n(rain)}</text>
+          <text x={x} y={132-height}>{rain==null?'অজানা':n(rain)+' মিমি'}</text>
           {min!=null&&max!=null&&<>
             <line x1={x} x2={x} y1={position(min)} y2={position(max)}
               stroke="var(--forest)" strokeWidth="4" strokeDasharray={full?undefined:'5 3'}/>
@@ -65,6 +65,8 @@ function ForecastChart({periods}:{periods:Period[]}) {
         </g>;
       })}
     </svg>
+    {periods.every(p=>p.precipitation_mm===0)&&
+      <p>দেখানো সময়কালগুলোতে বৃষ্টির পূর্বাভাস নেই (০ মিমি)।</p>}
     {periods.some(p=>!coverage(p).full)&&
       <p>আংশিক সময়ের বৃষ্টি শুধু দেখানো ঘণ্টাগুলোর হিসাব। পুরো দিনের মোট বৃষ্টি নয়।</p>}
   </figure>;

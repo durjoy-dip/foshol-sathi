@@ -1,4 +1,44 @@
 import {useEffect, useRef, useState} from 'react';
+import type {components} from './api-schema';
+import {bnNumber} from './dates';
+
+type Answer = components['schemas']['ChatResult'];
+
+function spokenRange(label: string, low: number|null|undefined, high: number|null|undefined, unit: string) {
+  if (low == null) return high == null ? '' : `সর্বোচ্চ ${label} ${bnNumber(high)} ${unit}`;
+  if (high == null) return `সর্বনিম্ন ${label} ${bnNumber(low)} ${unit}`;
+  const range = low === high ? bnNumber(low) : `${bnNumber(low)} থেকে ${bnNumber(high)}`;
+  return `${label} ${range} ${unit}`;
+}
+
+export function formatSpokenAnswer({answer}: {answer: Answer}, districtLabel?: string) {
+  const parts = [answer.answer_bn];
+  const {weather} = answer;
+  const first = weather.periods?.[0];
+  if (['rain', 'temperature'].includes(answer.topic) && weather.status === 'available' && first) {
+    const measures = [
+      first.precipitation_mm == null ? '' : `বৃষ্টিপাত ${bnNumber(first.precipitation_mm)} মিলিমিটার`,
+      spokenRange('তাপমাত্রা', first.temperature_min_c, first.temperature_max_c, 'ডিগ্রি সেলসিয়াস'),
+      spokenRange('আর্দ্রতা', first.humidity_min_pct, first.humidity_max_pct, 'শতাংশ'),
+    ].filter(Boolean);
+    if (measures.length) {
+      const district = districtLabel ? districtLabel + ' জেলায় ' : '';
+      const windowLabel = first.complete ? '' : 'আংশিক পূর্বাভাসে ';
+      parts.push(district + windowLabel + measures.join(', ') + '।');
+    }
+  }
+  for (const card of answer.advice ?? []) parts.push(card.title_bn, card.text_bn);
+  if (answer.clarification_bn) parts.push(answer.clarification_bn);
+  return parts.map(text => text.trim()).filter(Boolean)
+    .map(text => /[।?!]$/.test(text) ? text : text + '।')
+    .join(' ')
+    .replace(/([0-9০-৯])\s*[–—-]\s*(?=[0-9০-৯])/g, '$1 থেকে ')
+    .replace(/°\s*C/gi, ' ডিগ্রি সেলসিয়াস')
+    .replace(/মিমি/g, ' মিলিমিটার')
+    .replace(/%/g, ' শতাংশ')
+    .replace(/[–—]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
 
 // Chromium still exposes the prefixed recognition API on some devices.
 type Recognition = {
@@ -50,9 +90,10 @@ export function useBanglaSpeech(setQuestion: (text: string) => void) {
     if (!synthesis || !window.SpeechSynthesisUtterance) return;
     function updateVoices() {
       const voices = synthesis.getVoices();
-      setVoice(['bn-bd', 'bn-in', 'bn'].map(lang =>
+      const matched = ['bn-bd', 'bn-in', 'bn'].map(lang =>
         voices.find(v => v.lang.toLowerCase().replace('_', '-') === lang)
-      ).find(Boolean));
+      ).find(Boolean) ?? voices.find(v => v.lang.toLowerCase().replace('_', '-').startsWith('bn'));
+      setVoice(matched);
     }
     updateVoices();
     synthesis.addEventListener?.('voiceschanged', updateVoices);

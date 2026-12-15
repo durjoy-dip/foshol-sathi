@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from services.api.advisory import bounded_rank, load_knowledge
 from services.api.advisory_intent import crop_mismatch, interpret
-from services.api.observations import normalize
+from services.api.observations import normalize, words
 from services.api.registry import CROPS, ConversationContext, CropContext
 from services.api.schemas import DISTRICTS, Advice, AIStatus, Source, Weather
 
@@ -225,11 +225,20 @@ async def answer(data, settings, weather_override=None):
             confirm_crop=needs_crop,
         )
     if topic in {"unparsed", "invalid_period"}:
-        if hint in FORECAST_TOPICS or had_weather or topic == "invalid_period":
+        if (
+            hint in FORECAST_TOPICS
+            or topic == "invalid_period"
+            or (had_weather and hint == "clarify")
+        ):
             target = hint if hint in FORECAST_TOPICS else period_topic if had_weather else "rain"
             # Unknown words can also name a different crop. Bind the retry
             # to an explicit crop and period instead of inheriting either.
             return stop(PERIOD_PROMPT, "period_" + target, prompt=crop_prompt, confirm_crop=True)
+        if "সার" in words(data.question):
+            return stop(
+                "সারের তথ্যের জন্য সার ও বালাই ব্যবস্থাপনা পাতায় যান। সেখানে ফসল ও বৃদ্ধির ধাপ বেছে নিন।",
+                "clarify",
+            )
         moisture_hint = hint == "irrigation" or previous == "irrigation" or "মাটি" in data.question
         return stop(
             crop_prompt + " " + guided,
@@ -238,7 +247,7 @@ async def answer(data, settings, weather_override=None):
             confirm_crop=True,
         )
     if needs_crop:
-        if previous in PERIOD_TOPICS:
+        if previous in PERIOD_TOPICS and topic in FORECAST_TOPICS | {"followup", "period_choice"}:
             return stop(PERIOD_PROMPT, previous, prompt=crop_prompt, confirm_crop=True)
         if previous == "soil_confirmation":
             return stop(crop_prompt, previous, prompt=soil_prompt, confirm_crop=True)

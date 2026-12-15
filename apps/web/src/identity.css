@@ -206,13 +206,15 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 .app-footer{min-height:72px;padding:12px 0;gap:8px 24px}.app-footer p{width:auto;order:0;font-size:16px}.app-footer>a:last-child{margin-left:auto}.bottom-note{padding:20px 0;margin-top:32px}.bottom-note p{margin:0}
 .forecast-period{padding:20px;border:1px solid var(--line);margin:16px 0;background:#fff}.forecast-period h4{font-weight:500;font-size:22px;color:var(--forest);border-left:3px solid var(--lime);padding-left:12px;margin:0 0 8px}.forecast-status{font-size:16px}.forecast-period dl{display:flex;flex-wrap:wrap;gap:12px 32px;margin:12px 0 0}.forecast-period dt{font-size:16px}.forecast-period dd{margin:0;font-size:18px;font-variant-numeric:tabular-nums}
 .advice-card .advice-number,.advice-card:first-child .advice-number{width:32px;height:32px;min-width:32px;border:1.5px solid var(--forest);border-radius:50%;color:var(--forest);background:transparent;font-size:17px;font-weight:400;display:grid;place-items:center}
-.chat-turn,.chat-pending{scroll-margin-top:calc(var(--header-height) + 16px);overflow-anchor:none}.chat-pending:not([hidden]){min-height:calc(100dvh - var(--header-height) - 32px)}.assistant-weather{margin:16px 0;padding:16px}.assistant-weather summary{cursor:pointer;min-height:48px}.assistant-weather .forecast-period{padding:12px;margin:8px 0}.assistant-weather p{font-size:16px}
+.chat-turn,.chat-pending{scroll-margin-top:0;overflow-anchor:none}
+.chat-pending:not([hidden]){padding-block:8px}
+.assistant-weather{margin:16px 0;padding:16px}.assistant-weather summary{cursor:pointer;min-height:48px}.assistant-weather .forecast-period{padding:12px;margin:8px 0}.assistant-weather p{font-size:16px}
 @media(max-width:767px){.app-footer{display:flex;align-items:center;min-height:72px}.app-footer p{flex:1 1 180px;width:auto;order:0}.app-footer>a:last-child{margin-left:0}.forecast-period{padding:16px}}
 @media(prefers-reduced-motion:reduce){.hamburger-lines span{transition:none}}
 
-.assistant-weather{display:block}.assistant-weather>div{width:100%;min-width:0}.assistant-weather h3{display:none}.chat-turn:last-child{min-height:calc(100dvh - var(--header-height) - 32px)}
+.assistant-weather{display:block}.assistant-weather>div{width:100%;min-width:0}.assistant-weather h3{display:none}
 
-.chat-turn,.chat-pending{scroll-margin-top:0}.landing-page .bottom-note p,.landing-page .bottom-note p span{font-size:16px;line-height:1.9}
+.landing-page .bottom-note p,.landing-page .bottom-note p span{font-size:16px;line-height:1.9}
 
 /* Final pre-deployment corrections: clear context and accessible return actions. */
 .assistant-weather summary .weather-district{display:block;font-size:20px;font-weight:500;color:var(--forest);border-left:3px solid var(--lime);padding:8px 12px;margin:8px 0;background:#edf1dc}

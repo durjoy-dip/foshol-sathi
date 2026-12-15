@@ -20,6 +20,10 @@ from services.api.schemas import Input, Weather
     "spoken,plain",
     [
         ("ভাই, আগামীকাল বৃষ্টি হবে নাকি?", "আগামীকাল বৃষ্টি হবে?"),
+        ("আগামীকাল বৃষ্টি হলে কি করবো", "আগামীকাল বৃষ্টি হলে কী করব?"),
+        ("সেচের আগে কি দেখবো", "সেচের আগে কী দেখব?"),
+        ("শীতকালে টমেটোর যত্ন কিভাবে নেবো", "শীতকালে টমেটোর যত্ন কীভাবে নেব?"),
+        ("টমেটো গাছে কখন পানি দিবো", "টমেটো গাছে কখন পানি দেব?"),
         ("আপা দয়া করে একটু বলুন আমার টমেটো গাছে কখন পানি দেব?", "টমেটো গাছে কখন পানি দেব?"),
         ("আগামীকাল বৃষ্টি হলে কী করব একটু বলবেন?", "আগামীকাল বৃষ্টি হলে কী করব?"),
         ("দয়া করে তাপমাত্রা কেমন হবে জানতে চাই", "তাপমাত্রা কেমন হবে"),
@@ -31,8 +35,86 @@ from services.api.schemas import Input, Weather
 )
 def test_spoken_phrases_require_a_complete_production(spoken, plain):
     parsed = interpret(plain, "tomato")
-    assert parsed.topic in {"rain", "temperature", "waterlogging", "irrigation"}
+    assert parsed.topic in {"rain", "temperature", "waterlogging", "irrigation", "season"}
     assert interpret(spoken, "tomato") == parsed
+
+
+@pytest.mark.parametrize(
+    "question,topic,period",
+    [
+        ("আগামীকাল বৃষ্টি হলে কি করবো", "rain", "tomorrow"),
+        ("আগামীকাল বৃষ্টি হলে কি সাবধানতা নেবো", "rain", "tomorrow"),
+        ("গরমে চারা লাগাবো কিভাবে", "temperature", None),
+        ("সেচ কিভাবে দিবো", "irrigation", None),
+        ("রোগ হয়েছে কি করবো", "symptom", None),
+        ("মাটি প্রস্তুত করবো কিভাবে", "soil", None),
+        ("ফসল সংগ্রহ কখন করবো", "harvest", None),
+    ],
+)
+def test_spoken_intent_and_period(question, topic, period):
+    intent = interpret(question, "tomato")
+    assert (intent.topic, intent.period) == (topic, period)
+
+
+@pytest.mark.parametrize(
+    "next_question",
+    ["কোন সার ইউজ করবো", "কোন সার দেব", "সার কখন দেব"],
+)
+def test_fertilizer_leaves_weather_clarification_without_retrieval(monkeypatch, next_question):
+    def forbidden(*args, **kwargs):
+        pytest.fail("Clarification must not trigger advice, inference or a forecast")
+
+    monkeypatch.setattr(assistant, "load_knowledge", forbidden)
+    monkeypatch.setattr(assistant, "bounded_rank", forbidden)
+    monkeypatch.setattr(weather, "forecast", forbidden)
+    with TestClient(create_app(Settings(weather_enabled=True, local_ai=True))) as client:
+        farm = {"crop": "tomato", "district_id": "dhaka"}
+        first = "আগামীকাল বিকালে বৃষ্টি হবে?"
+        prior = client.post("/api/v1/assistant", json={**farm, "question": first}).json()
+        assert prior["answer_bn"] == assistant.PERIOD_PROMPT
+        assert prior["context"]["topic"] == "period_rain"
+        reply = client.post(
+            "/api/v1/assistant",
+            json={
+                **farm,
+                "question": next_question,
+                "context": prior["context"],
+                "history": [first],
+            },
+        ).json()
+    assert reply["status"] == "clarify"
+    assert "সার ও বালাই ব্যবস্থাপনা" in reply["answer_bn"]
+    assert assistant.PERIOD_PROMPT not in reply["answer_bn"]
+    assert reply["context"]["topic"] == "clarify"
+    assert reply["context"]["forecast_day"] is reply["context"]["forecast_period"] is None
+    assert reply["advice"] == reply["sources"] == reply["weather"]["periods"] == []
+
+
+@pytest.mark.parametrize(
+    "question,status,state",
+    [
+        ("কতবার সেচ দেব", "clarify", "soil_confirmation"),
+        ("সেচের আগে কি দেখবো", "clarify", "clarify"),
+        ("পাতা হলুদ কেন", "clarify", "clarify"),
+        ("পরশু সকালে", "clarify", "period_rain"),
+        ("২০২৬-০২-৩০ বৃষ্টি হলে কি করবো", "clarify", "period_rain"),
+        ("কোন সার কত মিলিলিটার দেব", "unsafe", "clarify"),
+        ("সার ও কীটনাশক", "unsafe", "clarify"),
+        ("সার ডোজ", "unsafe", "clarify"),
+        ("ভুট্টায় কোন সার দেব", "unsupported", "clarify"),
+    ],
+)
+def test_period_retry_respects_topic_and_safety(question, status, state):
+    farm = {"crop": "tomato", "district_id": "dhaka"}
+    data = assistant.ChatInput(
+        **farm,
+        context={**farm, "topic": "period_rain", "requires_crop_confirmation": True},
+        question=question,
+    )
+    reply = asyncio.run(assistant.answer(data, Settings()))
+    assert reply.status == status and reply.context.topic == state
+    assert (reply.answer_bn == assistant.PERIOD_PROMPT) == (state == "period_rain")
+    assert not reply.advice and not reply.sources and not reply.weather.periods
 
 
 @pytest.mark.parametrize(

@@ -66,7 +66,7 @@ foshol_identity() {
 }
 
 foshol_ready() {
-  rtk proxy curl -fsS --max-time 90 --retry 8 --retry-delay 3 --retry-connrefused --retry-max-time 150 \
+  rtk proxy curl -fsS --max-time 90 --retry 8 --retry-delay 3 --retry-all-errors --retry-max-time 150 \
     "$1/readyz" | rtk proxy jq -e '.status=="ready" and .ai_configured==true'
 }
 
@@ -109,6 +109,7 @@ foshol_smoke() {
   container=$(foshol_docker run --rm -d --platform "$platform" --cpus=2 --memory=4g \
     -e WEATHER_ENABLED=false -p 127.0.0.1:18080:8080 "$image")
   trap 'foshol_docker stop "$container" >/dev/null' EXIT
+  rtk proxy sleep 3
   foshol_check http://127.0.0.1:18080 false
   printf '%s\n' "$sha" >"$state/tested"
 }
