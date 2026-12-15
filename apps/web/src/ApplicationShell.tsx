@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { FlaskConical, Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
 
-export type FeatureId = 'home' | 'climate' | 'assistant' | 'health' | 'calendar' | 'reference' | 'inputs';
+export type FeatureId = 'home' | 'climate' | 'assistant' | 'health' | 'calendar' | 'reference' | 'inputs' | 'docs';
 export const features = [
   { id: 'climate', href: '#/weather', label: 'আবহাওয়া ও ফসলের যত্ন', icon: CloudSun },
   { id: 'assistant', href: '#/assistant', label: 'কৃষি সহায়ক', icon: MessagesSquare },
@@ -20,7 +20,7 @@ export default function ApplicationShell({ active, children }: { active: Feature
   const header = useRef<HTMLElement>(null);
   useEffect(()=>{const update=()=>document.documentElement.style.setProperty('--header-height',`${header.current?.getBoundingClientRect().height||96}px`);const observer=new ResizeObserver(update);if(header.current)observer.observe(header.current);update();return()=>observer.disconnect();},[]);
   useEffect(() => {
-    document.title = active==='home'?'ফসলসাথী':`${features.find(f => f.id === active)?.label} | ফসলসাথী`;
+    document.title = active==='docs'?'Live Docs | Foshol Sathi':active==='home'?'ফসলসাথী':`${features.find(f => f.id === active)?.label} | ফসলসাথী`;
     if (previous.current !== active) {
       window.scrollTo({ top: 0, behavior: 'auto' });
       document.getElementById('main-content')?.focus({ preventScroll: true });
@@ -35,7 +35,7 @@ export default function ApplicationShell({ active, children }: { active: Feature
       main?.scrollIntoView({ block: 'start' });
     }}>মূল বিষয়বস্তুতে যান</a>
     <header className="app-header" ref={header} onKeyDown={e=>{if(e.key==='Escape'&&menuOpen){setMenuOpen(false);menuButton.current?.focus();}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setMenuOpen(false);}}>
-      <a href="#" className="brand" aria-label="ফসলসাথী হোম">
+      <a href={window.location.pathname==='/docs'?'/':'#'} className="brand" aria-label="ফসলসাথী হোম">
         <span className="brand-mark"><Sprout size={22} aria-hidden="true" /></span>
         <span>ফসলসাথী</span>
       </a>
@@ -50,9 +50,10 @@ export default function ApplicationShell({ active, children }: { active: Feature
     {children}
     <footer className="app-footer">
       <p>তথ্যসূত্রের আলোকে, ফসলের যত্নে</p>
+      <a className="docs-link" href="#/docs" aria-current={active==='docs'?'page':undefined}>ডকুমেন্টেশন / Live Docs</a>
       <a href="/licenses/PHOTOGRAPHY.txt" target="_blank" rel="noreferrer">ছবির উৎস ও স্বীকৃতি</a>
     </footer>
   </div>;
 }
 
-export function FeatureIcon({id}:{id:Exclude<FeatureId,'home'>}){const Icon=features.find(f=>f.id===id)!.icon;return <Icon className="feature-icon" size={24} strokeWidth={1.5} aria-hidden="true"/>;}
+export function FeatureIcon({id}:{id:Exclude<FeatureId,'home'|'docs'>}){const Icon=features.find(f=>f.id===id)!.icon;return <Icon className="feature-icon" size={24} strokeWidth={1.5} aria-hidden="true"/>;}

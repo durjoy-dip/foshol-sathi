@@ -32,8 +32,10 @@ type Options = {
 const bangla = (n: number) => n.toLocaleString('bn-BD');
 class ApiError extends Error {
 }
+const DocsPortal=React.lazy(()=>import('./DocsPortal'));
 function App() {
     const [hash,setView]=useState(window.location.hash);
+    const docs=hash==='#/docs'||(!hash&&window.location.pathname==='/docs');
     const view=hash==='#care'||hash.startsWith('#source-')||hash==='#how'?'#/weather':hash;
     useEffect(()=>{const change=()=>setView(window.location.hash);window.addEventListener("hashchange",change);return()=>window.removeEventListener("hashchange",change);},[]);
     useEffect(()=>{if(hash==='#care'){const frame=requestAnimationFrame(()=>{const care=document.getElementById('care');care?.scrollIntoView({block:'start'});care?.focus({preventScroll:true});});return()=>cancelAnimationFrame(frame);}},[hash]);
@@ -52,9 +54,9 @@ function App() {
     const [retry, setRetry] = useState(0);
     const inputsFarm=useFeatureFarm(options);
     const assistantFarm=useFeatureFarm(options);const healthFarm=useFeatureFarm(options);const calendarFarm=useFeatureFarm(options);const referenceFarm=useFeatureFarm(options);
-    useEffect(() => { const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 8000); fetch('/api/v1/options', { signal: controller.signal }).then(r => { if (!r.ok)
+    useEffect(() => { if(docs)return; const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 8000); fetch('/api/v1/options', { signal: controller.signal }).then(r => { if (!r.ok)
         throw Error(); return r.json(); }).then(data=>{if(!Array.isArray(data.crops))throw Error("Incompatible API");setOptions(data);}).catch(e => { if (!options)
-        setError('সেবার সঙ্গে সংযোগ হচ্ছে না। আবার সংযোগের চেষ্টা করুন।'); }).finally(() => clearTimeout(timeout)); return () => { clearTimeout(timeout); controller.abort(); }; }, [retry]);
+        setError('সেবার সঙ্গে সংযোগ হচ্ছে না। আবার সংযোগের চেষ্টা করুন।'); }).finally(() => clearTimeout(timeout)); return () => { clearTimeout(timeout); controller.abort(); }; }, [retry,docs]);
     useEffect(() => { if (result) {
         resultRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         resultRef.current?.focus({ preventScroll: true });
@@ -102,6 +104,9 @@ function App() {
     })) : [];
     const readingOrder = adviceGroups.flatMap(({cards}) => cards);
     const farm={district,onDistrict:(v:string)=>{invalidate();setDistrict(v);},crop,onCrop:(v:CropId|'')=>{invalidate();setCrop(v);setStage('unknown');setSelected([]);},stage,onStage:(v:string)=>{invalidate();setStage(v);},crops:options?.crops||[],districts:options?.districts||[]};
+    if(docs) return <ApplicationShell active="docs"><main id="main-content" className="app-main portal" lang="en" tabIndex={-1}>
+      <React.Suspense fallback={<p role="status">Loading Live Docs…</p>}><DocsPortal/></React.Suspense>
+    </main></ApplicationShell>;
     if(!options && error) return <ApplicationShell active={view === "#/inputs" ? "inputs" : view === "#/assistant" ? "assistant" : view === "#/health" ? "health" : view === "#/calendar" ? "calendar" : view === "#/reference" ? "reference" : view === "#/weather" ? "climate" : "home"}><main id="main-content" className="app-main" tabIndex={-1}><h1>ফসলসাথী</h1><p role="alert">{error}</p><button className="submit" onClick={()=>{setError('');setRetry(x=>x+1);}}>আবার সংযোগ করুন</button></main></ApplicationShell>;
     if(view === "#/inputs") return <ApplicationShell active="inputs"><FertilizerIPM farm={inputsFarm}/></ApplicationShell>;
     if(view === "#/reference") return <ApplicationShell active="reference"><DiseaseLibrary farm={referenceFarm}/></ApplicationShell>;

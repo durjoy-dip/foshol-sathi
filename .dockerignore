@@ -21,6 +21,8 @@
 !services/__init__.py
 !services/api/
 !services/api/*.py
+!services/mcp/
+!services/mcp/*.py
 !ml/
 !ml/__init__.py
 !ml/common.py

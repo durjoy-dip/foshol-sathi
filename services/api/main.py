@@ -1,7 +1,6 @@
 import asyncio
 import json
 import os
-import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,13 +15,15 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from services.api import VERSION
 from services.api.admission import (
     BODY_LIMIT,
     AdvisoryAdmission,
     azure_ingress_enabled,
     request_error,
 )
-from services.api.advisory import advise, load_knowledge
+from services.api.advisory import load_knowledge
+from services.api.climate import climate_advisory
 from services.api.field_reference import (
     HealthOption,
     HealthRequest,
@@ -40,7 +41,9 @@ from services.api.inputs_guide import (
     inputs_guide,
 )
 from services.api.registry import CROPS, CropId, CropRegistryEntry
-from services.api.schemas import DISTRICTS, SYMPTOMS, ImageStatus, Input, Result, Weather
+from services.api.schemas import DISTRICTS, SYMPTOMS, Input, Result
+from services.api.system_summary import SystemSummary, system_summary
+from services.mcp.server import http_transport
 
 ROOT = Path(__file__).resolve().parents[2]
 # Small dotenv subset; no dependency or execution of configuration as code.
@@ -117,13 +120,20 @@ def create_app(settings=None):
     async def lifespan(app):
         yield
 
-    app = FastAPI(title="Foshol Sathi advisory", version="0.4.0", lifespan=lifespan)
+    app = FastAPI(
+        title="Foshol Sathi advisory",
+        version=VERSION,
+        lifespan=lifespan,
+        docs_url="/api/docs",
+        redoc_url="/api/redoc",
+        swagger_ui_oauth2_redirect_url="/api/docs/oauth2-redirect",
+    )
     app.add_middleware(AdvisoryAdmission, azure_ingress=settings.azure_ingress)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.origins),
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "MCP-Protocol-Version"],
         allow_credentials=False,
     )
 
@@ -140,6 +150,29 @@ def create_app(settings=None):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
         return request_error(422, "invalid_input")
+
+    @app.get("/api/v1/system-summary")
+    async def summary() -> SystemSummary:
+        return system_summary(kb, ai_configured(), settings.weather_enabled)
+
+    @app.get("/mcp", include_in_schema=False)
+    @app.post(
+        "/mcp",
+        summary="Read-only MCP JSON-RPC",
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    "application/json": {
+                        "schema": {"type": "object"},
+                        "example": {"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                    }
+                },
+            }
+        },
+    )
+    async def mcp(request: Request):
+        return await http_transport(request, settings)
 
     @app.get("/api/v1/inputs/options")
     async def input_options(crop: CropId) -> GuideOptions:
@@ -274,46 +307,9 @@ def create_app(settings=None):
             raise HTTPException(422, "invalid_input") from None
         try:
             async with asyncio.timeout(ANALYZE_TIMEOUT):
-                weather = Weather(status="disabled")
-                if settings.weather_enabled:
-                    from services.api.weather import forecast
-
-                    weather = await forecast(data.district_id)
-                knowledge, cards, sources, ai = await advise(data, settings, weather)
+                return await climate_advisory(data, settings)
         except (TimeoutError, OSError, ValueError, KeyError):
             raise HTTPException(503, "unavailable") from None
-        return Result(
-            crop=data.crop,
-            growth_stage=data.growth_stage,
-            request_id=str(uuid.uuid4()),
-            message_bn="পূর্বাভাস ও জমির তথ্য থেকে শর্তসাপেক্ষ সতর্কতা; রোগ নির্ণয় নয়।",
-            observations=data.symptoms,
-            district_id=data.district_id,
-            image=ImageStatus(
-                status="not_provided",
-                message_bn="এই সেবায় ছবি আপলোড করা যায় না। ফসল ও জমির তথ্য থেকে নির্দেশনা সাজানো হয়েছে।",
-            ),
-            ai=ai,
-            advice=cards,
-            sources=sources,
-            weather=weather,
-            next_steps_bn=[
-                "লক্ষণ বাড়লে বা একাধিক গাছে ছড়ালে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তাকে জানান।",
-                "দিনের আলোতে পাতার দুই পাশ ও পুরো গাছের ছবি রাখুন, যাতে বিশেষজ্ঞকে দেখাতে পারেন।",
-            ]
-            if data.symptoms
-            else [
-                "পূর্বাভাস ও আপনার মাঠের অবস্থা না মিললে স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার পরামর্শ নিন।",
-            ],
-            limitations_bn=[
-                "পূর্বাভাস জেলার নির্দিষ্ট স্থানের; আপনার জমিতে মাপা আবহাওয়া নয়।",
-                "পূর্বাভাস অনিশ্চিত; সব সময়ের তথ্য নাও পাওয়া যেতে পারে।",
-                "করণীয় আপনার দেওয়া ফসল ও বৃদ্ধির ধাপের ভিত্তিতে; জমির অবস্থা মিলিয়ে দেখুন।",
-                "প্রাথমিক নির্দেশনা; কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।",
-            ]
-            + (["লক্ষণ থেকে রোগ, পোকা বা পুষ্টির ঘাটতি নিশ্চিত করা হয় না।"] if data.symptoms else []),
-            knowledge_version=knowledge["version"],
-        )
 
     dist = ROOT / "apps" / "web" / "dist"
     assets_mounted = (dist / "assets").is_dir()
@@ -323,6 +319,7 @@ def create_app(settings=None):
     if licenses_mounted:
         app.mount("/licenses", StaticFiles(directory=dist / "licenses"), name="licenses")
 
+    @app.get("/docs", include_in_schema=False)
     @app.get("/", include_in_schema=False)
     async def index():
         if (dist / "index.html").is_file():

@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/api/v1/system-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summary */
+        get: operations["summary_api_v1_system_summary_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mcp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read-only MCP JSON-RPC */
+        post: operations["mcp_mcp_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/inputs/options": {
         parameters: {
             query?: never;
@@ -720,6 +754,50 @@ export interface components {
             /** Text Bn */
             text_bn: string;
         };
+        /** SystemSummary */
+        SystemSummary: {
+            /** App Version */
+            app_version: string;
+            /** Ai Configured */
+            ai_configured: boolean;
+            /** Model Repo */
+            model_repo: string;
+            /** Model Revision */
+            model_revision: string;
+            /** Weather Enabled */
+            weather_enabled: boolean;
+            /** District Count */
+            district_count: number;
+            /** Crop Count */
+            crop_count: number;
+            /** Knowledge Version */
+            knowledge_version: string;
+            /** Disease Reference Count */
+            disease_reference_count: number;
+            /** Disease Image Count */
+            disease_image_count: number;
+            /** Regional Calendar Count */
+            regional_calendar_count: number;
+            /** Mcp Protocol Version */
+            mcp_protocol_version: string;
+            /** Mcp Tool Count */
+            mcp_tool_count: number;
+            /** Mcp Tools */
+            mcp_tools: {
+                [key: string]: string;
+            };
+            /** Mcp Resources */
+            mcp_resources: {
+                [key: string]: string;
+            };
+            /**
+             * Photo Upload Policy
+             * @constant
+             */
+            photo_upload_policy: "disabled";
+            /** Review Status */
+            review_status: string;
+        };
         /** TriageQuestion */
         TriageQuestion: {
             /** Id */
@@ -796,6 +874,57 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    summary_api_v1_system_summary_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SystemSummary"];
+                };
+            };
+        };
+    };
+    mcp_mcp_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "jsonrpc": "2.0",
+                 *       "id": 1,
+                 *       "method": "tools/list"
+                 *     }
+                 */
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
     input_options_api_v1_inputs_options_get: {
         parameters: {
             query: {

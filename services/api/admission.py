@@ -19,6 +19,7 @@ CLIENT_LIMIT = 10
 APP_LIMIT = 30
 REQUEST_SLOTS = 2
 PROTECTED_POSTS = {
+    "/mcp",
     "/api/v1/analyze",
     "/api/v1/assistant",
     "/api/v1/crop-health",

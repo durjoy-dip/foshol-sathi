@@ -5,6 +5,55 @@
     "version": "0.4.0"
   },
   "paths": {
+    "/api/v1/system-summary": {
+      "get": {
+        "summary": "Summary",
+        "operationId": "summary_api_v1_system_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Read-only MCP JSON-RPC",
+        "operationId": "mcp_mcp_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/list"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/inputs/options": {
       "get": {
         "summary": "Input Options",
@@ -1760,6 +1809,106 @@
           "text_bn"
         ],
         "title": "Step"
+      },
+      "SystemSummary": {
+        "properties": {
+          "app_version": {
+            "type": "string",
+            "title": "App Version"
+          },
+          "ai_configured": {
+            "type": "boolean",
+            "title": "Ai Configured"
+          },
+          "model_repo": {
+            "type": "string",
+            "title": "Model Repo"
+          },
+          "model_revision": {
+            "type": "string",
+            "title": "Model Revision"
+          },
+          "weather_enabled": {
+            "type": "boolean",
+            "title": "Weather Enabled"
+          },
+          "district_count": {
+            "type": "integer",
+            "title": "District Count"
+          },
+          "crop_count": {
+            "type": "integer",
+            "title": "Crop Count"
+          },
+          "knowledge_version": {
+            "type": "string",
+            "title": "Knowledge Version"
+          },
+          "disease_reference_count": {
+            "type": "integer",
+            "title": "Disease Reference Count"
+          },
+          "disease_image_count": {
+            "type": "integer",
+            "title": "Disease Image Count"
+          },
+          "regional_calendar_count": {
+            "type": "integer",
+            "title": "Regional Calendar Count"
+          },
+          "mcp_protocol_version": {
+            "type": "string",
+            "title": "Mcp Protocol Version"
+          },
+          "mcp_tool_count": {
+            "type": "integer",
+            "title": "Mcp Tool Count"
+          },
+          "mcp_tools": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Mcp Tools"
+          },
+          "mcp_resources": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Mcp Resources"
+          },
+          "photo_upload_policy": {
+            "type": "string",
+            "const": "disabled",
+            "title": "Photo Upload Policy"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "app_version",
+          "ai_configured",
+          "model_repo",
+          "model_revision",
+          "weather_enabled",
+          "district_count",
+          "crop_count",
+          "knowledge_version",
+          "disease_reference_count",
+          "disease_image_count",
+          "regional_calendar_count",
+          "mcp_protocol_version",
+          "mcp_tool_count",
+          "mcp_tools",
+          "mcp_resources",
+          "photo_upload_policy",
+          "review_status"
+        ],
+        "title": "SystemSummary"
       },
       "TriageQuestion": {
         "properties": {

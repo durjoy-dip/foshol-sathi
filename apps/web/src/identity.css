@@ -326,3 +326,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   .input-reference tbody :is(th,td){padding:8px;text-align:left}
   .input-reference td:before{content:attr(data-class);display:block;color:var(--secondary);font-size:15px}
 }
+
+.app-footer .docs-link{min-height:48px;display:inline-flex;align-items:center;color:var(--forest);text-underline-offset:4px}
+.app-footer .docs-link[aria-current]{font-weight:600}
+@media(min-width:768px){.app-footer .docs-link{margin-left:auto}.app-footer .docs-link+a:last-child{margin-left:0}}

@@ -29,10 +29,14 @@ COPY --from=backend /app/.venv /app/.venv
 COPY --from=frontend /app/apps/web/dist/ apps/web/dist/
 COPY services/__init__.py services/__init__.py
 COPY services/api/ services/api/
+COPY services/mcp/ services/mcp/
 COPY ml/__init__.py ml/common.py ml/class_map.json ml/models.lock.json ml/
 COPY content/ content/
 COPY models/checkpoints/advisory/ models/checkpoints/advisory/
-RUN python -c "import torch; from zoneinfo import ZoneInfo; from services.api.frontend import verify_frontend; from services.api.local_model import ROOT, verify; assert torch.version.cuda is None and torch.version.hip is None; ZoneInfo('Asia/Dhaka'); verify_frontend(ROOT / 'apps/web/dist'); verify()" \
+RUN test -s services/mcp/server.py && test -s content/fertilizer_ipm.json \
+    && test -s content/health_guidance.json && test -s content/disease_library.json \
+    && python -c "from services.mcp.server import TOOLS, RESOURCES; assert len(TOOLS) == 6 and len(RESOURCES) == 2" \
+    && python -c "import torch; from zoneinfo import ZoneInfo; from services.api.frontend import verify_frontend; from services.api.local_model import ROOT, verify; assert torch.version.cuda is None and torch.version.hip is None; ZoneInfo('Asia/Dhaka'); verify_frontend(ROOT / 'apps/web/dist'); verify()" \
     && groupadd --gid 10001 foshol \
     && useradd --uid 10001 --gid 10001 --create-home foshol \
     && install -d -o 10001 -g 10001 /app/data/private/met-cache
