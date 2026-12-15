@@ -6,9 +6,11 @@ from ipaddress import ip_address
 import uvicorn
 
 from services.api.admission import azure_ingress_enabled
+from services.api.environment import load_local_env
 
 
 def server_config():
+    load_local_env()
     azure_ingress_enabled()
     peers = os.environ.get("TRUSTED_PROXY_IPS", "").strip()
     trusted = [str(ip_address(peer.strip())) for peer in peers.split(",")] if peers else []

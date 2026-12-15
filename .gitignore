@@ -212,6 +212,7 @@ client_secret*.json
 *.pfx
 
 # Generated release evidence, browser authentication and local archives
+stuff that won't be pushed/
 /reports/
 **/playwright/.auth/
 *.zip

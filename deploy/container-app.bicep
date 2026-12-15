@@ -13,6 +13,8 @@ param imageSha256 string
 param demoClientCidr string
 @description('Use one warm replica for a scheduled competition demo.')
 param keepWarm bool = false
+@description('Enable only behind trusted Azure managed HTTP ingress with no other path to the container.')
+param azureIngressClientIp bool = false
 @secure()
 param metContact string
 
@@ -89,6 +91,10 @@ resource app 'Microsoft.App/containerApps@2025-01-01' = {
             {
               name: 'TRUSTED_PROXY_IPS'
               value: ''
+            }
+            {
+              name: 'AZURE_INGRESS_CLIENT_IP'
+              value: string(azureIngressClientIp)
             }
           ]
           volumeMounts: [

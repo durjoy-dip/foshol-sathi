@@ -13,7 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
+from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from services.api import VERSION
 from services.api.admission import (
@@ -24,6 +26,7 @@ from services.api.admission import (
 )
 from services.api.advisory import load_knowledge
 from services.api.climate import climate_advisory
+from services.api.environment import load_local_env
 from services.api.field_reference import (
     HealthOption,
     HealthRequest,
@@ -46,13 +49,31 @@ from services.api.system_summary import SystemSummary, system_summary
 from services.mcp.server import http_transport
 
 ROOT = Path(__file__).resolve().parents[2]
-# Small dotenv subset; no dependency or execution of configuration as code.
-for line in (ROOT / ".env").read_text().splitlines() if (ROOT / ".env").is_file() else []:
-    key, sep, value = line.strip().partition("=")
-    if sep and key in {"MET_CONTACT", "MET_TERMS_ACCEPTED", "WEATHER_ENABLED", "ADVISORY_AI_MODE"}:
-        os.environ.setdefault(key, value.strip().strip('"').strip("'"))
+load_local_env()
 ANALYZE_TIMEOUT = 22
 READY_CHECK_TTL = 5
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=(self)",
+}
+
+
+class SecurityHeaders:
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+
+        async def send_with_headers(message: Message):
+            if message["type"] == "http.response.start":
+                MutableHeaders(scope=message).update(SECURITY_HEADERS)
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
 
 
 @dataclass
@@ -136,6 +157,12 @@ def create_app(settings=None):
         allow_headers=["Content-Type", "MCP-Protocol-Version"],
         allow_credentials=False,
     )
+    app.add_middleware(SecurityHeaders)
+
+    # Starlette handles uncaught errors outside user middleware.
+    @app.exception_handler(Exception)
+    async def server_error(request, exc):
+        return request_error(500, "unavailable", SECURITY_HEADERS)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request, exc):
