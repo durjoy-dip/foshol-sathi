@@ -21,27 +21,42 @@ Open **Live Docs** from the footer or visit `/docs` for the technical overview, 
 
 ## AI and system architecture
 
-The mobile-friendly React interface and FastAPI backend are served together. The backend validates the crop, growth stage, district, and observations. It applies crop and safety rules before retrieving cards from the versioned knowledge base. When weather is enabled, it validates and caches district forecasts on the server.
+The mobile-friendly React interface, Live Docs portal, FastAPI backend, and read-only MCP server run in a single-worker process with zero database or hosted LLM API dependency. Incoming write and MCP requests pass through pre-routing ASGI admission and security-header middleware (`64 KiB` body cap, rate limits, `max_files=0` upload blocking) before validation, crop/safety rules, cached weather retrieval, and source-grounded selection.
 
 ```mermaid
 flowchart LR
-    UI[Bangla React interface] <--> API[FastAPI]
-    API --> RULES[Validation and advisory rules]
-    RULES --> CARDS[Source-backed knowledge cards]
-    API <--> CACHE[District forecast cache]
-    CACHE <--> MET[MET Norway]
-    CARDS --> ORDER["Optional local reranking or source lookup"]
-    ORDER --> API
+    UI["Bangla React SPA (6 farmer views + Live /docs)"] <--> MW["ASGI Admission and Security Headers (64 KiB cap, quotas, max_files=0)"]
+    MCP["MCP Clients (stdio and POST /mcp, 6 tools, 2 resources)"] <--> MW
+    MW <--> API["FastAPI and Shared Orchestration"]
+    API --> RULES["Validation, Spoken-Bangla Grammar and Crop / Triage / IPM Rules"]
+    RULES --> KB["Versioned JSON Registries (knowledge, health, BARC/IPM, calendars, gallery)"]
+    API <--> CACHE["Persistent District Forecast Cache"]
+    CACHE <--> MET["MET Norway Locationforecast 2.0"]
+    KB --> ORDER["Local CPU FLAN-T5 Small Reranker or Deterministic Source Lookup"]
+    ORDER --> SAFETY["Deterministic Safety Priority (drainage first, diagnosis: null, no dosing)"]
+    SAFETY --> API
 ```
 
-The optional **FLAN-T5 Small** model runs locally on CPU and ranks eligible cards. The displayed text and citations come from those cards. If the model is unavailable or inference times out, the app returns a labeled source-based result. Python keeps standing-water precautions first regardless of model ranking. Normal use requires neither a database nor a hosted model API.
+The optional **FLAN-T5 Small** model runs locally on CPU (bounded by a single inference slot and timeout) to rank multi-card precautions. Displayed Bangla text and citations always come verbatim from curated JSON records. If the model is unavailable, busy, or skipped for single-card lookup, the app returns a labeled source-based result. Deterministic Python rules always keep standing-water precautions first regardless of model ranking.
 
-**Stack** · React, TypeScript, Vite, Python 3.12, FastAPI, Uvicorn, Pydantic, PyTorch, Transformers, Docker, pytest, and Playwright.
+**Stack** · React 19, TypeScript, Vite, Web Speech API (`bn-BD`), Python 3.12, FastAPI, Uvicorn, Pydantic, MCP (JSON-RPC 2.0), PyTorch (CPU), Hugging Face Transformers, Docker, Azure Bicep, pytest, and Playwright.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| `apps/web/` | Bangla-first React + TypeScript SPA, inline SVG charts, voice hook, Live `/docs`, photography licenses, and Playwright E2E specs. |
+| `services/api/` | FastAPI endpoints, ASGI admission/security middleware, spoken-Bangla intent grammar, crop/triage/BARC-IPM engines, MET Norway proxy, and local FLAN-T5 loader. |
+| `services/mcp/` | Read-only Model Context Protocol server (`stdio` and Streamable HTTP `POST /mcp`) sharing the verified API orchestration. |
+| `content/` | Versioned JSON registries for precautions, crop-health triage, BARC 2024 fertilizer & IPM, regional calendars, 64 districts, 21 disease photos, and model lock hashes. |
+| `ml/` | Offline research-only vision feasibility and transfer-learning evaluation tools (excluded from farmer API). |
+| `deploy/` & `Dockerfile` | Digest-pinned multi-stage CPU container build, Azure Container Apps Bicep template, and staged digest-verified release script. |
+| `tests/` & `docs/` | 800 pytest unit/integration tests, OpenAPI contract, feasibility studies, and phase delivery audit records. |
 
 ## Data sources and AI provenance
 
 - **Weather** comes from MET Norway Locationforecast. The app summarizes returned periods, marks partial coverage, and displays provider and retrieval timestamps.
-- **Agricultural guidance and calendars** draw on BAMIS and the Bangladesh Department of Agricultural Extension, with additional crop references from university extension services. The [knowledge base](content/knowledge.json) records advisory sources. The [health guidance](content/health_guidance.json) and [fertilizer and IPM guide](content/fertilizer_ipm.json) include references. The [calendar records](content/regional_calendars.json) specify crop and regional coverage.
+- **Agricultural guidance, fertilizer references, and calendars** draw on BAMIS, the Bangladesh Department of Agricultural Extension (DAE), the **BARC Fertilizer Recommendation Guide 2024**, Bangladesh's **National IPM Policy**, **AIS (16123)**, and university extension services. The [knowledge base](content/knowledge.json), [health guidance](content/health_guidance.json), [fertilizer and IPM guide](content/fertilizer_ipm.json), and [calendar records](content/regional_calendars.json) record sources, applicability, and geographic scope.
 - **District locations** use approximate [reference coordinates](content/locations.json) with [documented provenance and licensing](content/locations-LICENSE.txt). Forecasts use these reference points.
 - **Text model** weights come from Google’s `google/flan-t5-small` checkpoint. The [model lock](content/advisory-model.lock.json) records the upstream revision, Apache-2.0 license, and artifact hashes. The downloader verifies the files.
 - **Images** are used for the interface and for education. The [photography credits](apps/web/public/licenses/PHOTOGRAPHY.txt) and [disease image credits](apps/web/public/licenses/DISEASE-IMAGES.txt) list sources, licences and modifications.
@@ -80,7 +95,7 @@ uv run --locked --extra dev ruff check services ml tests scripts
 npm --prefix apps/web run build
 ```
 
-The test suite covers advisory safety, forecast windows and caching, request validation, and model fallback. For a browser smoke test, start a fresh local server with `ADVISORY_AI_MODE=lookup` and `WEATHER_ENABLED=false`. Run this check with Google Chrome installed.
+The suite includes **800 pytest** unit/integration checks covering advisory safety, spoken-Bangla normalization, contextual triage, BARC/IPM validation, forecast windows and caching, MCP (`stdio` and HTTP), security headers, and model fallback—plus **216 Playwright browser checks** (108 desktop + 108 mobile across 15 specs). For a browser smoke test, start a fresh local server with `ADVISORY_AI_MODE=lookup` and `WEATHER_ENABLED=false`. Run this check with Google Chrome installed.
 
 ```bash
 TEST_BASE_URL=http://localhost:8765 npm --prefix apps/web run test:e2e -- workflow.spec.ts --project mobile
