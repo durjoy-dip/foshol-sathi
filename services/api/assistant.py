@@ -217,6 +217,13 @@ async def answer(data, settings, weather_override=None):
     ) and not intent.named_crop
     period_topic = PERIOD_TOPICS.get(previous, previous)
     had_weather = period_topic in FORECAST_TOPICS
+    if topic == "pest":
+        # A referral needs no field assumptions or inherited forecast window.
+        return stop(
+            "নিরাপদ IPM-এর ধাপ দেখতে সার ও বালাই ব্যবস্থাপনা পাতায় যান। "
+            "দেখা লক্ষণ মিলিয়ে সতর্কতা পেতে ফসলের স্বাস্থ্য পাতায় যান।",
+            "clarify",
+        )
     if topic == "soil_confirmation":
         return stop(
             crop_prompt if needs_crop else "মাটির আর্দ্রতা এখনও নিশ্চিত হয়নি।",
@@ -330,6 +337,11 @@ async def answer(data, settings, weather_override=None):
         from services.api.crop_advisory import select_records
 
         cards = select_records(kb, data.crop, data.growth_stage, weather, topic)
+    if not cards and topic == "symptom" and "দাগ" in words(data.question):
+        return stop(
+            "শুধু লক্ষণ দেখে রোগ নিশ্চিত করা যায় না। ফসলের স্বাস্থ্য পাতায় দেখা লক্ষণগুলো বেছে নিন।",
+            "clarify",
+        )
     if not cards:
         return ChatResult(
             status="unsupported",
@@ -407,7 +419,7 @@ async def answer(data, settings, weather_override=None):
         "season": "শীতের যত্ন জাত ও গাছের বয়স অনুযায়ী বদলায়।",
         "temperature": "চারা লাগানোর সময় আর বড় গাছের যত্ন এক নয়।",
         "harvest": "ফলে আঘাত না দিয়ে সংগ্রহ ও বাছাই করুন।",
-        "symptom": "শুধু হলুদ পাতা বা অন্য লক্ষণ দেখে কারণ নিশ্চিত করা যায় না।",
+        "symptom": "শুধু পাতায় দাগ, হলুদ রং বা অন্য লক্ষণ দেখে রোগ নিশ্চিত করা যায় না।",
     }
     clarifications = {
         "season": "কোন জাত এবং গাছ বা চারার বয়স কত?",
