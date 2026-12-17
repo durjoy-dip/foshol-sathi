@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { FlaskConical, Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
+import { ArrowLeft, FlaskConical, Images, CalendarDays, CloudSun, Leaf, MessagesSquare, Sprout } from 'lucide-react';
 
 export type FeatureId = 'home' | 'climate' | 'assistant' | 'health' | 'calendar' | 'reference' | 'inputs' | 'docs';
 export const features = [
@@ -57,3 +57,5 @@ export default function ApplicationShell({ active, children }: { active: Feature
 }
 
 export function FeatureIcon({id}:{id:Exclude<FeatureId,'home'|'docs'>}){const Icon=features.find(f=>f.id===id)!.icon;return <Icon className="feature-icon" size={24} strokeWidth={1.5} aria-hidden="true"/>;}
+
+export function PageReturn(){return <a className="page-return" href="#/weather"><ArrowLeft size={18} aria-hidden="true"/>আবহাওয়া ও যত্ন</a>;}

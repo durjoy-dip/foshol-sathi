@@ -1,8 +1,8 @@
 import {VoiceNote} from './AdviceActions';
 import {apiError} from './apiError';
-import { FeatureIcon } from './ApplicationShell';
+import { FeatureIcon, PageReturn } from './ApplicationShell';
 import {useEffect,useRef,useState} from 'react';
-import {RotateCcw,ArrowLeft,Send,Mic,Square,Volume2,LoaderCircle} from 'lucide-react';
+import {RotateCcw,Send,Mic,Square,Volume2,LoaderCircle} from 'lucide-react';
 import {formatSpokenAnswer,useBanglaSpeech} from './useBanglaSpeech';
 import type {components} from './api-schema';
 import FarmContext,{type FarmProps} from './FarmContext';
@@ -57,7 +57,7 @@ export default function Assistant({farm}:{farm:FarmProps}){
   }catch(e){if(version===generation.current)setError(e instanceof Error&&e.name==='AbortError'?'সময় বেশি লাগছে। আবার চেষ্টা করুন।':'সংযোগ পাওয়া যায়নি। আবার চেষ্টা করুন।');}
   finally{clearTimeout(timer);if(version===generation.current){setLoading(false);setPendingQuestion('');}}
  }
- return <main id="main-content" className="app-main assistant-page" tabIndex={-1}><a className="page-return" href="#/weather"><ArrowLeft size={18} aria-hidden="true"/>আবহাওয়া ও যত্ন</a>
+ return <main id="main-content" className="app-main assistant-page" tabIndex={-1}><PageReturn/>
  <h1><FeatureIcon id="assistant"/>কৃষি সহায়ক</h1>
  {!speech.canRead&&<VoiceNote/>}
  <p>কৃষি নিয়ে আপনার কোনো প্রশ্ন আছে? আবহাওয়া ও নির্ভরযোগ্য কৃষি তথ্যের ভিত্তিতে সহায়তা পাওয়ার জন্য বাংলায় প্রশ্ন করুন।</p>

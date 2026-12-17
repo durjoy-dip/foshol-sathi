@@ -3,7 +3,7 @@ import {CallCenter,ReadAloud} from './AdviceActions';
 import {apiError} from './apiError';
 import {useEffect, useRef, useState} from 'react';
 import {CloudRain, ShieldCheck} from 'lucide-react';
-import {FeatureIcon} from './ApplicationShell';
+import {FeatureIcon, PageReturn} from './ApplicationShell';
 import FarmContext, {type FarmProps} from './FarmContext';
 import WeatherOutlook from './WeatherOutlook';
 import type {components} from './api-schema';
@@ -36,7 +36,13 @@ function NutrientTable({table}:{table: components['schemas']['Reference']}) {
 
 function Result({guide,crop,district}:{guide:Guide;crop?:string;district?:string}) {
   const heading=useRef<HTMLHeadingElement>(null);
-  useEffect(()=>{heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start'});},[guide]);
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>{
+      heading.current?.scrollIntoView({block:'start'});
+      heading.current?.focus({preventScroll:true});
+    });
+    return()=>cancelAnimationFrame(frame);
+  },[guide]);
   const f=guide.fertilizer;
   const noForecast=(district ? district+' জেলার পূর্বাভাস পাওয়া যায়নি।' : 'জেলা বাছাই না করায় পূর্বাভাস দেখা হয়নি।')+' কাজের আগে স্থানীয় আবহাওয়া যাচাই করুন।';
   const rainCaution='পূর্বাভাসে বৃষ্টি থাকলেই এই বার্তা আসে। বৃষ্টি ভারী হবে কি না স্থানীয়ভাবে যাচাই করুন।';
@@ -143,7 +149,7 @@ export default function FertilizerIPM({farm}:{farm:FarmProps}) {
   }
 
   return <main id="main-content" tabIndex={-1} className="app-main assistant-page inputs-page">
-    <a className="page-return" href="#/weather">আবহাওয়া ও যত্ন</a>
+    <PageReturn/>
     <h1><FeatureIcon id="inputs"/>সার ও বালাই ব্যবস্থাপনা</h1>
     <p>ফসলের ধাপ মিলিয়ে নির্দেশিকা দেখুন। জেলা বেছে নিলে বৃষ্টির পূর্বাভাসও যাচাই করা হবে।</p>
     <div className="input-modes" role="group" aria-label="নির্দেশিকার ধরন">

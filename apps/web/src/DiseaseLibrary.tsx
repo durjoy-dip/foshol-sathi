@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {bnNumber} from './dates';
 import {ArrowUp,X,ZoomIn} from 'lucide-react';
-import { FeatureIcon } from './ApplicationShell';
+import { FeatureIcon, PageReturn } from './ApplicationShell';
 import type {FarmProps} from './FarmContext';
 import FarmContext from './FarmContext';
 import records from '../../../content/disease_library.json';
@@ -53,7 +53,7 @@ export default function DiseaseLibrary({farm}:{farm:FarmProps}){
  const dialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{if(zoom)dialog.current?.showModal();},[zoom]);
  function changeCrop(){const select=document.getElementById('crop');select?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});select?.focus({preventScroll:true});}
- return <main id="main-content" className="app-main assistant-page reference-page" tabIndex={-1}><a className="page-return" href="#/weather">আবহাওয়া ও যত্ন</a><h1><FeatureIcon id="reference"/>ফসলের রোগের উদাহরণ</h1><p>শেখার জন্য উৎসে চিহ্নিত রোগের ছবি। আপনার গাছের সঙ্গে মিল মানেই একই রোগ নয়। এখানে ছবি আপলোড বা স্বয়ংক্রিয় রোগ শনাক্তকরণ নেই।</p><FarmContext {...farm} hideDistrict hideStage/>
+ return <main id="main-content" className="app-main assistant-page reference-page" tabIndex={-1}><PageReturn/><h1><FeatureIcon id="reference"/>ফসলের রোগের উদাহরণ</h1><p>শেখার জন্য উৎসে চিহ্নিত রোগের ছবি। আপনার গাছের সঙ্গে মিল মানেই একই রোগ নয়। এখানে ছবি আপলোড বা স্বয়ংক্রিয় রোগ শনাক্তকরণ নেই।</p><FarmContext {...farm} hideDistrict hideStage/>
  {!farm.crop&&<div className="crop-picks" role="group" aria-label="ছবি দেখতে ফসল বেছে নিন">
    {farm.crops.map(crop=>{
      const total=records.filter(r=>r.crop===crop.id).reduce((n,r)=>n+r.images.length,0);

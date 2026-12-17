@@ -322,3 +322,37 @@ test('metadata uses local bundled assets and an absolute social preview',async({
   expect(preview).toMatch(/^https:\/\/[^/]+\/assets\/.+\.webp$/);
   expect((await page.request.get(new URL(preview!).pathname)).ok()).toBe(true);
 });
+
+test('inputs scroll hides submit button, weather aligns with tool column, and return links share arrow icon',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/#/inputs');
+  await page.locator('#crop').selectOption('aman');
+  await page.locator('#stage').selectOption('flowering');
+  await selectDistrict(page,'#district','rajshahi');
+  const submit=page.locator('button.submit');
+  await submit.click();
+  const title=page.locator('#guide-title');
+  await expect(title).toBeFocused();
+  const headerBottom=(await page.locator('.app-header').boundingBox())!.height;
+  await expect.poll(async()=>Math.round((await title.boundingBox())!.y)).toBeGreaterThanOrEqual(Math.round(headerBottom));
+  expect((await title.boundingBox())!.y).toBeLessThan(headerBottom+40);
+  const submitBox=(await submit.boundingBox())!;
+  expect(submitBox.y+submitBox.height).toBeLessThanOrEqual(headerBottom+1);
+
+  await page.goto('/#/weather');
+  const weatherH1=(await page.locator('main h1').boundingBox())!;
+  const weatherCard=(await page.locator('#care').boundingBox())!;
+  expect(Math.abs(weatherH1.x-weatherCard.x)).toBeLessThanOrEqual(2);
+  await page.goto('/#/assistant');
+  const assistantH1=(await page.locator('main h1').boundingBox())!;
+  expect(Math.abs(weatherH1.x-assistantH1.x)).toBeLessThanOrEqual(2);
+
+  for(const route of ['#/assistant','#/health','#/calendar','#/reference','#/inputs']){
+    await page.goto('/'+route);
+    const back=page.locator('.page-return');
+    await expect(back).toHaveText('আবহাওয়া ও যত্ন');
+    await expect(back.locator('svg')).toHaveCount(1);
+    const icon=(await back.locator('svg').boundingBox())!;
+    expect(Math.round(icon.width)).toBe(18);
+  }
+});
