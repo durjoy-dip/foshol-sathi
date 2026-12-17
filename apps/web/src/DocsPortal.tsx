@@ -1,3 +1,4 @@
+import {apiError} from './apiError';
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, Check, Copy, Play, RefreshCw} from 'lucide-react';
 import type {components} from './api-schema';
@@ -25,13 +26,20 @@ const flow=[
 function Command({label,command}:{label:string;command:string}){
   const [state,setState]=useState('Copy');
   const code=useRef<HTMLElement>(null);
+  const timer=useRef<number>(undefined);
+  useEffect(()=>()=>clearTimeout(timer.current),[]);
   async function copy(){
     try{
       await navigator.clipboard.writeText(command);
+      if(!code.current)return;
+      clearTimeout(timer.current);
       setState('Copied');
+      timer.current=window.setTimeout(()=>setState('Copy'),2000);
     }catch{
+      if(!code.current)return;
+      clearTimeout(timer.current);
       const range=document.createRange();
-      range.selectNodeContents(code.current!);
+      range.selectNodeContents(code.current);
       const selection=window.getSelection();
       selection?.removeAllRanges();
       selection?.addRange(range);
@@ -59,17 +67,17 @@ function McpCheck({version}:{version:string}){
     setBusy(true);
     setReply(undefined);
     setError('');
+    const fallback='The live check could not verify a grounded response. Please retry.';
     const timer=setTimeout(()=>request.abort(),12000);
     try{
       const response=await fetch('/mcp',{
         method:'POST',signal:request.signal,body:JSON.stringify(sample),
         headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream','MCP-Protocol-Version':version},
       });
-      if(response.status===429){
-        setError('Shared request limit reached. Wait a minute before retrying.');
+      if(!response.ok){
+        setError(await apiError(response,fallback,'en'));
         return;
       }
-      if(!response.ok)throw Error();
       const message=await response.json();
       const data=message?.result?.structuredContent;
       if(message?.jsonrpc!=='2.0'||message.id!==sample.id||message.result?.isError!==false||
@@ -78,7 +86,7 @@ function McpCheck({version}:{version:string}){
         typeof data.triage_label_bn!=='string'||!Array.isArray(data.sources)||!data.sources.length)throw Error();
       setReply(data);
     }catch{
-      setError('The live check could not verify a grounded response. Please retry.');
+      setError(fallback);
     }finally{
       clearTimeout(timer);
       controller.current=null;
@@ -92,7 +100,7 @@ function McpCheck({version}:{version:string}){
       <p lang="bn">আমন ধানে পাতায় বাদামি দাগ ছড়িয়েছে। মাটি ভেজা, সম্প্রতি সেচ দেওয়া হয়েছে।</p>
     </div>
     <div>
-      <button type="button" className="docs-action" disabled={busy} onClick={run}>
+      <button type="button" className="docs-action" aria-busy={busy} disabled={busy} onClick={run}>
         <Play size={18} aria-hidden="true"/>{busy?'Checking…':'Run Aman MCP check'}
       </button>
       <p>One fixed request per click. Farmer and MCP requests share a limit of 10 per minute per client.</p>
@@ -242,7 +250,7 @@ export default function DocsPortal(){
     </section>
     <section className="docs-section">
       <h2>Model Context Protocol</h2>
-      <p>The same validated Python services answer requests from the app and MCP clients. Explore the <a href="/api/docs">Swagger UI</a>, <a href="/api/redoc">ReDoc</a> or <a href="/openapi.json">OpenAPI schema</a>.</p>
+      <p>The same validated Python services answer requests from the app and MCP clients. Explore the <a href="/api/docs" target="_blank" rel="noreferrer">Swagger UI</a>, <a href="/api/redoc" target="_blank" rel="noreferrer">ReDoc</a> or <a href="/openapi.json" target="_blank" rel="noreferrer">OpenAPI schema</a>.</p>
       {info?<Protocol info={info}/>:<p>{failed?'Refresh system status to load the tool catalogue.':'Loading the tool catalogue…'}</p>}
     </section>
     <Evidence/>

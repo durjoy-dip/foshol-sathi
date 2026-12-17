@@ -6,7 +6,7 @@ Foshol Sathi helps growers decide what to check in the field when weather or cro
 
 Team Odyssey · AIBC 2026 · AgriSphere AI · Climate Smart Farming
 
-Open **Live Docs** from the footer or visit `/docs` for the technical overview, live system status, model evaluation and a reproducible Aman rice check. The farmer interface works without an account.
+Open **Live Docs** from the footer or visit `/docs` for the technical overview, live system status, model evaluation and a reproducible Aman rice check. The farmer interface works without an account. Each feature starts with blank crop and district fields. You can reuse a previous selection with one tap. Reloading the page clears it. On devices with a Bangla voice, you can listen to assistant answers and weather, health, fertilizer and IPM guidance.
 
 ## Core features
 
@@ -16,8 +16,8 @@ Open **Live Docs** from the footer or visit `/docs` for the technical overview, 
 | **Bangla assistant** | Type or dictate a question about crop care, soil moisture or forecasts. Review the text before sending and listen to answers where Bangla voices are available. The assistant asks for clarification when the crop, soil condition, or forecast period is uncertain. |
 | **Crop health** | Select observations and optionally describe spread, soil and recent irrigation. See whether to monitor, check the field promptly or contact a local agricultural officer. |
 | **Regional calendars** | Browse supported crop calendars. Each calendar states its geographic scope and seasonal guidance. |
-| **Fertilizer and safe IPM** | Compare BARC soil-test classes in kg of nutrient per hectare, read stage-specific timing and placement, and explore four steps for integrated pest management. An optional district forecast can flag rain before top-dressing or spraying. |
-| **Disease reference** | Compare 21 credited photographs across nine educational examples. The app has no photo-upload or image-diagnosis workflow. |
+| **Fertilizer and safe IPM** | Compare BARC soil-test classes in kg of nutrient per hectare, see stage-specific timing and placement diagrams, and explore four steps for integrated pest management. An optional district forecast can flag rain before top-dressing or spraying. |
+| **Disease reference** | Enlarge and compare 21 credited photographs across nine educational examples. The app has no photo-upload or image-diagnosis workflow. |
 
 ## AI and system architecture
 
@@ -51,7 +51,7 @@ The optional **FLAN-T5 Small** model runs locally on CPU (bounded by a single in
 | `content/` | Versioned JSON registries for precautions, crop-health triage, BARC 2024 fertilizer & IPM, regional calendars, 64 districts, 21 disease photos, and model lock hashes. |
 | `ml/` | Offline research-only vision feasibility and transfer-learning evaluation tools (excluded from farmer API). |
 | `deploy/` & `Dockerfile` | Digest-pinned multi-stage CPU container build, Azure Container Apps Bicep template, and staged digest-verified release script. |
-| `tests/` & `docs/` | 800 pytest unit/integration tests, OpenAPI contract, feasibility studies, and phase delivery audit records. |
+| `tests/` & `docs/` | 824 pytest unit/integration tests, OpenAPI contract, feasibility studies, and phase delivery audit records. |
 
 ## Data sources and AI provenance
 
@@ -95,7 +95,7 @@ uv run --locked --extra dev ruff check services ml tests scripts
 npm --prefix apps/web run build
 ```
 
-The suite includes **800 pytest** unit/integration checks covering advisory safety, spoken-Bangla normalization, contextual triage, BARC/IPM validation, forecast windows and caching, MCP (`stdio` and HTTP), security headers, and model fallback—plus **216 Playwright browser checks** (108 desktop + 108 mobile across 15 specs). For a browser smoke test, start a fresh local server with `ADVISORY_AI_MODE=lookup` and `WEATHER_ENABLED=false`. Run this check with Google Chrome installed.
+The suite includes **824 pytest** unit/integration checks covering advisory safety, spoken-Bangla normalization, contextual triage, BARC/IPM validation, forecast windows and caching, MCP (`stdio` and HTTP), security headers, and model fallback—plus **260 Playwright browser checks** (130 desktop + 130 mobile across 16 specs). For a browser smoke test, start a fresh local server with `ADVISORY_AI_MODE=lookup` and `WEATHER_ENABLED=false`. Run this check with Google Chrome installed.
 
 ```bash
 TEST_BASE_URL=http://localhost:8765 npm --prefix apps/web run test:e2e -- workflow.spec.ts --project mobile

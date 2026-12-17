@@ -1,3 +1,6 @@
+import FertilizerDiagram from './FertilizerDiagram';
+import {CallCenter,ReadAloud} from './AdviceActions';
+import {apiError} from './apiError';
 import {useEffect, useRef, useState} from 'react';
 import {CloudRain, ShieldCheck} from 'lucide-react';
 import {FeatureIcon} from './ApplicationShell';
@@ -35,33 +38,44 @@ function Result({guide,crop,district}:{guide:Guide;crop?:string;district?:string
   const heading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({block:'start'});},[guide]);
   const f=guide.fertilizer;
+  const noForecast=(district ? district+' জেলার পূর্বাভাস পাওয়া যায়নি।' : 'জেলা বাছাই না করায় পূর্বাভাস দেখা হয়নি।')+' কাজের আগে স্থানীয় আবহাওয়া যাচাই করুন।';
+  const rainCaution='পূর্বাভাসে বৃষ্টি থাকলেই এই বার্তা আসে। বৃষ্টি ভারী হবে কি না স্থানীয়ভাবে যাচাই করুন।';
+  const condition=f?.products_bn.length?'মাটি পরীক্ষায় প্রয়োজন হলে':'এ ধাপে নতুন করে সার নয়';
+  const ipmNote='এটি নিশ্চিত রোগ নির্ণয় নয়। চার ধাপে নিরাপদ করণীয় দেখুন।';
   return <section className="input-result" aria-labelledby="guide-title">
     <h2 id="guide-title" tabIndex={-1} ref={heading}>{crop} · {guide.stage_bn}</h2>
     {guide.weather_warning_bn && <aside className="input-rain">
       <h3><CloudRain aria-hidden="true"/>আবহাওয়া সতর্কতা · {district}</h3>
       <p>{guide.weather_warning_bn}</p>
-      <p>পূর্বাভাসে বৃষ্টি থাকলেই এই বার্তা আসে। বৃষ্টি ভারী হবে কি না স্থানীয়ভাবে যাচাই করুন।</p>
+      <p>{rainCaution}</p>
     </aside>}
+    <ReadAloud parts={[
+      crop,guide.stage_bn,guide.weather_warning_bn,guide.weather_warning_bn?rainCaution:null,
+      guide.weather.status!=='available'?noForecast:null,guide.safety_bn,
+      ...(f ? [f.reference?.scope_bn,condition,f.products_bn.join(', '),f.timing_bn,f.placement_bn,f.disclaimer_bn]
+        : [guide.issue_bn,ipmNote,...guide.ipm_steps.flatMap(s=>[s.title_bn,s.text_bn])]),
+    ]}/>
     {guide.weather.status==='available' ?
       <details className="input-reference">
         <summary>{district} জেলার পূর্বাভাসের সব সময়কাল দেখুন</summary>
         <WeatherOutlook weather={guide.weather} district={district}/>
       </details> :
-      <p className="quiet">{district ? district+' জেলার পূর্বাভাস পাওয়া যায়নি।' : 'জেলা বাছাই না করায় পূর্বাভাস দেখা হয়নি।'} কাজের আগে স্থানীয় আবহাওয়া যাচাই করুন।</p>}
+      <p className="quiet">{noForecast}</p>}
     <div className="input-safety"><ShieldCheck aria-hidden="true"/><p>{guide.safety_bn}</p></div>
     {f ? <>
       {f.reference&&<p className="input-scope">{f.reference.scope_bn}</p>}
-      <h3>{f.products_bn.length?'মাটি পরীক্ষায় প্রয়োজন হলে':'এ ধাপে নতুন করে সার নয়'}</h3>
-      {f.products_bn.length>0 && <p>{f.products_bn.join(' · ')}</p>}
+      <h3>{condition}</h3>
+      {f.products_bn.length>0 && <ul className="input-products">{f.products_bn.map(product=><li key={product}>{product}</li>)}</ul>}
       <dl><dt>কখন</dt><dd>{f.timing_bn}</dd><dt>কোথায় ও কীভাবে</dt><dd>{f.placement_bn}</dd></dl>
+      {f.products_bn.length>0&&guide.growth_stage!=='harvest'&&<FertilizerDiagram crop={guide.crop} stage={guide.growth_stage}/>}
       <p className="soil-disclaimer">{f.disclaimer_bn}</p>
       {f.reference && <NutrientTable table={f.reference}/>}
     </> : <>
       <h3>{guide.issue_bn}</h3>
-      <p>এটি নিশ্চিত রোগ নির্ণয় নয়। চার ধাপে নিরাপদ করণীয় দেখুন।</p>
+      <p>{ipmNote}</p>
       <ol className="ipm-steps">{guide.ipm_steps.map((s,i)=><li key={s.title_bn}>
         <span aria-hidden="true">{bnNumber(i+1)}</span>
-        <div><h4>{s.title_bn}</h4><p>{s.text_bn}</p></div>
+        <div><h4>{s.title_bn}</h4><p>{s.text_bn}</p>{i===1&&<CallCenter/>}</div>
       </li>)}</ol>
     </>}
     <p className="quiet">{guide.review_status}</p>
@@ -112,15 +126,16 @@ export default function FertilizerIPM({farm}:{farm:FarmProps}) {
     setBusy(true);
     const controller=new AbortController();
     request.current=controller;
+    const fallback='এখন নির্দেশিকা পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।';
     const timeout=setTimeout(()=>controller.abort(),16000);
     try{
       const response=await fetch('/api/v1/inputs/guide',{
         method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal,
       });
-      if(!response.ok)throw Error();
+      if(!response.ok){setError(await apiError(response,fallback));return;}
       setGuide(await response.json());
     }catch{
-      setError('এখন নির্দেশিকা পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।');
+      setError(fallback);
     }finally{
       clearTimeout(timeout);
       setBusy(false);
@@ -158,7 +173,7 @@ export default function FertilizerIPM({farm}:{farm:FarmProps}) {
       </div>}
       {error&&<p role="alert">{error}</p>}
       {error&&!current?<button type="button" className="secondary-action" onClick={()=>{clear();setRetry(x=>x+1);}}>আবার চেষ্টা করুন</button>:
-        <button className="submit" disabled={busy||!current?.stages[stage]||(mode==='ipm'&&!issue)}>
+        <button className="submit" aria-busy={busy} disabled={busy||!current?.stages[stage]||(mode==='ipm'&&!issue)}>
           {busy?'নির্দেশিকা আনা হচ্ছে…':error?'আবার চেষ্টা করুন':'নির্দেশিকা দেখুন'}
         </button>}
     </form>

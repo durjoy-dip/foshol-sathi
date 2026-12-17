@@ -1,3 +1,5 @@
+import {CallCenter,ReadAloud} from './AdviceActions';
+import {apiError} from './apiError';
 import { FeatureIcon } from './ApplicationShell';
 import {useEffect,useRef,useState} from 'react';
 import {Check} from 'lucide-react';
@@ -7,6 +9,10 @@ import type {components} from './api-schema';
 type Observation=components['schemas']['HealthOption'];
 type Health=components['schemas']['HealthResult'];
 type Calendar={crop:string;district_id:string;status:string;calendar:null|{region_bn:string;period_bn:string;stages_bn:string[];source_url:string;source_title:string;review_status:string}};
+export function supportsCalendar(crop:string,district:string) {
+  return calendarRecords.some(record=>record.crop===crop&&record.district_ids.includes(district));
+}
+
 export default function Supporting({mode,farm}:{mode:'calendar'|'health';farm:FarmProps;symptoms?:{id:string;label_bn:string}[]}){
  const resultHeading=useRef<HTMLHeadingElement>(null);
  const [contextStage,setContextStage]=useState('');
@@ -33,6 +39,7 @@ export default function Supporting({mode,farm}:{mode:'calendar'|'health';farm:Fa
   if(busy||!farm.crop||!selected.length||(needsStage&&!contextStage)||incompatible)return;
   setBusy(true);setError('');setSubmitFailed(false);
   const controller=new AbortController();
+  const fallback='সতর্কতা পাওয়া যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।';
   const timer=setTimeout(()=>controller.abort(),8000);
   try {
    const response=await fetch('/api/v1/crop-health',{
@@ -43,11 +50,15 @@ export default function Supporting({mode,farm}:{mode:'calendar'|'health';farm:Fa
     }),
     signal:controller.signal
    });
-   if(!response.ok)throw Error();
+   if(!response.ok){
+    setError(await apiError(response,fallback));
+    setSubmitFailed(true);
+    return;
+   }
    setResult(await response.json());
   }catch{
    setSubmitFailed(true);
-   setError('সতর্কতা পাওয়া যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।');
+   setError(fallback);
   }finally{
    clearTimeout(timer);setBusy(false);
   }
@@ -55,6 +66,8 @@ export default function Supporting({mode,farm}:{mode:'calendar'|'health';farm:Fa
  function clearSubmitError() {
   if(submitFailed){setSubmitFailed(false);setError('');}
  }
+ const disclosure='এটি আপনার বলা লক্ষণভিত্তিক প্রাথমিক নির্দেশনা। নিশ্চিত রোগ নির্ণয় নয়।';
+ const escalations=[...new Set(result?.guidance.map(a=>a.escalation_bn))];
  return <main id="main-content" className="app-main assistant-page" tabIndex={-1}><a className="page-return" href="#/weather">আবহাওয়া ও যত্ন</a><h1><FeatureIcon id={mode==='calendar'?'calendar':'health'}/>{mode==='calendar'?'ফসলের ক্যালেন্ডার':'ফসলের স্বাস্থ্য'}</h1><FarmContext {...farm} key={mode==='calendar'?farm.crop:mode} districts={mode==='calendar'?availableDistricts:farm.districts} cropFirst={mode==='calendar'} districtHint={mode==='calendar'?'যাচাইকৃত আঞ্চলিক পঞ্জিকা আছে—শুধু এমন জেলাগুলো দেখানো হচ্ছে।':undefined} hideDistrict={mode==='health'} hideStage disabled={busy}/>
  {error&&<p role="alert">{error} <button type="button" onClick={()=>submitFailed?void submitHealth():setRetry(v=>v+1)}>আবার চেষ্টা করুন</button></p>}
  {mode==='calendar'?<section className="form-card" aria-live="polite">{!farm.crop?<p>আপনার ফসল বেছে নিন।</p>:!farm.district?<p>আপনার জেলা বেছে নিন।</p>:busy?<p role="status">আঞ্চলিক পঞ্জিকা দেখা হচ্ছে…</p>:visibleCalendar?.calendar?<><h2>{farm.districts.find(d=>d.id===farm.district)?.label_bn} · {visibleCalendar.calendar.region_bn} অঞ্চল</h2><h3>{farm.crops.find(c=>c.id===farm.crop)?.label_bn}</h3><div className="calendar-period"><span>পঞ্জিকার সময়কাল</span><strong>{visibleCalendar.calendar.period_bn}</strong></div><ol>{visibleCalendar.calendar.stages_bn.map(s=><li key={s}>{s}</li>)}</ol><p>মাসের পরিসর পুরো আঞ্চলিক পঞ্জিকার; প্রতিটি ধাপের নির্দিষ্ট তারিখ নয়। জাত ও রোপণের সময় অনুযায়ী জমির ধাপ আলাদা হতে পারে। আবহাওয়া ও মাঠের অবস্থা মিলিয়ে স্থানীয় কৃষি কর্মকর্তার পরামর্শ নিন।</p><a href={visibleCalendar.calendar.source_url} target="_blank" rel="noreferrer">{visibleCalendar.calendar.source_title} · মূল নথি</a><p className="quiet">{visibleCalendar.calendar.review_status}</p></>:visibleCalendar?.status==='unsupported'?<><h2>এই জেলা ও ফসলের যাচাইকৃত আঞ্চলিক পঞ্জিকা এখন নেই</h2><p>অন্য অঞ্চলের পঞ্জিকা আপনার জেলার নামে দেখানো হচ্ছে না।</p><a href={`https://www.bamis.gov.bd/en/calendar/1/${farm.crop==='aman'?'74':farm.crop==='potato'?'52':'13'}/`} target="_blank" rel="noreferrer">BAMIS-এর মূল আঞ্চলিক পঞ্জিকা খুঁজুন</a></>:null}</section>:<form onSubmit={e=>{e.preventDefault();void submitHealth();}}><p>ফসল বেছে নিয়ে যা দেখছেন তা জানান। একাধিক লক্ষণ বেছে নিতে পারেন।</p><fieldset disabled={busy||!farm.crop}><legend>আপনি কী দেখছেন? একাধিক লক্ষণ বেছে নিতে পারেন</legend><div className="symptoms">{options.map(s=><label className={`symptom ${selected.includes(s.id)?'selected':''}`} key={s.id}><input type="checkbox" checked={selected.includes(s.id)} onChange={()=>{clearSubmitError();setResult(null);setAnswers({});setSelected(old=>s.id==='unsure'?(old.includes(s.id)?[]:['unsure']):old.includes(s.id)?old.filter(x=>x!==s.id):[...old.filter(x=>x!=='unsure'),s.id]);}}/><span className="check-box" aria-hidden="true">{selected.includes(s.id)&&<Check size={16}/>}</span>{s.label_bn}</label>)}</div></fieldset>{needsStage&&<div className="health-context"><label htmlFor="health-context-stage">এই পর্যবেক্ষণের জন্য ফসলের ধাপ জানান</label><select id="health-context-stage" value={contextStage} disabled={busy} onChange={e=>{clearSubmitError();setAnswers({});setContextStage(e.target.value);setResult(null);}}><option value="">ধাপ বেছে নিন</option>{Object.entries(farm.crops.find(c=>c.id===farm.crop)?.stages||{}).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>{contextStage==='unknown'&&<p>ধাপ নিশ্চিত নয়; ধাপভিত্তিক সিদ্ধান্ত দেওয়া হবে না। সাধারণ পর্যবেক্ষণ ও সতর্কতা দেখুন।</p>}{incompatible&&<p role="alert">এই ধাপে নির্বাচিত পর্যবেক্ষণটি প্রযোজ্য নয়। ধাপ বা লক্ষণ যাচাই করুন।</p>}</div>}
@@ -85,12 +98,19 @@ export default function Supporting({mode,farm}:{mode:'calendar'|'health';farm:Fa
      )}
    </>}
  </section>
- <button className="submit" disabled={busy||!selected.length||(needsStage&&!contextStage)||incompatible}>
+ <button className="submit" aria-busy={busy} disabled={busy||!selected.length||(needsStage&&!contextStage)||incompatible}>
    {busy?'তথ্য সাজানো হচ্ছে…':'সতর্কতা দেখুন'}
  </button>
  {result&&result.crop===farm.crop&&<section className="health-results" aria-live="polite">
    <h2 ref={resultHeading} tabIndex={-1} className="health-result-heading">আপনার করণীয় ও সতর্কতা</h2>
-   <p className="health-disclosure">এটি আপনার বলা লক্ষণভিত্তিক প্রাথমিক নির্দেশনা। নিশ্চিত রোগ নির্ণয় নয়।</p>
+   {!busy&&<ReadAloud parts={[
+     farm.crops.find(c=>c.id===result.crop)?.label_bn,disclosure,result.triage_label_bn,result.context_summary_bn,result.action_bn,...result.context_notes_bn,
+     result.triage_level==='escalate'?result.escalation_bn:null,
+     needsStage&&contextStage!=='unknown'?result.stage_note_bn:null,
+     ...result.guidance.flatMap(a=>[a.label_bn,a.observe_bn,a.action_bn!==result.action_bn?a.action_bn:null]),
+     ...escalations,
+   ]}/>}
+   <p className="health-disclosure">{disclosure}</p>
    <div className="triage-result" data-level={result.triage_level}>
      <h3>{result.triage_label_bn}</h3>
      {result.context_summary_bn&&<p className="quiet">{result.context_summary_bn}</p>}
@@ -110,7 +130,8 @@ export default function Supporting({mode,farm}:{mode:'calendar'|'health';farm:Fa
    </article>)}
    <section className="health-escalation">
      <h3>কখন সহায়তা নেবেন</h3>
-     {[...new Set(result.guidance.map(a=>a.escalation_bn))].map(t=><p key={t}>{t}</p>)}
+     {escalations.map(t=><p key={t}>{t}</p>)}
+     <CallCenter/>
    </section>
    <p className="quiet">উৎসভিত্তিক নির্দেশনা। কৃষি বিশেষজ্ঞের পর্যালোচনা বাকি।</p>
  </section>}

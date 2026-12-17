@@ -6,7 +6,7 @@ button,input,select{font:inherit}
 button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
 button,a,summary{touch-action:manipulation}
 button{cursor:pointer;transition:background .15s,border-color .15s}
-button:disabled{cursor:wait;opacity:.6}
+button:disabled{cursor:not-allowed;opacity:.6}
 a{color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b06d32;outline-offset:4px}
 svg{stroke-width:1.5}

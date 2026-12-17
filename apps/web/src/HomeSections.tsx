@@ -31,7 +31,16 @@ export function FeatureOverview() {
  <div className="editorial-features">{panels.map(p=><article key={p.href}><figure><a href={p.href} aria-label={p.title+' খুলুন'}><img src={p.photo} srcSet={`${p.small} ${p.href==='#/assistant'?640:480}w, ${p.photo} ${p.href==='#/assistant'?1280:960}w`} sizes="(max-width:767px) calc(100vw - 32px), 44vw" width="960" height="640" loading="lazy" alt={p.alt}/></a></figure><div><h3><a href={p.href} aria-label={p.title+' খুলুন'}><FeatureIcon id={p.href.slice(2) as 'assistant'|'health'|'calendar'|'reference'}/>{p.title} <ArrowRight size={18} aria-hidden="true"/></a></h3><p>{p.text}</p></div></article>)}</div>
  <article className="inputs-feature">
    <div><h3><FeatureIcon id="inputs"/>সার ও বালাই ব্যবস্থাপনা</h3>
-   <p>ফসলের ধাপ অনুযায়ী সার দেওয়ার সময়, বৃষ্টির সতর্কতা ও নিরাপদ বালাই ব্যবস্থাপনার ধাপ দেখুন।</p></div>
-   <a href="#/inputs">নির্দেশিকা খুলুন <ArrowRight size={18} aria-hidden="true"/></a>
+   <p>ফসলের ধাপ অনুযায়ী সার দেওয়ার সময়, বৃষ্টির সতর্কতা ও নিরাপদ বালাই ব্যবস্থাপনার ধাপ দেখুন।</p>
+   <a href="#/inputs">নির্দেশিকা খুলুন <ArrowRight size={18} aria-hidden="true"/></a></div>
+   <svg viewBox="0 0 320 192" fill="none" aria-hidden="true">
+     <path fill="var(--leaf)" d="M0 192Q88 84 200 117T320 124V192Z"/>
+     <path fill="#8A6B4F" d="M0 192Q88 98 196 129T320 136V192Z"/>
+     <path fill="var(--lime)" d="M136 93Q74 96 64 41q62-4 72 52M140 69q-3-62 89-59-15 68-89 59"/>
+     <path stroke="var(--ivory)" strokeWidth="3" strokeLinecap="round" d="M140 74q-9 18-6 51"/>
+     <path stroke="var(--forest)" strokeWidth="2" d="M133 91 85 53m55 16 67-48"/>
+     <path stroke="var(--ivory)" strokeLinecap="round" d="M134 121q-6 17 4 29l-7 35m2-58-16 13-29 5m29-5-12 28m30-36 29 9 25 25m-31-27 11 24m-33-5-11 14m11-2 13 16"/>
+     <path stroke="var(--lime)" strokeLinecap="round" strokeDasharray=".1 14" strokeWidth="5" d="M46 157q22-14 52-19m94 8q55 17 100 10"/>
+   </svg>
  </article></section>;
 }

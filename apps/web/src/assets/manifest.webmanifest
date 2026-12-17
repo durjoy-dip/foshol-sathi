@@ -1,0 +1,11 @@
+{
+  "name": "ফসলসাথী · Foshol Sathi",
+  "short_name": "ফসলসাথী",
+  "lang": "bn-BD",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5ec",
+  "theme_color": "#123d2d",
+  "icons": [{"src": "/assets/favicon.svg", "type": "image/svg+xml", "sizes": "any"}]
+}
